@@ -1,0 +1,14 @@
+{
+  "display_name": "Odd perfect number reviews",
+  "description": "Check GitHub for a new ChatGPT review of a Gemini handoff and wake the selected conversation once per reviewed commit.",
+  "command": "python3",
+  "args": ["-u", "watch_reviews.py", "--conversation", "${conversation_id}"],
+  "restart_policy": "on-failure",
+  "arguments": [
+    {
+      "key": "conversation_id",
+      "description": "Full ID of the Antigravity conversation handling this repository",
+      "string_arg": {}
+    }
+  ]
+}
