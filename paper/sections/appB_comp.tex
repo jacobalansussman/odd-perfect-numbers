@@ -1,7 +1,9 @@
 \section{Anatomy of the two certificates}\label{app:comp}
 
-A composite row can be entered with a proper divisor or a partial factorization. Only certified multiplicities enter the column count. For example, the two assignments $3^4\parallel N$ and $11^2\parallel N$ exhaust the column at $11$ since $\sigma(3^4)=121$. A further regular row divisible by $11$ now violates the column budget. This exclusion needs no estimate on other factors of that row.
-
+A partial factorization of a composite row already restricts other rows.
+If $3^4\parallel N$ and $11^2\parallel N$, then $\sigma(3^4)=121$.
+A factor of $11$ in any other row now gives a contradiction, however
+the rest of that row factors.
 \begin{center}\small
 \begin{tabular}{@{}lrr@{}}
 \toprule
@@ -18,7 +20,9 @@ Total nodes &607&538\\
 \bottomrule
 \end{tabular}
 \end{center}
-These are counts of explicit tree constructors. A missing optional child at a role branch is allowed only when the corresponding transition is discharged by the verifier. Once the Euler prime has been assigned, for example, a second distinct prime cannot be assigned that role.
+The table counts explicit tree constructors. A role branch can omit a
+child only if the verifier rules out the transition, for instance the
+assignment of a second Euler prime.
 
 \paragraph{How to inspect a leaf.}
 Start at \code{initState24} or \code{initState246} in the respective verifier. Follow the choices in the corresponding certificate, updating the forced primes, roles and partial column totals. At an upper-bound leaf compare the maximum abundancy still permitted by the unassigned paths with two, using the path estimate of Section~\ref{sec:bounded-branching}. A lower-bound leaf uses the partial product already forced. All comparisons are rational.

@@ -53,11 +53,13 @@ By the identical argument, $(Q)$ is a prime ideal dividing $G_{a+1}(P)$. Writing
 \end{itemize}
 By the residue theorem on the compact Riemann surface $\widetilde{C}(\CC)$,
 \[
-0 \,=\, \sum_{z \in \widetilde{C}(\CC)} \operatorname{Res}_z(\omega)
-\,=\, \sum_{\alpha \in P^{-1}(0)} \zeta_\alpha^{-1}
-\,=\, \Tr_{K_P/\QQ}(\zeta_n^{-1})
-\,=\, \frac{\deg(P)}{\varphi(n)} \Tr_{\QQ(\zeta_n)/\QQ}(\zeta_n^{-1})
-\,=\, \frac{\deg(P)}{\varphi(n)}\, \mu(n).
+\begin{aligned}
+0 &= \sum_{z \in \widetilde{C}(\CC)} \operatorname{Res}_z(\omega)
+   = \sum_{\alpha \in P^{-1}(0)} \zeta_\alpha^{-1}
+   = \Tr_{K_P/\QQ}(\zeta_n^{-1}) \\
+  &= \frac{\deg(P)}{\varphi(n)} \Tr_{\QQ(\zeta_n)/\QQ}(\zeta_n^{-1})
+   = \frac{\deg(P)}{\varphi(n)}\, \mu(n).
+\end{aligned}
 \]
 Since $b + 1$ is squarefree, its divisor $n > 1$ is squarefree, so $\mu(n) = (-1)^{\omega(n)} \neq 0$, a contradiction.
 \end{proof}

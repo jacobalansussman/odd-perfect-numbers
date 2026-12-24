@@ -19,7 +19,8 @@ Under \eqref{eq:sn}, if $A$ is a square then $A\ge b$.
 Conjecture~\ref{conj:sn} would exclude every odd perfect number. It suffices to prove it when $A$ is a power of a single prime coprime to $m$.
 \end{proposition}
 \begin{proof}
-Delete the smallest \emph{regular} component $x=r^{2j}$ of an odd perfect number and call the result $m$. There are at least three regular components before deletion. This follows, for example, from the lower bound on the number of distinct prime divisors~\cite{NielsenOmega}.
+Delete the smallest \emph{regular} component $x=r^{2j}$ of an odd perfect number and call the result $m$. Nielsen's bound $\omega(N)\ge10$~\cite{NielsenOmega} leaves at least eight
+regular components after deletion.
 The fraction $I(m)=2x/\sigma(x)$ is already reduced since $\sigma(x)$ is odd and coprime to $x$. It lies strictly between $4/3$ and $2$. Thus $A=x<b$ and $(A,m)=1$, as required.
 \end{proof}
 
@@ -88,11 +89,19 @@ The middle inequality follows from $H(m)=Q^{\alpha-1}s/\rad(s)$. Since $x\ge9$, 
 \]
 Nielsen's upper bound~\cite{NielsenBound} proves finiteness.
 
-For $\beta=3$, put $T=C^2(3/2)^6$. As $k\ge9$~\cite{NielsenOmega}, the same inequality gives $x<T$. Thus $N/Q=xm/Q\le T x^7<T^8$. Also $Q\mid\sigma(N/Q^\alpha)$ and $I(N/Q^\alpha)<2$, so $Q<2N/Q$. It follows that
+For $\beta=3$, put $T=C^2(3/2)^6$. By Nielsen's theorem
+$k\ge10$~\cite{NielsenOmega}. Hence $x^2\le x^{k-8}<T$, and
 \[
-                    N<2T^{16}.
+                    N/Q=xm/Q\le T x^7<T^{9/2}.
 \]
-For $C=10^{45}$ we have $T<10^{92}$ and $N<10^{1473}$, contradicting $N>10^{1500}$~\cite{OchemRao}. This explains the choice of constant.
+Since $Q\mid\sigma(N/Q^\alpha)$ and $I(N/Q^\alpha)<2$, we have
+$Q<2N/Q$. Squaring the preceding bound gives
+\[
+                  N<2(N/Q)^2<2T^9 .
+\]
+In particular, even $C=10^{82}$ gives $T<10^{166}$ and
+$N<2\cdot10^{1494}$, contradicting $N>10^{1500}$~\cite{OchemRao}.
+This proves the assertion for the proposed $C=10^{45}$ as well.
 \end{proof}
 
 \paragraph{A way to start.}

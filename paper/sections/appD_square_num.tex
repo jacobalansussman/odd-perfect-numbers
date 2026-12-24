@@ -32,20 +32,42 @@ We have $A<D<3A/2$, so $A>1$ and $L\ge3$. Every exact-square base exceeds $L$ an
 \[
      v_z(D)+\sum_{p^a\parallel m}v_z(\sigma(p^a))=v_z(A)+v_z(m).
 \]
-Each of the $w_1$ rows contains one factor three. As $Q\ne3$, $w_1\le v_3(AV)$. For $p\equiv2\bmod3$, every prime factor of $G_3(p)$ is $1\bmod3$ by order. Select a factor different from $Q$ whenever possible. The length-three case of the Nagell--Ljunggren theorem~\cite[Theorem NL]{NL} excludes $G_3(p)=Q^h$ with $h>1$ for odd $p$, since the exceptional positive base is $18$. Strict increase allows at most one $p$ with $G_3(p)=Q$.
+Each of the $w_1$ rows contributes one factor of three. Since $Q\ne3$,
+we have $w_1\le v_3(AV)$. Now take $p\equiv2\bmod3$. The sum $G_3(p)$
+is coprime to $3(p-1)$, so $p$ has order three modulo each prime divisor
+of $G_3(p)$. All these divisors are therefore $1\bmod3$.
 
-Let $\Omega_1(u)=\sum_{z\equiv1\bmod3}v_z(u)$ over primes. Every selected factor uses a separate valuation, even if two rows choose the same prime. Consequently
+Choose a prime divisor other than $Q$ from each such row whenever possible.
+A row for which this fails satisfies
+\[
+             G_3(p)=\frac{p^3-1}{p-1}=Q^h,\qquad h\ge1 .
+\]
+For $h\ge2$ apply Theorem~NL(ii) of Bugeaud and Mih{\u a}ilescu%
+~\cite[p.~177]{NL} with $(x,y,n,q)=(p,Q,3,h)$.
+Its hypothesis $3\mid n$ concerns the length of the sum and allows
+every exponent $h\ge2$. The only solution of length three has
+$(x,y,q)=(18,7,3)$, impossible for odd $p$. For $h=1$ the strict
+increase of $G_3(p)$ permits at most one base for the fixed prime $Q$.
+This accounts for the single exceptional row independently of $\alpha$.
+
+Let $\Omega_1(u)=\sum_{z\equiv1\bmod3}v_z(u)$ over primes. For each selected prime $z\ne Q$ the valuation identity above limits its
+number of uses to $v_z(AV)$ plus two if $z^2\parallel s$. A prime
+contributing the extra two is one of the $w_1$ bases. Consequently
 \[
  w_2\le2w_1+\Omega_1(AV)+1,\qquad
  w\le3v_3(AV)+\Omega_1(AV)+1\le3\log_3 A+3E+1 .
 \]
-When $3\nmid V$ the last $3E$ may be replaced by $E$.
+Here $3v_3(A)+\Omega_1(A)\le3\log_3 A$, and $V$ has $E$ prime
+factors counted with multiplicity.
 
 Suppose $A\ge13^{\max(8,E)}$. Then $L\ge13^4$ and every $p^a\parallel V$ has $p>A^{1/a}\ge13$, hence $p\ge17$. If $E>0$, put $t_p=a/E$ for these components. Their sum is one and $1/p<13^{-1/t_p}$. The function $13^{-1/t}/t$ increases on $(0,1]$ by differentiation. At $5/6$ it is less than $1/17$, since $13^6\,5^5>102^5$. If all $t_p\le5/6$, summing gives $\sum_{p\mid V}1/p<1/17$. Otherwise use $1/17$ for the one large share and the ratio at $1/6$ for the rest. Their shares sum to less than $1/6$. In either case, including $V=1$,
 \[
  \sum_{p\mid V}\frac1p\le\frac1{17}+13^{-6}.
 \]
-The other regular primes contribute at most
+In this range every prime of $V$ is at least $17$, so $3\nmid V$.
+Thus $3v_3(V)+\Omega_1(V)\le E$ and
+$w\le3\log_3 A+E+1$. Using $A=L^2$ and $E\le 2\log_{13}L$,
+the exact-square bases contribute at most
 \[
  \frac{w}{L}\le \frac{6\log_3 L+2\log_{13}L+1}{L}<\frac{80}{13^4}.
 \]

@@ -1,6 +1,30 @@
 \section{Introduction}\label{sec:intro}
 
-Suppose $N$ is odd and $\sigma(N)=2N$. If $p^a\parallel N$, every odd prime dividing $1+p+\cdots+p^a$ must divide $N$. The converse bookkeeping is just as useful. For each $q\mid N$ the rows indexed by primes other than $q$ must supply exactly $v_q(N)$ copies of $q$. This paper asks how much freedom remains when those two requirements are imposed simultaneously.
+A positive integer is perfect if it equals the sum of its proper divisors.
+Euclid's construction and Euler's converse classify the even perfect
+numbers. Whether any odd perfect number exists remains open. Euler
+showed that such a number must be a square times a single prime%
+~\cite{Euler1849}. More precisely,
+\[
+          N=Q^\alpha M,\qquad Q\equiv\alpha\equiv1\pmod4,
+          \qquad (Q,M)=1,\qquad M\ \text{a square}.
+\]
+Ochem and Rao~\cite{OchemRao} proved $N>10^{1500}$, and
+Nielsen~\cite{NielsenOmega} proved that $N$ has at least ten distinct
+prime factors. We ask how the sizes, multiplicities and divisibility
+relations of those primes constrain one another.
+
+Write $\sigma(n)$ for the sum of all positive divisors of $n$. By
+multiplicativity, an odd perfect number satisfies
+\[
+            2N=\prod_{p^a\parallel N}\sigma(p^a)
+               =\prod_{p^a\parallel N}(1+p+\cdots+p^a).
+\]
+Call the factor at $p$ its \emph{row}. Every odd prime dividing a row
+divides $N$. Conversely, $q\mid N$ occurs exactly $v_q(N)$ times in
+the product, always in rows other than its own. For example, if
+$3^4\parallel N$ and $11^2\parallel N$, then $\sigma(3^4)=11^2$
+accounts for both copies of $11$. No other row can be divisible by $11$.
 
 \subsection{Three consequences of the same identity}
 
@@ -9,23 +33,27 @@ A prime divisor $P$ of multiplicity at least two satisfies $P^4\le N$. When $P$ 
 \[
           2mP=(P+1)\sigma(m).
 \]
-We allow $2$ to be replaced by a rational multiplier $U/D$. The advantage of this generalization appears in Section~\ref{sec:five-sixteenths}. The cofactor left by the row supplying $P$ enters the new weight quadratically. That square is what pays for the radical estimate when the exponent of the supplier is large.
+In Section~\ref{sec:five-sixteenths} we replace $2$ by a rational multiplier $U/D$.
+The cofactor in the row divisible by $P$ enters the resulting estimate
+quadratically. This permits a radical estimate even for large exponents.
 
-Theorem~\ref{thm:five-sixteenths} gives $P\ll N^{5/16}$ using the explicit input in Proposition~\ref{prop:oai-abc-specialization}. Compare the cubic bound of Acquaah and Konyagin~\cite{AcquaahKonyagin2012} and the exponent $9/28$ in Huang's explicit bound~\cite{Huang2026}. The improvement in the latter exponent is $1/112$. The comparison concerns exponents as $N$ grows. The constants in our proof are large.
+Theorem~\ref{thm:five-sixteenths} gives $P\ll N^{5/16}$ using the explicit input in Proposition~\ref{prop:oai-abc-specialization}. Compare the cubic bound of Acquaah and Konyagin~\cite{AcquaahKonyagin2012} and the exponent $9/28$ in Huang's explicit bound~\cite{Huang2026}. The difference $9/28-5/16=1/112$ is an asymptotic improvement. The constants in our proof are large.
 
 \paragraph{The shape of the support.}
-Write $p\to q$ if $q$ divides the row at $p$. Merge opposite arrows to form a simple graph, let $c$ be its cycle rank and let $\rrec$ be the number of pairs merged. Section~\ref{sec:cycle-rank} proves
+Write $p\to q$ for primes $p,q\mid N$ if $q$ divides the row at $p$. Merge opposite arrows to form a simple graph, let $c$ be its cycle rank and let $\rrec$ be the number of pairs merged. Section~\ref{sec:cycle-rank} proves
 \[
  \omega(N)\le 5c-3+3\rrec .
 \]
-The key observation is that two regular vertices of degree two with no reciprocal incident edge cannot be adjacent. A separate contraction argument gives $34c-20$ under specified bounds for the contracted paths and direct edges. We state the extra conditions where the coefficient enters. This distinction matters when the number of reciprocal pairs is large.
+Two regular vertices of degree two with no incident reciprocal edge cannot
+be adjacent. Proposition~\ref{thm:cycle-rank-34c} gives $\omega(N)\le 34c-20$
+under additional bounds on path lengths and edge counts.
 
 \paragraph{Composite rows.}
-Euler's decomposition singles out one exceptional prime $Q$. Call every other prime regular. Let $b(N)$ count regular primes whose row is composite. Theorem~\ref{thm:bsplit} gives two certificates with no restriction on $v_Q(N)$,
+Call the primes other than $Q$ regular. Let $b(N)$ count regular primes whose row is composite. Theorem~\ref{thm:bsplit} gives the following bounds for every Euler exponent.
 \[
-\begin{array}{c|cc}
-\text{allowed regular exponents} &\{2,4\}&\{2,4,6\}\\ \hline
-\text{lower bound on } b(N)&4&3 .
+\begin{array}{@{}lcc@{}}\toprule
+\text{allowed regular exponents} &\{2,4\}&\{2,4,6\}\\ \midrule
+\text{lower bound on } b(N)&4&3\\ \bottomrule
 \end{array}
 \]
 Here a prime power such as $\sigma(3^4)=11^2$ counts as composite even though it has just one distinct target. Thus this statistic measures something different from graph branching.
@@ -36,5 +64,11 @@ For fixed exponents the repeated occurrence of $q$ in a row at $p$ leads to a di
 
 For growing exponents the obstruction is different. A congruence $q\mid 1+p+\cdots+p^{n-1}$ puts $p$ in a subgroup modulo $q$. The length $n$ belongs to the source $p$, so that fixing $q$ may still leave many subgroups. Sections~\ref{sec:bgk-bridge}--\ref{sec:fourier-tk} track that cost, separate incidence counts from logarithmic weights, and formulate the distribution estimates needed for a sieve.
 
-\paragraph{How to read the formal results.}
-The multiplier proof and the finite certificates use Lean as part of the argument. In the graph and analytic sections we give mathematical proofs and identify particular formal lemmas in Appendix~\ref{app:lean}. A theorem on integer counts or on a weighted finite graph applies to a perfect number only after the hypotheses on those counts or weights have been proved.
+Section~\ref{sec:open-problems} gives three conjectures on deficient integers. Two would rule out odd perfect numbers. The third would imply finiteness.
+
+\paragraph{Formal proofs.}
+Appendix~\ref{app:lean} describes the Lean proofs of the multiplier
+bound and the two finite certificates. It also identifies the lemmas
+used in the graph and analytic arguments, where the passage from
+the arithmetic of $N$ to the hypotheses of a counting lemma is often
+the principal difficulty.

@@ -9,7 +9,11 @@ Let $p$ and $y$ be odd primes and $a_p, a_y \in 2\ZZ_{>0}$ be positive even inte
 \end{lemma}
 
 \begin{proof}
-Writing $n = a_p + 1 \ge 3$ odd and $q = a_y \ge 2$ even, the equation $\sigma(p^{a_p}) = (p^n - 1)/(p - 1) = y^q$ implies that $(p^n - 1)/(p - 1)$ is a square ($y^{a_y/2}$ squared). By the square case of the Nagell--Ljunggren theorem~\cite[Theorem NL]{NL}, the only integer solutions to $(x^n - 1)/(x - 1) = z^2$ with $x > 1$ and $n \ge 3$ are $(x, n, z) = (3, 5, 11)$ and $(7, 4, 20)$. Since $n = a_p + 1$ is odd, only $(p, a_p, y^{a_y/2}) = (3, 4, 11)$ occurs, forcing $y = 11$ and $a_y = 2$. Finally, $\sigma(11^2) = 1 + 11 + 121 = 133 = 7 \cdot 19$, so $7, 19 \mid N$ and $11$ has outgoing arrows to both $7$ and $19$.
+Put $n=a_p+1$ and $z=y^{a_y/2}$. Then $(p^n-1)/(p-1)=z^2$.
+By Ljunggren's theorem~\cite{Ljunggren1943}, also stated in
+\cite[Theorem NL(i)]{NL}, the only solutions to
+$(x^n-1)/(x-1)=z^2$ with $x,z>1$ and $n\ge3$ are
+$(x,n,z)=(3,5,11)$ and $(7,4,20)$. Since $n = a_p + 1$ is odd, only $(p, a_p, y^{a_y/2}) = (3, 4, 11)$ occurs, forcing $y = 11$ and $a_y = 2$. Finally, $\sigma(11^2) = 1 + 11 + 121 = 133 = 7 \cdot 19$, so $7, 19 \mid N$ and $11$ has outgoing arrows to both $7$ and $19$.
 \end{proof}
 \begin{lemma}[Strong-Connectivity Monotonicity on Degree-$2$ Paths]
 \label{lem:oneway-monotone}

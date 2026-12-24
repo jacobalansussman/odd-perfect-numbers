@@ -1,42 +1,40 @@
-\documentclass[11pt,oneside]{article}
-
+\documentclass[11pt,letterpaper,reqno]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[letterpaper,left=1.1in,right=1.1in,top=1.04in,bottom=1.07in,headheight=15pt]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs,array,longtable,multirow}
-\usepackage{enumitem}
+\usepackage[textwidth=6.05in,textheight=8.8in,centering,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{amssymb,mathtools,booktabs,array,enumitem}
 \usepackage{microtype}
-\usepackage{xcolor}
-\usepackage{fancyhdr}
-\definecolor{ink}{HTML}{152F45}
-\definecolor{accent}{HTML}{006962}
-\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
- pdftitle={Prime Divisors and Reciprocal Divisibility in Odd Perfect Numbers},
- pdfauthor={Jacob Alan Sussman},bookmarksnumbered=true]{hyperref}
+\usepackage{needspace,etoolbox}
+% Keep major headings and the first lines of statements on the same page.
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\newcommand{\keepstatement}[1]{%
+  \BeforeBeginEnvironment{#1}{\par
+  \needspace{4.2\baselineskip}}}
+\forcsvlist{\keepstatement}{theorem,proposition,lemma,corollary,conjecture,openproblem}
+
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=0,
+  pdftitle={Prime Divisors and Reciprocal Divisibility in Odd Perfect Numbers},
+  pdfauthor={Jacob Alan Sussman}]{hyperref}
 \usepackage{bookmark}
-\usepackage{titlesec}
-\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\thesection}{.7em}{}
-\titleformat{\subsection}{\large\sffamily\bfseries\color{accent}}{\thesubsection}{.7em}{}
-\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}}{\thesubsubsection}{.7em}{}
-\setcounter{tocdepth}{1}
-\setlength{\emergencystretch}{2.5em}
+\setcounter{tocdepth}{2}
+\allowdisplaybreaks[2]
 \raggedbottom
-\clubpenalty=9000
-\widowpenalty=9000
-\newcommand{\code}[1]{{\small\ttfamily #1}}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 \setlist[enumerate]{itemsep=3pt,topsep=4pt}
 \setlist[itemize]{itemsep=3pt,topsep=4pt}
-\allowdisplaybreaks[2]
+\newcommand{\code}[1]{{\small\ttfamily #1}}
 
-% Running headers
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{ink}J. A. SUSSMAN\quad\textcolor{accent}{/}\quad ODD PERFECT NUMBERS}
-\fancyhead[R]{\footnotesize\sffamily\color{ink}\nouppercase{\leftmark}\qquad\bfseries\thepage}
-\renewcommand{\sectionmark}[1]{\markboth{Section \thesection}{}}
-\renewcommand{\headrulewidth}{0.3pt}
+% Display subsection headings even when a theorem follows immediately.
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {.85\linespacing \@plus .25\linespacing}{.3\linespacing}%
+  {\normalfont\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+  {.5\linespacing \@plus .2\linespacing}{-.5em}{\normalfont\itshape}}
+\makeatother
 
 % Theorem environments numbered by section
 \theoremstyle{plain}
@@ -106,34 +104,30 @@
 \DeclareRobustCommand{\_}{\ifmmode\text{\textunderscore}\else\textunderscore\allowbreak\fi}
 \pdfstringdefDisableCommands{\def\_{\string_}}
 \DeclareRobustCommand{\leancode}[1]{\ifmmode\text{\small\ttfamily #1}\else{\small\ttfamily #1}\fi}
+
+\title[Prime divisors of odd perfect numbers]{\large Prime divisors and reciprocal\\
+  divisibility in odd perfect numbers}
+\author[Jacob Alan Sussman]{Jacob Alan Sussman}
+\date{December 24, 2026}
+\keywords{Odd perfect numbers, divisor sums, prime divisors, reciprocal divisibility}
+
 \begin{document}
-\thispagestyle{empty}
-\noindent{\sffamily\small\bfseries\color{accent} NUMBER THEORY\hfill 24 DECEMBER 2026}\par
-\vspace{8mm}
-{\raggedright\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}
-Prime divisors and reciprocal\\
-divisibility in odd perfect numbers\par}
-\vspace{5mm}
-{\large Jacob Alan Sussman\par}
-\vspace{7mm}
-\noindent\textcolor{accent}{\rule{\linewidth}{1.1pt}}\par
-\vspace{4mm}
-\noindent{\sffamily\bfseries\color{ink} Abstract}\par\smallskip
-\noindent
-For an odd perfect number $N$, a prime divisor of $\sigma(p^{v_p(N)})$ records a transfer of valuation between two primes of $N$. We use this bookkeeping at three scales. For each prime $P\mid N$, a multiplier inequality gives $P^{16}\le K N^5$ with an absolute constant obtained from an explicit $abc$ estimate at increment $1/1000$. In the underlying simple graph, with cycle rank $c$ and $r$ reciprocal pairs, we obtain $\omega(N)\le 5c-3+3r$. For regular exponents in $\{2,4\}$ or $\{2,4,6\}$, finite certificates force at least four or three composite regular divisor sums, respectively.
 
-\medskip\noindent
-We also prove a finiteness result for repeated divisibility on a fixed curve and isolate the additional input for a uniform bound. For varying exponents we give subgroup incidence bounds with an explicit sum over lengths and a fixed-divisor criterion for prime sparsity. These results leave unrestricted finiteness and nonexistence open.
+\begin{abstract}
+Let $N$ be an odd perfect number. Using an explicit $abc$ inequality,
+we prove that $P^{16}\le K N^5$ for every prime $P\mid N$, with an
+absolute constant $K$. Join two distinct primes $p,q\mid N$ by an
+edge if $q\mid\sigma(p^{v_p(N)})$ or $p\mid\sigma(q^{v_q(N)})$.
+If $c$ is the cycle rank of this graph and $r$ counts the edges for
+which both divisibilities hold, then $\omega(N)\le 5c-3+3r$.
+When the exponents outside the Euler component belong to $\{2,4\}$
+or $\{2,4,6\}$, at least four or three of the corresponding divisor
+sums, respectively, are composite. We also study repeated divisibility
+on algebraic curves and give a sieve criterion for varying exponents.
+The finiteness and existence questions remain open in general.
+\end{abstract}
 
-\vfill
-\noindent{\sffamily\bfseries\color{ink} Proofs and supporting files}\par\smallskip
-\noindent Section~\ref{sec:open-problems} gives three conjectures on deficient integers and four more specific problems. Appendix~\ref{app:lean} explains which results have been formalized in Lean.\par
-\medskip
-\noindent{\sffamily\color{accent}\hyperref[sec:open-problems]{Open problems}\qquad\hyperref[app:lean]{Formal proofs}\qquad\hyperref[app:square-num]{Deletion identities}}
-\clearpage
-\markboth{Contents}{}
-{\small\tableofcontents}
-\clearpage
+\maketitle
 
 \input{sections/sec01_intro}
 \input{sections/sec02_supply_graph}
@@ -150,13 +144,12 @@ We also prove a finiteness result for repeated divisibility on a fixed curve and
 \clearpage
 \appendix
 \input{sections/appA_lean}
+\clearpage
 \input{sections/appB_comp}
 \input{sections/appC_counterexamples}
 \input{sections/appD_square_num}
 
-\clearpage
-\markboth{References}{}
-\phantomsection\addcontentsline{toc}{section}{References}
+\renewcommand{\bibliofont}{\small\raggedright}
 \bibliographystyle{amsplain}
 \bibliography{references}
 
