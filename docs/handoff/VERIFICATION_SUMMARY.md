@@ -1,7 +1,7 @@
 # Verification Summary — Odd Perfect Numbers (`PR 1` & `PR 2`)
 
 - **Date**: 2026-12-24
-- **Remote Execution Host**: Colab worker (`root@100.70.109.37:2223`)
+- **Execution Environment**: Remote Linux x86_64 verification host (for Lean 4, `leanchecker`, `lake comparator`, and TeX Live builds)
 - **Toolchains Used**:
   - Main Lean library & Palomar: `leanprover/lean4:v4.37.1`, Mathlib `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`
   - Unconditional `abc/` specialization: `leanprover/lean4:v4.34.1`, Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`, `openai/math` @ `25d68c071b4859f800ddbe07a3d51f37830104d2`
@@ -10,7 +10,7 @@
 
 ---
 
-## 1. PR 1 Verification (`gemini/handoff-01-lean-cleanup-and-license`, `15caa837eff5e85da12c31533b45bc0783b6354e`)
+## 1. PR 1 Verification (`gemini/handoff-01-lean-cleanup-and-license`, `1a74471a11cdf310c459b27041abe02ba75e7298` / `15caa837eff5e85da12c31533b45bc0783b6354e`)
 
 ### 1.1 Token-Equivalence & Static Hygiene
 - **Token-equivalence check** (`docs/handoff/logs/pr1_token_equiv.log`):
@@ -30,7 +30,7 @@
 ### 1.3 Unconditional `abc/` Project (`abc/`, `v4.34.1`, `openai/math@25d68c07`)
 | Command | Exit Code | Key Result |
 | --- | --- | --- |
-| `python3 abc/prepare.py /content/work/oddperfect_v79_oai/math` | `0` | Verified all 570 `upstream.sha256` digests and staged `MultiplierTransferOddPerfectV79.lean` |
+| `python3 abc/prepare.py <local-openai-math-checkout>` | `0` | Verified all 570 `upstream.sha256` digests and staged `MultiplierTransferOddPerfectV79.lean` |
 | `python3 verification/check.py abc` | `0` | `leanchecker succeeded for V79Unconditional.Main`; `abc: 3 distinct declarations match the report` (`oai_explicit_abc_discharges_ABC1001`, `odd_perfect_five_sixteenths_unconditional`, `prime_multiplier_transfer_unconditional`, axioms `[Classical.choice, Quot.sound, propext]`) |
 | `lake env leanchecker --verbose --fresh V79Unconditional.Main` | `0` | `replaying V79Unconditional.Main with --fresh` (~69m fresh replay) |
 
@@ -39,8 +39,8 @@
 ## 2. PR 2 Verification (`gemini/handoff-02-manuscript-audit-launch-handoff`)
 
 ### 2.1 Branch Disjointness & Protected Artifacts
-- `git diff --name-only main` touches **zero** files in `{LICENSE, lean/OddPerfect/Paper/*.lean}`.
-- `verification/lean-axioms.tsv` and `verification/abc-axioms.tsv` are **byte-identical** to `main` (`git diff --stat main -- verification/lean-axioms.tsv verification/abc-axioms.tsv` is empty).
+- `git diff --name-only origin/main` touches **zero** files in `{LICENSE, lean/OddPerfect/Paper/*.lean}`.
+- `verification/lean-axioms.tsv` and `verification/abc-axioms.tsv` are **byte-identical** to `main`.
 
 ### 2.2 Manuscript Build (`make paper`)
 - **Command**: `make paper` (`cd paper && pdflatex -interaction=nonstopmode -halt-on-error main.tex && bibtex main && pdflatex -interaction=nonstopmode -halt-on-error main.tex && pdflatex -interaction=nonstopmode -halt-on-error main.tex && cp paper/main.pdf PrimeDivisors.pdf`)
@@ -90,7 +90,7 @@ perfect_completion = False
 ### 2.4 Launch Package Validation (`launch/`, Zero External Submissions)
 
 #### Palomar (`launch/palomar/`, `v4.37.1`)
-Verified on an isolated copy (`/tmp/palomar_verify_m4`) with `bash scripts/verify.sh` (exit code `0`):
+Verified on an isolated copy on the remote Linux x86_64 verification host with `bash scripts/verify.sh` (exit code `0`):
 1. `python3 scripts/check-lean-sources.py`: exit `0` (all `.lean` files have `module` headers, valid UTF-8, `<= 10,000` lines, 0 symlinks).
 2. `ruby scripts/validate-formalization.rb formalization.yaml`: exit `0` (`v0.4`, `Apache-2.0`, 0 `TEMPLATE` values).
 3. Zero-cheat scan excluding `Challenge.lean` (plus unscrubbed-comment scan): `0` matches.
@@ -102,16 +102,20 @@ Verified on an isolated copy (`/tmp/palomar_verify_m4`) with `bash scripts/verif
    - `nanoda kernel accepts the solution`
    - `Lean default kernel accepts the solution`
    - `Your solution is okay!`
+8. **Scope**: `OddPerfect.Palomar.odd_perfect_five_sixteenths_from_explicit_abc` takes the explicit `abc` bound as a hypothesis; unconditional discharge of that hypothesis lives in the separate `abc/` project (`v4.34.1`, `V79Unconditional.Main`).
 
 #### Prove2.me (`launch/prove2me/`, `v4.33.1`, Mathlib `0df444a3`)
-Verified via `python3 scripts/validate_local.py --lake-dir /content/work/prove2me_v433_cache` (exit code `0`):
-- `[STATIC OK] Verified 9 theorem/solution pairs against 0df444a360eaa60ab8c11dca51a86af692955474`
-- `lake build` of all 9 `Theorems.Thm_*` modules: `Build completed successfully (1194 jobs).`
-- All 9 `Thm_*.lean` files verified via `lake env lean` and all 9 `Sol_*.lean` files verified via `lake env lean -DwarningAsError=true` (exit `0`).
+Verified via `python3 launch/prove2me/scripts/validate_local.py --lake-dir <v4.33.1-lake-cache>` on the remote Linux x86_64 verification host (exit code `0`):
+- **Architecture**: Prove2.me stages 8 independent leaf solutions (`Sol_*`) plus 1 DAG master (`Sol_OddPerfect_odd_perfect_local_and_counting_master`) that imports the 8 `Theorems.Thm_*` interfaces for DAG upload.
+- **Staged static + Lake checks**: `[STATIC OK] Verified 9 theorem/solution pairs against 0df444a360eaa60ab8c11dca51a86af692955474`; `lake build` of all 9 `Theorems.Thm_*` modules (`1194` jobs); all 9 `Thm_*.lean` checked with `lake env lean`; all 9 `Sol_*.lean` checked with `lake env lean -DwarningAsError=true`.
+- **Isolated end-to-end replay (excluding stub `.olean`s)**: `verify_end_to_end_replay` compiles all 8 proved leaf `Sol_*` files into `Theorems/Thm_*.olean` inside a fresh temporary directory (with stub `.lake/build/lib/lean` removed from `LEAN_PATH`), compiles the composed master against those proved `.olean`s with `-DwarningAsError=true`, and asserts via `#print axioms` that **zero `sorryAx`** appears across all 9 theorems:
+  - `[AXIOMS OK]` on all 8 leaves + `OddPerfect.odd_perfect_local_and_counting_master`: `['Classical.choice', 'Quot.sound', 'propext']`
+  - `[REPLAY OK] End-to-end master composition verified with ZERO sorryAx across all 9 theorems!`
 
 #### Hexagon (`launch/hexagon/`)
 - Pure-ASCII check on `launch/hexagon/main.tex`: `152,535` bytes, `0` non-ASCII bytes, byte-identical to `main.tex` inside `launch/hexagon/odd_perfect_numbers_hexagon.zip`.
-- Isolated two-pass `pdflatex -interaction=nonstopmode -halt-on-error main.tex` in `/tmp/hex_test`: exit `0`, `Output written on main.pdf (43 pages, 699306 bytes).`, `0` errors, `0` warnings, `0` `??` references.
+- Metadata (`hexagon_metadata.json`, `HEXAGON_METADATA.txt`): **DRAFT templates** with `authorshipMode`, `humanUnderstanding`, and `license` set to `SUBMITTER_TO_CONFIRM`, all four confirmation flags (`correctnessConfirmed`, `communityInterestConfirmed`, `citationsConfirmed`, `rightsConfirmed`) cleared to `false`, and `comments` recording `C = 10^82, the largest decimal power that beats 10^1500 via this estimate`.
+- Isolated two-pass `pdflatex -interaction=nonstopmode -halt-on-error main.tex` in an empty temporary directory: exit `0`, `Output written on main.pdf (43 pages, 699306 bytes).`, `0` errors, `0` warnings, `0` `??` references.
 
 ---
 

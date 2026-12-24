@@ -1,6 +1,9 @@
 ================================================================================
-HEXAGON SUBMISSION METADATA -- ODD PERFECT NUMBERS PAPER (READY FOR DRAG & DROP)
+HEXAGON SUBMISSION METADATA -- ODD PERFECT NUMBERS PAPER (DRAFT TEMPLATE)
 ================================================================================
+
+STATUS: DRAFT TEMPLATE -- SUBMITTER MUST REVIEW AUTHORSHIP, UNDERSTANDING,
+LICENSE, AND ATTESTATIONS BEFORE DEPOSIT.
 
 UPLOAD FILE:
 odd_perfect_numbers_hexagon.zip
@@ -29,20 +32,22 @@ MSC Code 2: 11D61 (Exponential Diophantine equations)
 MSC Code 3: 68V20 (Formalization of mathematics in connection with theorem provers)
 
 --------------------------------------------------------------------------------
-AUTHORSHIP / PROVENANCE
+AUTHORSHIP / PROVENANCE (SUBMITTER TO CONFIRM BEFORE DEPOSIT)
 --------------------------------------------------------------------------------
-Authorship Mode: no-human-author-claimed
+Authorship Mode: SUBMITTER_TO_CONFIRM (e.g., no-human-author-claimed)
 Authors: Jacob Alan Sussman
 Sponsor Name: Jacob Alan Sussman
 AI Systems: ChatGPT (OpenAI), Gemini (Google)
-Human Understanding: none
-License: CC BY 4.0
+Human Understanding: SUBMITTER_TO_CONFIRM (e.g., none / some / full)
+License: SUBMITTER_TO_CONFIRM (e.g., CC BY 4.0)
+Attestations (correctnessConfirmed, communityInterestConfirmed,
+  citationsConfirmed, rightsConfirmed): ALL FALSE IN DRAFT -- SUBMITTER MUST CONFIRM
 Repository: https://github.com/jacobalansussman/odd-perfect-numbers
 
 --------------------------------------------------------------------------------
 COMMENTS
 --------------------------------------------------------------------------------
-43 pages. Includes updated Conjecture 11.6 (denominator bound with sharp threshold C = 10^82 yielding N < 10^1486 < 10^1500 under Proposition 11.7). Companion Lean 4 verification across two pinned projects: main library on Lean v4.37.1 (Mathlib 58f6e1ab, 48 modules, 454 declarations, standard axioms only) and unconditional abc specialization on Lean v4.34.1 (Mathlib d13f23b7, importing openai/math@25d68c07). Repository: https://github.com/jacobalansussman/odd-perfect-numbers
+43 pages. Includes updated Conjecture 11.6 (denominator bound with C = 10^82, the largest decimal power that beats 10^1500 via this estimate, yielding N < 10^1486 < 10^1500 under Proposition 11.7). Companion Lean 4 verification across two pinned projects: main library on Lean v4.37.1 (Mathlib 58f6e1ab, 48 modules, 454 declarations, standard axioms only) and unconditional abc specialization on Lean v4.34.1 (Mathlib d13f23b7, importing openai/math@25d68c07). Repository: https://github.com/jacobalansussman/odd-perfect-numbers
 
 --------------------------------------------------------------------------------
 ABSTRACT

@@ -13,13 +13,16 @@ Checks:
 """
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 EXPECTED_ENV = "0df444a360eaa60ab8c11dca51a86af692955474"
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 CHEAT_RE = re.compile(
     r"(?:^|\s)(?:sorry|admit|axiom|unsafe|implemented_by|native_decide|sorryAx|ofReduceBool)\b"
 )
@@ -137,6 +140,99 @@ def compile_in_lake(root: Path, spec: dict, lake_dir: Path) -> None:
         )
 
     print(f"[COMPILE OK] All {len(spec['theorems'])} Thm_* and Sol_* verified under Lake!")
+    verify_end_to_end_replay(root, spec, lake_dir)
+
+
+def verify_end_to_end_replay(root: Path, spec: dict, lake_dir: Path) -> None:
+    """Compile a temporary end-to-end replay substituting proved Sol_* leaves for sorry stubs,
+    compose the master theorem, and verify #print axioms has zero sorryAx."""
+    ns = spec["ns"]
+    theorems = spec["theorems"]
+    leaves = theorems[:-1]
+    master = theorems[-1]
+    assert master["name"] == spec["headline"]
+
+    base_lean_path = subprocess.check_output(
+        ["lake", "env", "printenv", "LEAN_PATH"], cwd=lake_dir, text=True
+    ).strip()
+    lean_bin = subprocess.check_output(
+        ["lake", "env", "which", "lean"], cwd=lake_dir, text=True
+    ).strip()
+
+    lake_build_lib = (lake_dir / ".lake" / "build" / "lib" / "lean").resolve()
+    dep_paths = [
+        p for p in base_lean_path.split(os.pathsep)
+        if p and Path(p).resolve() != lake_build_lib
+    ]
+
+    with tempfile.TemporaryDirectory(prefix="prove2me_replay_") as tmp_str:
+        tmp_dir = Path(tmp_str)
+        replay_thms_dir = tmp_dir / "Theorems"
+        replay_thms_dir.mkdir(parents=True, exist_ok=True)
+
+        env = os.environ.copy()
+        env["LEAN_PATH"] = os.pathsep.join([str(tmp_dir), *dep_paths])
+
+        print(f"[REPLAY] Compiling {len(leaves)} proved leaves in isolated temp dir (excluding stub .oleans) ...")
+        for t in leaves:
+            short = t["name"].replace(".", "_")
+            leaf = t["name"].split(".")[-1]
+            sol_src = (root / "staged" / "Solutions" / f"Sol_{short}.lean").read_text(encoding="utf-8")
+            assert "\ntheorem solution" in sol_src, f"Missing `theorem solution` in Sol_{short}.lean"
+            replay_src = (
+                sol_src.replace("\ntheorem solution", f"\nnamespace {ns}\n\ntheorem {leaf}", 1)
+                + f"\nend {ns}\n"
+            )
+            lean_file = replay_thms_dir / f"Thm_{short}.lean"
+            olean_file = replay_thms_dir / f"Thm_{short}.olean"
+            lean_file.write_text(replay_src, encoding="utf-8")
+            subprocess.run(
+                [lean_bin, "-DwarningAsError=true", "-o", str(olean_file), str(lean_file)],
+                cwd=tmp_dir,
+                env=env,
+                check=True,
+            )
+
+        m_short = master["name"].replace(".", "_")
+        m_leaf = master["name"].split(".")[-1]
+        m_sol = (root / "staged" / "Solutions" / f"Sol_{m_short}.lean").read_text(encoding="utf-8")
+        assert "\ntheorem solution" in m_sol
+        axioms_cmds = "\n".join(f"#print axioms {t['name']}" for t in theorems)
+        master_replay_src = (
+            m_sol.replace("\ntheorem solution", f"\nnamespace {ns}\n\ntheorem {m_leaf}", 1)
+            + f"\nend {ns}\n\n{axioms_cmds}\n"
+        )
+        master_file = tmp_dir / "MasterReplay.lean"
+        master_file.write_text(master_replay_src, encoding="utf-8")
+
+        print(f"[REPLAY] Compiling MasterReplay.lean with -DwarningAsError=true and checking #print axioms ...")
+        res = subprocess.run(
+            [lean_bin, "-DwarningAsError=true", str(master_file)],
+            cwd=tmp_dir,
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        combined = (res.stdout or "") + (res.stderr or "")
+        if res.returncode != 0:
+            raise RuntimeError(f"MasterReplay failed (exit {res.returncode}):\n{combined}")
+        assert "sorryAx" not in combined, f"Found sorryAx in MasterReplay output:\n{combined}"
+
+        for t in theorems:
+            tname = t["name"]
+            m_no = re.search(rf"'{re.escape(tname)}'\s+does not depend on any axioms", combined)
+            m_ax = re.search(rf"'{re.escape(tname)}'\s+depends on axioms:\s*\[([^\]]*)\]", combined, flags=re.S)
+            if m_no:
+                axioms = set()
+            elif m_ax:
+                axioms = {a.strip() for a in m_ax.group(1).split(",") if a.strip()}
+            else:
+                raise AssertionError(f"Missing `#print axioms` output for {tname}:\n{combined}")
+            extra = axioms - ALLOWED_AXIOMS
+            assert not extra, f"Forbidden axioms for {tname}: {extra}"
+            print(f"  [AXIOMS OK] {tname}: {sorted(axioms)}")
+
+    print(f"[REPLAY OK] End-to-end master composition verified with ZERO sorryAx across all {len(theorems)} theorems!")
 
 
 def main() -> int:
