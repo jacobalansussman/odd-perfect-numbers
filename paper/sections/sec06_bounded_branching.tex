@@ -1,0 +1,130 @@
+\section{Composite rows and growth on a subset of primes}\label{sec:bounded-branching}
+
+\subsection{What the finite certificates prove}
+A regular row is \emph{pure} if $S_p$ is prime and \emph{split} if $S_p$ is composite. Set
+\[
+ b(N)=\#\{p\mid N:p\ \text{prime},\ p\ne Q,\ S_p\ \text{composite}\}.
+\]
+\begin{theorem}[Composite regular rows]\label{thm:bsplit}
+Let $N$ be odd and perfect. If every regular exponent belongs to $\{2,4\}$, then $b(N)\ge4$. If every regular exponent belongs to $\{2,4,6\}$, then $b(N)\ge3$.
+\end{theorem}
+
+\begin{proof}[Computer-assisted proof]
+We give the reduction and specify the checked finite calculation. Write $V=\mathcal P(N)$. The input consists of $V$, $Q$, the exponents, the identity $\prod_{p\in V} I(p^{a_p})=2$, and two kinds of restrictions. Every prime divisor of a regular row belongs to $V$, as does every odd prime divisor of $Q+1$. For each $q\in V$ we have
+\[
+          \sum_{p\in V\setminus\{Q\}}v_q(S_p)+v_q(Q+1)\le a_q .
+\]
+These follow from Section~\ref{sec:supply-graph} and $Q+1\mid S_Q$.
+In particular the use of $Q+1$ is valid for every permitted Euler exponent.
+
+\paragraph{Chains of prime values.}
+Draw only the arrows from a pure row $p$ to the prime $S_p$. Each arrow strictly increases the prime. For a fixed exponent the target determines the source by monotonicity. The exponents two and four cannot give the same target, since
+\[
+ (2v^2+v)^2 < 4G_5(v)-3 < (2v^2+v+1)^2\qquad(v\ge3)
+\]
+whereas $4G_3(u)-3=(2u+1)^2$. Thus in the first problem the components are paths (possibly singletons) ending at a split row or at $Q$. In particular there are $b(N)+1$ starting vertices.
+
+For the second problem the same argument excludes a collision between exponents two and six. For $v\ge6$, $64G_7(v)-48$ lies strictly between the squares of $8v^3+4v^2+3v+2$ and the next integer, whereas $64G_3(u)-48$ is a square. At $v=3,5$ one checks $4G_7(v)-3=4369,78121$ directly.
+
+If $G_7(x)=G_5(y)$ is prime, the remaining collision is constrained by
+\[
+ x\equiv4\bmod5,\quad x\ge19,\qquad y\equiv6\bmod7,\quad
+ y\not\equiv1\bmod5,\quad y\ge13,\quad y^4<2x^6 .
+\]
+The congruences and small exceptions are checked in \code{merger\_46\_locks}. None of $G_3,G_5,G_7$ takes the value $4$ modulo five, by evaluation on the five residues. Thus $x$ has no pure predecessor. Removing these extra starting vertices leaves disjoint paths with $b(N)+1$ starts. The removed primes still contribute to abundancy, and the second certificate bounds their product separately.
+
+\paragraph{Bounding a path without a length cutoff.}
+If a path starts at $v$, an upper bound on its abundancy product is
+\[
+              F(v)=\frac{v}{v-1}\frac{v^2+v}{v^2+v-1}.
+\]
+Indeed, a successor $w$ satisfies $w\ge v^2+v+1$. For $t=v^2+v$ we have $F(t+1)\le t/(t-1)$ by cross multiplication. Since $F$ decreases, $I(v^{a_v})F(w)\le F(v)$. Backward induction from the terminal vertex proves the bound. The extra starting vertices above are handled by \code{sideLeaves\_chain\_prod\_le}.
+
+\paragraph{Exhaustion.}
+Assume $b(N)\le3$ or $b(N)\le2$, respectively. A certificate node either branches on membership of a prime, branches on its possible roles, or invokes a proved exclusion test. Rows already assigned force additional primes and consume parts of the valuation bounds. The tests at leaves check column capacity, lower or upper bounds for abundancy, or the number of composite rows. The verifiers also justify the pruning of impossible roles. Appendix~\ref{app:comp} gives the exact counts. The two evaluations \code{bsplit24\_cert\_valid} and \code{bsplit246\_cert\_valid}, the proofs of soundness of the tables and the recursive verifiers, and the extraction of their inputs from $N$ yield the claims. The final declarations are listed in Appendix~\ref{app:lean}.
+\end{proof}
+
+\subsection{A recurrence on a subset of vertices}
+\label{subsec:open-subcore-digraph}
+
+We now turn from bounded split-row count to bounded-exponent supply graphs of arbitrary rank. Let $B \subseteq V \setminus \{Q\}$ be an induced subcore of $G(N)$ with vertex heights $h(v) = \log v > 0$, integer edge multiplicities $e(u, v) = e_{u \to v} \in \ZZ_{\ge 0}$, regular exponents $d(u) = a_u \ge d_{\min} \ge 2$, outgoing boundary mass $q_{\mathrm{out}}(u) \ge 0$, incoming boundary mass $q_{\mathrm{in}}(v) \ge 0$, and row-abundancy slack $\varepsilon(u) \ge 0$ obeying exact balance:
+\begin{equation}
+\label{eq:open-subcore-balance}
+\sum_{v \in B} e(u, v) h(v) + q_{\mathrm{out}}(u) \,=\, d(u) h(u) + \varepsilon(u), \qquad
+\sum_{u \in B} e(u, v) h(v) + q_{\mathrm{in}}(v) \,=\, d(v) h(v).
+\end{equation}
+
+Given an auxiliary nonnegative incoming boundary supply $s_{\mathrm{in}} : B \to \RR_{\ge 0}$, define the \emph{edge-restricted recursive excess potential} $E_k : B \to \RR$ ($k \in \ZZ_{\ge 0}$) and shifted nonnegative potential $g_k(v) := h(v) + E_k(v)$ by
+\begin{equation}
+\label{eq:edge-restricted-rec}
+E_0(v) \;:=\; -h(v), \qquad
+E_{k+1}(v) \;:=\; -h(v) + s_{\mathrm{in}}(v) + \sum_{\substack{u \in B \\ e(u, v) > 0}} \max\bigl(0,\, e(u, v) h(v) + E_k(u)\bigr).
+\end{equation}
+The restriction $e(u, v) > 0$ in \eqref{eq:edge-restricted-rec} is essential: omitting it allows absent edges ($e(u, v) = 0$) to contribute $\max(0, E_k(u)) > 0$ spuriously, changing the iteration after the first step (an explicit $2$-vertex counterexample to the unrestricted recurrence is recorded in Appendix~\ref{app:counterexamples}).
+
+\begin{theorem}[A boundary identity and a growth inequality]
+\label{thm:open-subcore-growth}
+Under \eqref{eq:open-subcore-balance} and \eqref{eq:edge-restricted-rec}:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Exact co-area identity)}
+\begin{equation}
+\label{eq:coarea-bdy}
+\sum_{u, v \in B} e(u, v) h(v)\bigl(h(v) - h(u)\bigr) \,=\, \sum_{u \in B} h(u) q_{\mathrm{out}}(u) - \sum_{v \in B} h(v) q_{\mathrm{in}}(v) - \sum_{u \in B} h(u) \varepsilon(u).
+\end{equation}
+\item \emph{(Exact depth-$1$ energy identity)}
+\begin{align}
+\label{eq:depth1-bdy}
+\sum_{v \in B} h(v) g_1(v) &\,=\, \frac{1}{2}\sum_{e(u, v) > 0} h(v)\bigl|e(u, v) h(v) - h(u)\bigr| + \frac{1}{2}\sum_{e(u, v) > 0} \bigl(e(u, v) - 1\bigr) h(v) h(u) \nonumber\\
+&\quad + \sum_{v \in B} h(v) s_{\mathrm{in}}(v) + \frac{1}{2}\Bigl(\sum_{u \in B} h(u) q_{\mathrm{out}}(u) - \sum_{v \in B} h(v) q_{\mathrm{in}}(v) - \sum_{u \in B} h(u) \varepsilon(u)\Bigr).
+\end{align}
+\item \emph{(One step under a cap)} Let $\eta > 0$ and suppose $E_j(u) \le \eta h(u)$ for every $u \in B$ (equivalently $0 \le g_j(u) \le (1 + \eta) h(u)$). Then the outgoing boundary leakage $\sum_{u \in B} h(u) q_{\mathrm{out}}(u)$ cancels with nonnegative net coefficient, giving
+\begin{equation}
+\label{eq:exp-growth-bdy}
+\frac{d_{\min}}{1 + \eta} \sum_{u \in B} h(u) g_j(u) + \sum_{v \in B} h(v)\bigl(s_{\mathrm{in}}(v) - q_{\mathrm{in}}(v)\bigr) - \sum_{u \in B} h(u) \varepsilon(u)
+\,\le\, \sum_{v \in B} h(v) g_{j+1}(v).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Expanding the left-hand side of \eqref{eq:coarea-bdy} gives
+\[
+\sum_{v \in B} h(v)\Bigl(\sum_{u \in B} e(u, v) h(v)\Bigr) - \sum_{u \in B} h(u)\Bigl(\sum_{v \in B} e(u, v) h(v)\Bigr).
+\]
+Substituting \eqref{eq:open-subcore-balance} cancels $\sum_{v \in B} d(v) h(v)^2$ identically and leaves the right-hand side of \eqref{eq:coarea-bdy}.
+
+(b) Since $E_0(u) = -h(u)$, we have $g_1(v) = s_{\mathrm{in}}(v) + \sum_{e(u, v) > 0} \max(0, e(u, v) h(v) - h(u))$. Writing $\max(0, x) = \frac{1}{2}|x| + \frac{1}{2} x$ and splitting $h(v)(e(u, v) h(v) - h(u)) = e(u, v) h(v)(h(v) - h(u)) + (e(u, v) - 1) h(v) h(u)$ on every active edge $e(u, v) > 0$, then substituting \eqref{eq:coarea-bdy}, yields \eqref{eq:depth1-bdy}.
+
+(c) For every active edge $e(u, v) > 0$, we have $\max(0, e(u, v) h(v) + E_j(u)) \ge e(u, v) h(v) + g_j(u) - h(u)$. Multiplying by $h(v) > 0$, summing over active edges, and subtracting \eqref{eq:coarea-bdy} yields
+\[
+\sum_{v \in B} h(v) g_{j+1}(v) \,\ge\, \sum_{v \in B} h(v) s_{\mathrm{in}}(v) + \sum_{u \in B} h(u) q_{\mathrm{out}}(u) - \sum_{v \in B} h(v) q_{\mathrm{in}}(v) - \sum_{u \in B} h(u) \varepsilon(u) + \Sigma_{\mathrm{act}},
+\]
+where $\Sigma_{\mathrm{act}} := \sum_{e(u, v) > 0} \bigl((e(u, v) - 1) h(v) h(u) + h(v) g_j(u)\bigr)$. Since $e(u, v) \ge 1$ on every active edge and $0 \le g_j(u) \le (1 + \eta) h(u)$, we have
+\begin{align*}
+(1 + \eta)\bigl((e(u, v) - 1) h(u) + g_j(u)\bigr)
+&\,=\, (e(u, v) - 1)(1 + \eta) h(u) + (1 + \eta) g_j(u) \\
+&\,\ge\, (e(u, v) - 1) g_j(u) + g_j(u) \,=\, e(u, v) g_j(u).
+\end{align*}
+Dividing by $1 + \eta > 0$, multiplying by $h(v)$, and summing over all $(u, v)$ gives
+\[
+\Sigma_{\mathrm{act}} \,\ge\, \frac{1}{1 + \eta} \sum_{u \in B} \Bigl(\sum_{v \in B} e(u, v) h(v)\Bigr) g_j(u)
+\,=\, \frac{1}{1 + \eta} \sum_{u \in B} \bigl(d(u) h(u) + \varepsilon(u) - q_{\mathrm{out}}(u)\bigr) g_j(u).
+\]
+Using $d(u) \ge d_{\min}$, $\varepsilon(u) g_j(u) \ge 0$, and $g_j(u) q_{\mathrm{out}}(u) \le (1 + \eta) h(u) q_{\mathrm{out}}(u)$, the term $-\frac{1}{1+\eta} q_{\mathrm{out}}(u) g_j(u)$ is bounded below by $-h(u) q_{\mathrm{out}}(u)$, canceling $+\sum_u h(u) q_{\mathrm{out}}(u)$ exactly. Collecting terms produces \eqref{eq:exp-growth-bdy}.
+\end{proof}
+
+\begin{corollary}[A finite stopping test]\label{cor:anchor-exp-growth}
+Set $G_j=\sum_{u\in B}h(u)g_j(u)$, $\rho=d_{\min}/(1+\eta)>1$ and
+\[
+ \beta=\sum_{u\in B} h(u)\bigl(q_{\rm in}(u)+\varepsilon(u)-s_{\rm in}(u)\bigr),
+ \qquad C_B=(1+\eta)\sum_{u\in B} h(u)^2 .
+\]
+If $E_j(u)\le\eta h(u)$ for all vertices and $1\le j\le n+1$, then
+\[
+ \rho^n\big((\rho-1)G_1-\beta\big)\le(\rho-1)C_B-\beta .
+\]
+In particular, if $(\rho-1)G_1>\beta$, some finite iterate must exceed the cap at some vertex.
+\end{corollary}
+\begin{proof}
+The preceding inequality gives $G_{j+1}\ge\rho G_j-\beta$ at each allowed step. Subtract the fixed point $\beta/(\rho-1)$ and iterate $n$ times. Finally $G_{n+1}\le C_B$ by the final cap.
+\end{proof}
+This test specifies the range of validity of the iteration. To apply it to the exclusion of a family one must still prove a positive initial margin and explain why crossing the cap contradicts the arithmetic of that family. A growing iterate alone gives no such contradiction.

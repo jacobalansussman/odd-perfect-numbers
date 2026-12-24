@@ -1,0 +1,123 @@
+\section{Local restrictions on paths}\label{sec:recip-pade}
+
+For a regular vertex $p$ write $n_p=a_p+1$, so $S_p=G_{n_p}(p)$ with $G_n(X)=1+X+\cdots+X^{n-1}$. The next two facts concern actual paths. The subsequent congruences give tests for more specific configurations.
+
+\subsection{Squares and orientations}
+\begin{lemma}[Exclusion of Pure Even-Power Rows]
+\label{lem:ljunggren-exclusion}
+Let $p$ and $y$ be odd primes and $a_p, a_y \in 2\ZZ_{>0}$ be positive even integers. The equation $\sigma(p^{a_p}) = y^{a_y}$ has the unique solution $(p, a_p, y, a_y) = (3, 4, 11, 2)$, namely $\sigma(3^4) = 121 = 11^2$. Moreover, in any odd perfect number $N$, if $3^4 \parallel N$ and $11^2 \parallel N$, then $S_{11} = \sigma(11^2) = 133 = 7 \cdot 19$ has at least two distinct prime factors, so $11$ has out-degree at least~$2$ in $G(N)$.
+\end{lemma}
+
+\begin{proof}
+Writing $n = a_p + 1 \ge 3$ odd and $q = a_y \ge 2$ even, the equation $\sigma(p^{a_p}) = (p^n - 1)/(p - 1) = y^q$ implies that $(p^n - 1)/(p - 1)$ is a square ($y^{a_y/2}$ squared). By the square case of the Nagell--Ljunggren theorem~\cite[Theorem NL]{NL}, the only integer solutions to $(x^n - 1)/(x - 1) = z^2$ with $x > 1$ and $n \ge 3$ are $(x, n, z) = (3, 5, 11)$ and $(7, 4, 20)$. Since $n = a_p + 1$ is odd, only $(p, a_p, y^{a_y/2}) = (3, 4, 11)$ occurs, forcing $y = 11$ and $a_y = 2$. Finally, $\sigma(11^2) = 1 + 11 + 121 = 133 = 7 \cdot 19$, so $7, 19 \mid N$ and $11$ has outgoing arrows to both $7$ and $19$.
+\end{proof}
+\begin{lemma}[Strong-Connectivity Monotonicity on Degree-$2$ Paths]
+\label{lem:oneway-monotone}
+Let $v_0, v_1, \dots, v_{m+1}$ be a path in $G_{\mathrm{undir}}(N)$ whose interior vertices $v_1, \dots, v_m$ all have degree~$2$ in $G_{\mathrm{undir}}(N)$. Classify each edge $\{v_i, v_{i+1}\}$ ($0 \le i \le m$) as \emph{forward} ($v_i \to v_{i+1}$ only), \emph{backward} ($v_{i+1} \to v_i$ only), or \emph{reciprocal} (both arrows present).
+\begin{enumerate}[label=(\alph*)]
+\item The path cannot contain both a forward-only edge and a backward-only edge. Thus all one-way arrows along the path share a common orientation.
+\item If the endpoint $v_0$ has degree~$1$ in $G_{\mathrm{undir}}(N)$, then every edge $\{v_i, v_{i+1}\}$ ($0 \le i \le m$) must be reciprocal.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Suppose for contradiction that $\{v_i, v_{i+1}\}$ is forward-only and $\{v_j, v_{j+1}\}$ is backward-only ($0 \le i, j \le m$, $i \neq j$).
+\begin{itemize}
+\item If $i < j$, consider the interior block $W := \{v_{i+1}, \dots, v_j\} \subsetneq V$. Because every vertex in $W$ has degree~$2$ in $G_{\mathrm{undir}}(N)$, the only edges crossing between $W$ and $W^c$ are $\{v_i, v_{i+1}\}$ (which enters $W$ only) and $\{v_j, v_{j+1}\}$ (which also enters $W$ only). Hence $E_{\mathrm{out}}(W) = 0$, contradicting Theorem~\ref{thm:bscc}.
+\item If $j < i$, consider $W := \{v_{j+1}, \dots, v_i\} \subsetneq V$. The only crossing edges are $\{v_j, v_{j+1}\}$ and $\{v_i, v_{i+1}\}$, both leaving $W$ only, giving $E_{\mathrm{in}}(W) = 0$, again contradicting Theorem~\ref{thm:bscc}.
+\end{itemize}
+(b) If $\deg(v_0) = 1$, then for any $0 \le b \le m$, the prefix $W_b := \{v_0, v_1, \dots, v_b\} \subsetneq V$ is connected to $W_b^c$ solely by the single edge $\{v_b, v_{b+1}\}$. By Theorem~\ref{thm:bscc}, both $E_{\mathrm{out}}(W_b) > 0$ and $E_{\mathrm{in}}(W_b) > 0$, forcing $\{v_b, v_{b+1}\}$ to be reciprocal.
+\end{proof}
+
+\subsection{A first-order test at a prime square}
+The equation $G_v(z)=vt$ occurs when a row contains one factor of the prime $t$ and the remaining factor is its length. The multiplicity of the next neighbor does not enter the conclusion.
+
+\begin{theorem}[The single-factor case]
+\label{thm:j1-patch}
+Let $v, z, t, b, n_b, r \in \ZZ_{\ge 0}$ satisfy $v \ge 5$, $z \ge 3$, $t$ prime, and
+\begin{enumerate}[label=(\roman*)]
+\item $\displaystyle \sum_{i=0}^{v-1} z^i \,=\, v t$,
+\item $z b^r \;\equiv\; 1 + t \pmod{t^2}$,
+\item $v \mid n_b$, \quad $b^{n_b} \equiv 1 \pmod{t^2}$, \quad and \quad $t \nmid n_b$.
+\end{enumerate}
+Then no such tuple exists.
+\end{theorem}
+\begin{proof}
+First we verify $z < t$. Since $v \ge 5$ and $z \ge 3$, induction on $v - 5$ gives $v z < z^{v-1}$ (base $v = 5$: $5 z < 27 z \le z^4$ since $z^3 \ge 27$; step: $(v+1)z = v z + z < z^{v-1} + z < 3 z^{v-1} \le z^v$). Hence
+\[
+v z \;<\; z^{v-1} \;<\; \sum_{i=0}^{v-1} z^i \,=\, v t,
+\]
+so $z < t$.
+
+Write $n_b = v m$ with $m \in \ZZ_{\ge 1}$ (by (iii)). Multiplying (i) by $z - 1$ gives
+\[
+z^v \,=\, 1 + v(z - 1) t.
+\]
+Using the binomial congruence $(1 + c t)^k \equiv 1 + k c t \pmod{t^2}$ for all $c \in \ZZ$ and $k \in \ZZ_{\ge 0}$, we raise $z^v$ to the $m$-th power:
+\[
+z^{v m} \,=\, (z^v)^m \;\equiv\; 1 + v m (z - 1) t \pmod{t^2}.
+\]
+By (iii), $b^{v m} = b^{n_b} \equiv 1 \pmod{t^2}$, so $(b^{v m})^r \equiv 1 \pmod{t^2}$. Raising (ii) to the $v m$-th power therefore gives
+\[
+1 + v m (z - 1) t \;\equiv\; z^{v m} (b^{v m})^r \,=\, (z b^r)^{v m} \;\equiv\; (1 + t)^{v m} \;\equiv\; 1 + v m t \pmod{t^2}.
+\]
+Subtracting yields
+\[
+t^2 \;\big|\; v m (z - 2) t \,=\, n_b (z - 2) t,
+\]
+and dividing by $t > 0$ gives $t \mid n_b (z - 2)$. Since $t$ is prime and $t \nmid n_b$, we must have $t \mid (z - 2)$. However, $z \ge 3$ and $z < t$ imply $0 < z - 2 < t$, a contradiction.
+\end{proof}
+
+\subsection{A second congruence at the preceding prime}
+\label{subsec:lr-predecessor}
+
+A closely related first-order congruence modulo the square of a neighboring prime $w^2$ obstructs a change of orientation whenever the residual linear combination $D = b C - L$ lies strictly between $0$ and $w$.
+
+\begin{theorem}[A size test]
+\label{thm:lr-predecessor}
+Let $w$ be a prime, let $n, L, b, D \in \ZZ_{\ge 0}$, and let $Z, x, C \in \ZZ$ satisfy
+\begin{enumerate}[label=(\roman*)]
+\item $w \nmid n$ and $Z^n \equiv 1 \pmod{w^2}$;
+\item $x^L = 1 + C w$;
+\item $Z x^b \equiv 1 + w \pmod{w^2}$;
+\item $D = b C - L$ with $0 < D < w$.
+\end{enumerate}
+Then no such tuple exists.
+\end{theorem}
+\begin{proof}
+Raise (iii) to the $(n L)$-th power modulo $w^2$. On the right-hand side,
+\[
+(1 + w)^{n L} \;\equiv\; 1 + n L w \pmod{w^2}.
+\]
+On the left-hand side, writing $(Z x^b)^{n L} = (Z^n)^L (x^L)^{b n}$, we have $(Z^n)^L \equiv 1 \pmod{w^2}$ by (i) and
+\[
+(x^L)^{b n} \,=\, (1 + C w)^{b n} \;\equiv\; 1 + b n C w \pmod{w^2}
+\]
+by (ii). Equating both sides modulo $w^2$ yields
+\[
+w^2 \;\big|\; n(b C - L) w \,=\, n D w,
+\]
+whence $w \mid n D$. Since $w$ is prime and $w \nmid n$, this forces $w \mid D$, contradicting $0 < D < w$.
+\end{proof}
+
+\subsection{Polynomial identities for lifting}
+For $d\ge1$ set
+\begin{align*}
+ P_1&=(d+2)X-2d,&Q_1&=(d-2)X-2d,\\
+ P_2&=(d+1)(d+2)X^2-6d(d+1)X+6d^2,\\
+ Q_2&=(d-1)(d-2)X^2-6d(d-1)X+6d^2.
+\end{align*}
+\begin{lemma}\label{thm:pade-identities}
+For $i=1,2$ one has $X^{2i+1}\mid P_i^d-(1-X)^2Q_i^d$ in $\ZZ[X]$.
+\end{lemma}
+\begin{proof}
+For $P=P_i,Q=Q_i$ consider $F=(P/Q)^d/(1-X)^2$ as a formal series over $\QQ$. Both constant terms are equal and nonzero. Direct multiplication gives
+\[
+ (1-X)PQ\, F'/F=d(1-X)(P'Q-PQ')+2PQ
+ =\begin{cases}
+ 2(d^2-4) X^2 &i=1,\\
+ 2(d^2-4)(d^2-1) X^4 &i=2 .
+ \end{cases}
+\]
+Thus $F(0)=1$ and $F'$ vanishes to order at least $2i$. Clearing denominators gives the stated coefficient vanishings over $\QQ$, hence over $\ZZ$. The cleared identities can therefore be evaluated in any commutative ring.
+\end{proof}
+For instance $X=t$ gives a modulus $t^5$ for $i=2$. Recovering a statement about a quotient modulo $t^5$ requires checking that its denominator is a unit. The polynomial statement itself has no such restriction.

@@ -1,0 +1,291 @@
+\section{The \texorpdfstring{$5/16$}{5/16} bound for prime divisors}
+\label{sec:five-sixteenths}
+
+A prime occurring to exponent one is the only difficult case. Deleting it leaves a square, and its incoming valuation singles out a divisor sum of that square. The argument below explains the choice of weights, gives the elementary and large-exponent estimates, and specifies the exact finite case split in the accompanying machine proof for exponent four.
+
+\subsection{The Diophantine input and the two bounds}
+Write $\rad(n)$ for the product of the distinct prime divisors of $n$.
+
+\begin{definition}
+\label{def:abc1001}
+We say that \leancode{ABC1001} holds at a positive integer constant $C \ge 1$ if for all coprime positive integers $a, b$ with $c = a + b$,
+\begin{equation}
+\label{eq:abc1001}
+c^{1000} \,\le\, C \cdot \rad(abc)^{1001}.
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Specialization of \texttt{openai/math} \leancode{explicit\_abc\_bound}]
+\label{prop:oai-abc-specialization}
+Let $\mathrm{cutoff} : \RR \to \NN$ be a function with $\mathrm{cutoff}(\delta) > 0$ for all $\delta > 0$ such that for every $\delta > 0$ and all coprime positive integers $a, b$ with $c = a + b$,
+\begin{equation}
+\label{eq:oai-explicit-abc}
+c \,\le\, \mathrm{cutoff}(\delta) \cdot \rad(abc)^{1+\delta}.
+\end{equation}
+(In \texttt{openai/math}~\cite{OpenAIMathABC2026}, \leancode{OAI.NumberTheory.ABC.Effective.explicit\_abc\_bound} establishes \eqref{eq:oai-explicit-abc} with its positive integer cutoff.)
+Then \leancode{ABC1001} holds at the explicit positive integer constant $C = \mathrm{cutoff}(1/1000)^{1000}$.
+\end{proposition}
+\begin{proof}
+Set $\delta = 1/1000 > 0$ in \eqref{eq:oai-explicit-abc}. Raising both sides of the nonnegative real inequality $c \le \mathrm{cutoff}(1/1000) \cdot \rad(abc)^{1001/1000}$ to the $1000$-th power gives
+\[
+c^{1000} \,\le\, \mathrm{cutoff}(1/1000)^{1000} \cdot \bigl(\rad(abc)^{1001/1000}\bigr)^{1000} \,=\, \mathrm{cutoff}(1/1000)^{1000} \cdot \rad(abc)^{1001}.
+\]
+Since both sides are natural numbers, the inequality holds in $\NN$.
+\end{proof}
+
+\begin{theorem}[Prime-multiplier transfer]
+\label{thm:prime-multiplier-transfer}
+Assume \leancode{ABC1001} holds at $C \ge 1$. Let $m$ be a positive odd square, $P$ an odd prime, and $U, D \in \ZZ_{>0}$ with $U < P$ satisfying the prime-multiplier balance
+\begin{equation}
+\label{eq:multiplier-balance}
+U m P \,=\, D (P + 1)\,\sigma(m).
+\end{equation}
+Then
+\begin{equation}
+\label{eq:prime-multiplier-transfer}
+P^{16} \,\le\, K_{\mathrm{tr}}(C) \cdot (m P U^2)^5,
+\end{equation}
+where $K_{\mathrm{tr}}(C) := 64\,K_{\mathrm{sup}}(C)$ is an explicit positive integer polynomial in $C$ given in \eqref{eq:prime-supplier-const} below.
+\end{theorem}
+\begin{theorem}[The $5/16$ Prime-Divisor Bound for Odd Perfect Numbers]
+\label{thm:five-sixteenths}
+Assume \leancode{ABC1001} holds at $C \ge 1$ (in particular, under \leancode{OAI.NumberTheory.ABC.Effective.explicit\_abc\_bound}~\cite{OpenAIMathABC2026} with $C = \mathrm{cutoff}(1/1000)^{1000}$). Set
+\[
+K(C) \;:=\; 256 + 4^5 \cdot K_{\mathrm{tr}}(C) \,=\, 256 + 65{,}536\, K_{\mathrm{sup}}(C).
+\]
+Then every odd perfect number $N$ and every prime divisor $P \mid N$ satisfy
+\begin{equation}
+\label{eq:five-sixteenths-sec3}
+P^{16} \,\le\, K(C) \cdot N^5, \qquad\text{hence}\qquad P \,\le\, K(C)^{1/16} N^{5/16}.
+\end{equation}
+\end{theorem}
+\subsection{Reduction to the multiplier inequality}
+\label{subsec:opn-to-transfer}
+
+We first show how Theorem~\ref{thm:five-sixteenths} follows immediately from Theorem~\ref{thm:prime-multiplier-transfer} together with an elementary unconditional bound for primes dividing $N$ to a higher power.
+
+\begin{lemma}[Unconditional Fourth-Power Bound for Higher-Multiplicity Primes]
+\label{lem:internal-fourth}
+Let $N$ be an odd perfect number and $P \mid N$ a prime with $v_P(N) \ge 2$. Then $P^4 \le N$, and in particular $P^{16} \le N^4 \le 256 N^5$.
+\end{lemma}
+\begin{proof}
+Let $j := v_P(N) \ge 2$. By Euler's theorem (Theorem~\ref{thm:euler-parity}), either $j$ is even or $j \equiv 1 \pmod{4}$; in particular $j \neq 3$, so either $j = 2$ or $j \ge 4$.
+\begin{itemize}
+\item If $j \ge 4$, then $P^4 \mid P^j \mid N$, so $P^4 \le N$.
+\item If $j = 2$, then $P$ is a regular prime with $P^2 \parallel N$ and $S_P = \sigma(P^2) = P^2 + P + 1$ is odd. By Lemma~\ref{lem:prime-power-basics}(a), $\gcd(P^2, S_P) = 1$. Since $S_P \mid \sigma(N) = 2N$ and $S_P$ is odd, we have $S_P \mid N$, whence $P^2(P^2 + P + 1) \mid N$. Thus $P^4 < P^2(P^2 + P + 1) \le N$.
+\end{itemize}
+In both cases $P^4 \le N$, so $P^{16} \le N^4 \le 256 N^5$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:five-sixteenths} assuming Theorem~\ref{thm:prime-multiplier-transfer}]
+Let $N$ be an odd perfect number and $P \mid N$ a prime. If $v_P(N) \ge 2$, Lemma~\ref{lem:internal-fourth} gives $P^{16} \le 256 N^5 \le K(C) N^5$. Suppose therefore that $v_P(N) = 1$. By Theorem~\ref{thm:euler-parity}, $P = Q$ must be the Euler prime of $N$ with $\alpha = 1$, so $P \equiv 1 \pmod{4}$ (hence $P \ge 5 > 2$) and $N = P m$, where $m$ is a positive odd square coprime to $P$. By multiplicativity of $\sigma$,
+\[
+2 m P \,=\, 2N \,=\, \sigma(N) \,=\, \sigma(P)\,\sigma(m) \,=\, (P + 1)\,\sigma(m).
+\]
+This is precisely \eqref{eq:multiplier-balance} with $U = 2$, $D = 1$, and $U = 2 < 5 \le P$. Applying Theorem~\ref{thm:prime-multiplier-transfer} yields
+\[
+P^{16} \,\le\, K_{\mathrm{tr}}(C) \cdot (m P \cdot 2^2)^5 \,=\, 4^5 K_{\mathrm{tr}}(C) \cdot N^5 \,\le\, K(C) \cdot N^5. \qedhere
+\]
+\end{proof}
+
+\subsection{The row supplying the prime and the power identity}
+\label{subsec:canonical-supplier}
+
+We now turn to the proof of Theorem~\ref{thm:prime-multiplier-transfer}. Assume $m > 0$ is an odd square, $P$ is an odd prime, $U, D > 0$, $U < P$, and $U m P = D (P + 1)\sigma(m)$.
+
+\begin{lemma}[Existence of a Regular Supplier and Canonical Reduction]
+\label{lem:canonical-supplier}
+Under the hypotheses of Theorem~\ref{thm:prime-multiplier-transfer}:
+\begin{enumerate}[label=(\alph*)]
+\item There exist an odd prime $p \mid m$, an even integer $a = v_p(m) \ge 2$, an odd square $A$ with $\gcd(p, A) = 1$ and $m = p^a A$, and a positive integer $d$ such that $\sigma(p^a) = d P$.
+\item Let $t := v_p(P + 1)$ and write $P + 1 = p^t L$ with $p \nmid L$. Then $t \le a$, the integer
+\[
+e \;:=\; \frac{D\,\sigma(A)}{p^{a - t}}
+\]
+is a positive integer (i.e., $p^{a-t} \mid D \sigma(A)$), and we have the exact canonical balance
+\begin{equation}
+\label{eq:canonical-balance}
+U A \,=\, e d L.
+\end{equation}
+\item Defining the reduced weight $Y := U e d^2$ and global weight $W := m P U^2$, we have
+\begin{equation}
+\label{eq:reduced-weight-comp}
+Y P^3 \,\le\, 2 W p^t.
+\end{equation}
+Consequently, if $p^a (p^t)^5 \le K_{\mathrm{sup}} Y^5$ for some positive integer $K_{\mathrm{sup}}$, then $P^{16} \le 64 K_{\mathrm{sup}} W^5$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $\sigma(m) \ge m$ and $P + 1 > P$, the balance $U m P = D (P + 1) \sigma(m) > D P m$ implies $D < U < P$, so $P \nmid D$. Since also $\gcd(P, P+1) = 1$, divisibility $P \mid U m P = D(P+1)\sigma(m)$ forces $P \mid \sigma(m)$. Because $\sigma(m) = \prod_{q \in \calP(m)} \sigma(q^{v_q(m)})$ and $P$ is prime, $P$ divides $\sigma(p^a)$ for some $p \in \calP(m)$ with $a = v_p(m)$. Since $m$ is an odd square, $p \ge 3$ and $a \ge 2$ is even, and writing $m = p^a A$ gives $\gcd(p, A) = 1$ with $A$ an odd square and $\sigma(p^a) = d P$ for some $d \ge 1$.
+
+(b) Substituting $m = p^a A$ and $\sigma(m) = \sigma(p^a)\sigma(A) = d P \sigma(A)$ into \eqref{eq:multiplier-balance} and canceling $P$ gives
+\begin{equation}
+\label{eq:canceled-P}
+U p^a A \,=\, D (P + 1)\, d\,\sigma(A).
+\end{equation}
+First, we prove $t \le a$. Suppose for contradiction that $t \ge a + 1$, so $p^{a+1} \mid (P + 1)$. Since $(p - 1) d P + 1 = p^{a+1}$, reducing modulo $p^{a+1}$ gives $(p - 1) d \equiv 1 \pmod{p^{a+1}}$. Because $p \ge 3$ is odd, $(p - 1)d$ is even whereas $p^{a+1}$ is odd, so $(p - 1)d \neq 1$; hence $(p - 1)d \ge p^{a+1} + 1$. On the other hand, $(p - 1) d P = p^{a+1} - 1$ with $P \ge 2$ implies $(p - 1)d < p^{a+1}$, a contradiction. Therefore $t \le a$.
+
+Now substituting $P + 1 = p^t L$ into \eqref{eq:canceled-P} and canceling $p^t$ gives $U p^{a-t} A = D L d \sigma(A)$. Since $p \nmid L$ (by definition of $t$) and $p \nmid d$ (as $d \mid \sigma(p^a)$ and $\gcd(p, \sigma(p^a)) = 1$ by Lemma~\ref{lem:prime-power-basics}(a)), we have $\gcd(p^{a-t}, d L) = 1$, forcing $p^{a-t} \mid D \sigma(A)$. Setting $e := D \sigma(A) / p^{a-t} \ge 1$ yields $U A = e d L$.
+
+(c) By Lemma~\ref{lem:prime-power-basics}(b), $d P = \sigma(p^a) < \frac{3}{2} p^a \le 2 p^a$. Using $m = p^a A$, $U A = e d L$, and $p^t L = P + 1$, we compute
+\begin{align*}
+Y P^3 \,=\, (U e d^2) P^3 \,=\, (d P)(U e d P^2)
+&\,\le\, 2 p^a \cdot U e d P^2 \,\le\, 2 p^a P U e d (P + 1) \\
+&\,=\, 2 p^a P U (e d L) p^t
+\,=\, 2 p^a P U (U A) p^t
+\,=\, 2 W p^t,
+\end{align*}
+which is \eqref{eq:reduced-weight-comp}. Finally, suppose $p^a (p^t)^5 \le K_{\mathrm{sup}} Y^5$. Since $P \le d P \le 2 p^a$, we have $P (p^t)^5 \le 2 K_{\mathrm{sup}} Y^5$. Multiplying by $P^{15}$ and applying \eqref{eq:reduced-weight-comp} yields
+\[
+(p^t)^5 P^{16} \,=\, P^{15}\bigl(P (p^t)^5\bigr) \,\le\, 2 K_{\mathrm{sup}} (Y P^3)^5 \,\le\, 2 K_{\mathrm{sup}} (2 W p^t)^5 \,=\, 64 K_{\mathrm{sup}} W^5 (p^t)^5.
+\]
+Canceling $(p^t)^5 > 0$ gives $P^{16} \le 64 K_{\mathrm{sup}} W^5$.
+\end{proof}
+
+\subsection{Five cases for the local bound}
+\label{subsec:five-branches}
+
+By Lemma~\ref{lem:canonical-supplier}(c), Theorem~\ref{thm:prime-multiplier-transfer} reduces entirely to proving the local supplier inequality
+\begin{equation}
+\label{eq:supplier-power-target}
+p^a (p^t)^5 \,\le\, K_{\mathrm{sup}}(C) \cdot Y^5, \qquad Y \,=\, U e d^2,
+\end{equation}
+with the explicit constant
+\begin{equation}
+\label{eq:prime-supplier-const}
+K_{\mathrm{sup}}(C) \;:=\; \bigl(C^2 \cdot 3^{1001}\bigr)^5 + 1024 + K_{\mathrm{quad}} + K_{\mathrm{quart}}(C) + 1,
+\end{equation}
+where $K_{\mathrm{quad}} := 36 + 72^2 + (3^5 \cdot 36 \cdot 2^{10})^5$ is unconditional and $K_{\mathrm{quart}}(C)$ is explicit in $C$. We partition all admissible tuples $(p, a, t, d, e, A, P, U, D)$ into five exhaustive branches.
+
+\subsubsection*{Large exponents}
+
+\begin{proposition}\label{prop:v79-branch1}
+For $a\ge6$, the inequality \eqref{eq:supplier-power-target} holds with the first summand of \eqref{eq:prime-supplier-const} alone.
+\end{proposition}
+\begin{proof}
+Put $b=((p-1)d-1)/p^t$ and $T=(p-1)dL$. The equation $(p-1)dP=p^{a+1}-1$ gives
+\[
+                 p^{a+1-t}+b=T .
+\]
+Thus $b$ is an integer, and it is positive because $p\ge3$. The integer $T$ is prime to $p$ and $a+1-t\ge1$, so the two summands are coprime.
+
+The important point is to keep $dL$ together. For every prime $q$, write $i=v_q(dL)$, $j=v_q(e)$, $k=v_q(U)$. Since $edL=UA$ with $A$ a square, $i+j+k$ is even. If $i>0$, it is therefore at least two. Consequently $\rad(dL)^2\mid UedL$. Using $b\le pd/p^t$ gives
+\begin{align*}
+ \rad(p^{a+1-t}bT)^2
+ &\le p^2 b^2(p-1)^2 UedL\\
+ &= p^2b^2(p-1)UeT
+ \le p^5 YT/p^{2t}.
+\end{align*}
+Square \eqref{eq:abc1001} and divide by $T^{1001}$. This gives
+\[
+ p^{999(a+1-t)+2002t}\le T^{999}p^{2002t}
+ \le C^2p^{5005}Y^{1001}.
+\]
+After cancellation the exponent on the left is $999a+1003t-4006$. The margin after taking fifth powers is
+\[
+ 5(999a+1003t-4006)-1001(a+5t)
+       =3994a+10t-20030>0 .
+\]
+We obtain $(p^{a+5t})^{1001}\le C^{10}(Y^5)^{1001}$. Taking roots and enlarging the constant proves the assertion.
+\end{proof}
+
+\subsubsection*{Positive valuation at small exponents}
+
+\begin{proposition}[Positive-Valuation Branch]
+\label{prop:v79-branch2}
+If $a \in \{2, 4\}$ and $t = v_p(P + 1) \ge 1$, then unconditionally
+\[
+p^t \,\le\, 2d \qquad\text{and}\qquad p^a (p^t)^5 \,\le\, 1024 Y^5.
+\]
+\end{proposition}
+\begin{proof}
+Set $S := \sum_{i=0}^{t-1} p^i$, so $(p-1)S + 1 = p^t$. From $(p-1)d P + 1 = p^{a+1}$ and $P + 1 = p^t L$ (with $t \le a$), we compute in $\ZZ$:
+\[
+(p - 1)(d + S) \,=\, (p - 1)d(P + 1) - \bigl((p - 1)d P + 1\bigr) + \bigl((p - 1)S + 1\bigr)
+\,=\, p^t\bigl((p - 1)d L - p^{a+1-t} + 1\bigr).
+\]
+Hence $p^t \mid (p - 1)(d + S)$. Since $\gcd(p, p-1) = 1$, we get $p^t \mid (d + S)$, and because $d + S > 0$, this forces $p^t \le d + S$. Since $p \ge 3$, we have $2S \le (p-1)S = p^t - 1 < p^t$, so $S < p^t/2$, which yields $p^t \le d + S \implies p^t < 2d$ (hence $p^t \le 2d$).
+
+Now since $a \le 4$ and $t \ge 1$, we have $a + 5t \le 4t + 5t = 9t < 10t$, so
+\[
+p^a (p^t)^5 \,=\, p^{a + 5t} \,\le\, p^{10t} \,=\, (p^t)^{10} \,\le\, (2d)^{10} \,=\, 1024 (d^2)^5 \,\le\, 1024 (U e d^2)^5 \,=\, 1024 Y^5. \qedhere
+\]
+\end{proof}
+
+\subsubsection*{Two elementary exceptions}
+
+\begin{proposition}[Small-Exception Branch]
+\label{prop:v79-branch3}
+If $a \in \{2, 4\}$, $t = 0$, and either $p \mid U D$ or $P < p$, then unconditionally $p^a \le Y^5$.
+\end{proposition}
+\begin{proof}
+As noted in the proof of Lemma~\ref{lem:canonical-supplier}(a), $\sigma(m) \ge m$ and $P + 1 > P$ in $U m P = D (P+1)\sigma(m)$ force $D < U$.
+\begin{itemize}
+\item If $p \mid UD$, then $p \mid U$ or $p \mid D$, so in either case $p \le \max(U, D) = U \le U e d^2 = Y$. Hence $p^a \le p^4 \le Y^4 \le Y^5$.
+\item If $P < p$, then $p^2 \le p^a \le \sigma(p^a) = d P < d p$ forces $p \le d$. Hence $p^a \le p^4 \le d^4 = (d^2)^2 \le Y^2 \le Y^5$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsubsection*{The remaining two cases}
+
+Suppose $t=0$, $p\nmid UD$ and $P\ge p$. Let $\mathcal T$ consist of those $r\mid A$ prime for which $p\mid \sigma(r^{v_r(A)})$. Write
+\[
+ R=\prod_{\substack{r\mid A,\ r\notin\mathcal T\\r\ {\rm prime}}}r^{v_r(A)},\quad
+ \sigma(r^{v_r(A)})=h_r p^{k_r}\ (r\in\mathcal T),\quad
+ M=\prod_{r\in\mathcal T}h_r .
+\]
+By \eqref{eq:canceled-P}, $\sum k_r=a$, $e=D\sigma(R)M$. Set $W_0=UD\sigma(R)$, so $Ue=W_0M$.
+
+\begin{lemma}[A small supplier or a small base]\label{lem:small-supplier}
+Either $p\le6W_0$ or some $r\in\mathcal T$ satisfies $r\le6W_0$.
+\end{lemma}
+\begin{proof}
+The balance gives
+\[
+ \frac{D\sigma(R)}{UR}=\frac{P}{P+1}\frac{1}{I(p^a)}
+                   \prod_{r\in\mathcal T}\frac{1}{I(r^{v_r(A)})}<1.
+\]
+The distance from one is at least $1/(UR)$ by integrality and at most $1/P+1/p+\sum_{r\in\mathcal T}1/r$ by the geometric series bound and $1-\prod(1-x_i)\le\sum x_i$ for $0\le x_i\le1$. Now $|\mathcal T|\le a\le4$ and $UR\le W_0$.
+\end{proof}
+
+\begin{proposition}[Quadratic supplier]\label{prop:v79-branch4}
+If $a=2$ in the remaining cases, then $p^2\le K_{\rm quad}Y^5$.
+\end{proposition}
+\begin{proof}
+The first alternative of Lemma~\ref{lem:small-supplier} gives $p^2\le36Y^2$. Otherwise choose the indicated $r$ and abbreviate $v=v_r(A)$, $h=h_r$, $k=k_r$. If $v=2$, then $p\le\sigma(r^2)<2r^2\le72Y^2$. Suppose $v\ge4$. Since $rh\le6W_0M=6Ue$ we have
+\[
+             r^5\le rhp^k\le6Uep^k .
+\]
+We claim that $p^k\le3er^2(1+d)^k$. Put $F=1+d$, $H=(1-r)h$ and $E=e/h$. Then $Hp^k\equiv1\bmod r^v$ by the geometric sum identity. Also $r^v\mid E(p^2+p+F)$, since $UA=e d(P+1)$ and $r\nmid h$. For $k=1$ multiply this divisibility by $H^2$. For $k=2$ first multiply by $p^2-p+F$ and then by $H^2$. Thus $r^v$ divides $E$ times the respective integer
+\[
+             1+H+FH^2 \quad\text{or}\quad (1+FH)^2-H.
+\]
+Both are positive and at most $2F^k r^2h^2$, since $H\le-2$. Hence $hp^k=\sigma(r^v)<3r^v/2\le3EF^k r^2h^2$, proving the claim. Raising it to the fifth power and using the bound for $r^5$ twice gives
+\[
+ p^3\le p^{3k}\le3^5\cdot36\,U^2 e^7 (1+d)^{5k}
+        \le (3^5\cdot36\cdot2^{10})Y^7 .
+\]
+Taking fifth powers, using $p^{14}\le p^{15}$ and taking seventh roots proves the stated bound with room in the constant.
+\end{proof}
+
+\begin{proposition}[Quartic supplier, computer-assisted]\label{prop:v79-branch5}
+In the remaining case $a=4$, \eqref{eq:abc1001} implies
+$p^4\le K_{\rm quart}(C)Y^5$, where $K_{\rm quart}$ is the function
+\code{quarticSupplierConstant} in the multiplier module.
+\end{proposition}
+\begin{proof}
+We use the formal proof of \code{original\_quartic\_supplier\_bound} in the namespace \code{MultiplierTransferGlobal}. Its integer arguments, in order, are $C,m,P,U,D,p,A,d$. The hypotheses are \eqref{eq:abc1001}, primality of $p$, $p\ge3$, $P\ne0$, positivity and squareness of $A$, positivity of $U,D,d$, coprimality of $p,A$, $m=p^4A$, $\sigma(p^4)=dP$, \eqref{eq:multiplier-balance}, $t=0$, $p\nmid UD$, oddness of $A$ and $p\le P$. All have been obtained above. The quotient in its conclusion is the exact integer $D\sigma(A)/p^4=e$.
+
+Here is the case split inside the proof. It indicates where to inspect the larger polynomial and radical estimates in the source. Write $J=\sum_{r\in\mathcal T,\,v_r(A)>2} k_r$.
+\begin{enumerate}[label=\arabic*.]
+\item If $J\ge2$, use \code{original\_multiple\_higher\_bound}. In the complement $J\le1$.
+\item If no $q\in\mathcal T$ of exponent two divides $e$, use \code{original\_no\_square\_divisor\_bound}. If $p\le2e$, use $p^4\le16Y^5$.
+\item Otherwise there is a unique such $q$ and $k_q=1$, by \code{unique\_square\_divisor\_data}. Indeed, $p\mid q^2+q+1<2q^2$ implies $q>\sqrt{p/2}$. Two such primes dividing $e$ would contradict $2e<p$, as would $p^2\mid q^2+q+1$.
+\item Distinguish $q\mid M$ from $q\nmid M$. In the first case the proof combines \code{original\_product\_square\_weight}, the supplier gap and \code{product\_case\_fifths}. In the second it invokes \code{original\_residual\_square\_bound}. These alternatives matter because $q$ can divide the cofactor of a different supplier.
+\end{enumerate}
+The machine proof supplies the inequalities in these subcases and adds the nonnegative constants in its definition of $K_{\rm quart}$. Appendix~\ref{app:lean} gives the verification procedure.
+\end{proof}
+
+\begin{proof}[Completion of the transfer theorem]
+The five cases prove \eqref{eq:supplier-power-target} with the sum in \eqref{eq:prime-supplier-const}. Lemma~\ref{lem:canonical-supplier}(c) now gives \eqref{eq:prime-multiplier-transfer}. The specialization above proves Theorem~\ref{thm:five-sixteenths}.
+\end{proof}

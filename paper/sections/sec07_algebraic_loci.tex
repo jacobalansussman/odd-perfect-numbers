@@ -1,0 +1,197 @@
+\section{Repeated divisibility on algebraic curves}\label{sec:algebraic-loci}
+
+The relation $q^2\mid G_{a+1}(p)$ records an extra unit in the column at $q$. A return arrow adds $p\mid G_{b+1}(q)$. On an algebraic curve the first divisibility forces a differential to vanish at certain points, and the second determines its residues at the remaining poles.
+
+\subsection{A residue obstruction on a fixed curve}
+\begin{lemma}[Universal Separability B\'ezout Identity]
+\label{lem:phiG-bezout}
+In any commutative ring $R$, for every integer $n \ge 1$ and $P \in R$,
+\begin{equation}
+\label{eq:phiG-bezout}
+\bigl(n - (n - 1) P\bigr)\, G_n(P) + (P^2 - P)\, G_n'(P) \,=\, n.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Differentiating $(P - 1) G_n(P) = P^n - 1$ gives $G_n(P) + (P - 1) G_n'(P) = n P^{n-1}$. Multiplying by $P$ and substituting $P^n = 1 + (P - 1) G_n(P)$ yields $P G_n(P) + (P^2 - P) G_n'(P) = n + n(P - 1) G_n(P)$, which rearranges immediately to \eqref{eq:phiG-bezout}.
+\end{proof}
+
+\begin{theorem}[Repeated divisibility on a fixed curve]
+\label{thm:A19}
+Let $a, b \ge 2$ be even integers such that $b + 1$ is squarefree (with no restriction on $a + 1$). Let $C \subset \PP^1 \times \PP^1$ be any irreducible algebraic curve over $\CC$. Then $C(\QQ)$ contains at most finitely many integer prime pairs $(p, q) \in \ZZ_{>0}^2$ satisfying
+\begin{equation}
+\label{eq:A19-system}
+q^2 \;\big|\; G_{a+1}(p) \qquad\text{and}\qquad p \;\big|\; G_{b+1}(q).
+\end{equation}
+
+\end{theorem}
+\begin{proof}
+Suppose for contradiction that $C(\QQ)$ contains infinitely many distinct prime pairs $(p_k, q_k) \in \ZZ_{>0}^2$ ($k = 1, 2, \dots$) satisfying \eqref{eq:A19-system}.
+
+\emph{Step 1 (Field of definition and non-constancy).} If $C$ were not defined over $\QQ$, some $\sigma \in \operatorname{Aut}(\CC/\QQ)$ would satisfy $C^\sigma \neq C$, trapping the infinite set $C(\QQ)$ inside the finite intersection $C \cap C^\sigma$ (B\'ezout's theorem), a contradiction. Thus $C$ is defined over $\QQ$ and geometrically irreducible. Let $\widetilde{C}/\QQ$ be its smooth projective normalization, with coordinate morphisms $P, Q : \widetilde{C} \to \PP^1$ defined over $\QQ$, and lift $(p_k, q_k)$ (outside the finite singular locus) to distinct points $z_k \in \widetilde{C}(\QQ)$. Neither $P$ nor $Q$ can be constant, since fixing $p_0$ leaves only finitely many primes $q \mid G_{a+1}(p_0)$ and fixing $q_0$ leaves only finitely many primes $p \mid G_{b+1}(q_0)$.
+
+\emph{Step 2 (Classification of the pole set $S$).} Set $S := P^{-1}(\infty) \cup Q^{-1}(\infty) \subset \widetilde{C}(\overline{\QQ})$ and $R := \calO(\widetilde{C} \setminus S) \supset \QQ[P, Q]$. Because $\widetilde{C} \setminus S$ is the normalization of $\operatorname{Spec}\QQ[P, Q]$, every $f \in R$ is integral over $\QQ[P, Q]$; clearing a fixed integer denominator $M_f \ge 1$ of its monic minimal relation gives $M_f f(z_k) \in \ZZ$ for all $k$ (bounded-denominator property). Thus $\{z_k\}$ is an infinite sequence of $S_0$-integral points on $\widetilde{C} \setminus S$. Applying Siegel's theorem~\cite{Siegel1929} to a finite set of ring generators with one common denominator gives $g(\widetilde{C}) = 0$ (hence $\widetilde{C} \cong_\QQ \PP^1_\QQ$ since $\widetilde{C}(\QQ) \neq \emptyset$) and $|S| \le 2$.
+
+If $|S| = 2$ with two $\QQ$-rational poles, moving $S$ to $\{0, \infty\}$ and writing $z_k = u_k/v_k$ in lowest terms forces both $u_k$ and $v_k$ to divide fixed nonzero integers (apply the bounded-denominator property to $t$ and $t^{-1}$), leaving only finitely many $z_k$. If $|S| = 2$ with imaginary quadratic conjugate poles $\{\pm \sqrt{D}\}$ ($D < 0$), then $R \cong \QQ[x, y]/(x^2 - D y^2 - 1)$ has compact real locus $x^2 + |D| y^2 = 1$, bounding $p_k = P(z_k)$, impossible. Therefore only two cases remain:
+\begin{itemize}
+\item \emph{Case A (Polynomial):} $S = \{\infty\} \subset \PP^1(\QQ)$, $R = \QQ[t]$, $R^\times = \QQ^\times$, $\operatorname{Cl}(R) = 0$.
+\item \emph{Case B (Real Pell-unit conic):} $S = \{\tau, \bar{\tau}\}$ real quadratic conjugate over $\QQ(\sqrt{D})$ ($D > 0$), $R \cong \QQ[x, y]/(x^2 - D y^2 - 1)$.
+\end{itemize}
+In both cases: (i) $\Gal(\overline{\QQ}/\QQ)$ acts transitively on $S$, so every nonconstant $f \in R$ has a pole of equal positive order $m_f \ge 1$ at every $s \in S$; (ii) $R^\times = \QQ^\times$; and (iii) $\operatorname{Cl}(R) \cong \operatorname{Pic}(\PP^1_\QQ)/\langle[S]\rangle$ is trivial in Case~A and isomorphic to $\ZZ/2\ZZ$ via $\mathfrak{a} \mapsto \deg(\mathfrak{a}) \bmod 2$ in Case~B. In particular, \emph{every ideal of $R$ of even degree is principal}.
+
+\emph{Step 3 (Irreducibility, prime-ideal principality, and ideal divisibilities).} If $P = P_1 P_2$ with $P_1, P_2 \in R \setminus \QQ^\times$, choose $M \ge 1$ so $M P_1(z_k), M P_2(z_k) \in \ZZ$. Passing to a subsequence with $p_k,q_k\to\infty$, the points $z_k$ approach $S$ in $\PP^1(\RR)$, so $|P_1(z_k)|, |P_2(z_k)| \to \infty$ simultaneously, contradicting $(M P_1(z_k))(M P_2(z_k)) = M^2 p_k$ with $p_k$ prime. Thus $P$ (and identically $Q$) is an irreducible element of $R$.
+
+Let $\mathfrak{g} := \gcd_R((P), (G_{b+1}(Q)))$ in the Dedekind domain $R$. If $\mathfrak{g} = (1)$, writing $U P + V G_{b+1}(Q) = 1$ ($U, V \in R$) and clearing a common denominator $M \ge 1$ yields $p_k \mid M$ for all $k$, impossible. Hence some prime ideal $\mathfrak{p}_1 \mid \mathfrak{g}$, and since $G_{b+1}(Q) = \prod_{n \mid (b+1),\, n > 1} \Phi_n(Q)$, we have $\mathfrak{p}_1 \mid \Phi_n(Q)$ for a single odd divisor $n > 1$ of $b + 1$. Thus $\QQ(\zeta_n)$ embeds into the residue field $K_1 := R/\mathfrak{p}_1$, so $\varphi(n) \mid [K_1 : \QQ] = \deg(\mathfrak{p}_1)$. Since $n \ge 3$ is odd, $\varphi(n)$ is even, so $\deg(\mathfrak{p}_1)$ is even; by Step~2(iii), $\mathfrak{p}_1 = (P_1)$ is principal. Because $P_1 \mid P$ and $P$ is irreducible, $(P) = \mathfrak{p}_1$ is a prime ideal with $(P) \mid \Phi_n(Q)$.
+
+By the identical argument, $(Q)$ is a prime ideal dividing $G_{a+1}(P)$. Writing $G_{a+1}(P) = Q H$ ($H \in R$), if $(Q) \nmid (H)$ then maximality of $(Q)$ gives $U Q + V H = 1$, hence $U Q^2 + V G_{a+1}(P) = Q$; clearing denominators gives $q_k^2 \mid M q_k \implies q_k \mid M$ for all $k$, impossible. Thus $(Q)^2 \mid G_{a+1}(P)$. Moreover $(P) \neq (Q)$ (otherwise $(Q) \mid G_{a+1}(0) = 1$), and because $\operatorname{char}\QQ = 0$ and $(P), (Q)$ are prime ideals of a smooth affine curve, all zeros of $P$ and $Q$ on $\widetilde{C}(\CC) \setminus S$ are simple.
+
+\emph{Step 4 (Residue theorem on $\widetilde{C}(\CC) \cong \PP^1(\CC)$).} Consider the meromorphic $1$-form $\omega := \frac{dP}{P Q}$ on $\widetilde{C}(\CC)$:
+\begin{itemize}
+\item At any $z \notin S \cup P^{-1}(0) \cup Q^{-1}(0)$: $\omega$ is holomorphic, so $\operatorname{Res}_z(\omega) = 0$.
+\item At any $s \in S$: $P$ and $Q$ have poles of orders $m_P, m_Q \ge 1$, so $\ord_s(dP/P) = -1$ and $\ord_s(1/Q) = m_Q \ge 1$, giving $\ord_s(\omega) = m_Q - 1 \ge 0$ and $\operatorname{Res}_s(\omega) = 0$.
+\item At any $\gamma \in Q^{-1}(0)$: since $(P)$ and $(Q)$ are coprime, $P(\gamma) \neq 0$. From $(Q)^2 \mid G_{a+1}(P)$ and $\ord_\gamma(Q) = 1$, we have $\ord_\gamma(G_{a+1}(P)) \ge 2$, so $d(G_{a+1}(P)) = G'_{a+1}(P)\, dP$ vanishes at $\gamma$. By Lemma~\ref{lem:phiG-bezout}, $G_{a+1}(P(\gamma)) = 0$ implies $G'_{a+1}(P(\gamma)) \neq 0$, forcing $\ord_\gamma(dP) \ge 1$. Hence $\ord_\gamma(\omega) \ge 1 - 0 - 1 = 0$ and $\operatorname{Res}_\gamma(\omega) = 0$.
+\item At any $\alpha \in P^{-1}(0)$: $\ord_\alpha(P) = 1$ and $Q(\alpha) = \zeta_\alpha$ is a primitive $n$-th root of unity (as $(P) \mid \Phi_n(Q)$), so $\omega$ has a simple pole with exact residue $\operatorname{Res}_\alpha(\omega) = \zeta_\alpha^{-1}$.
+\end{itemize}
+By the residue theorem on the compact Riemann surface $\widetilde{C}(\CC)$,
+\[
+0 \,=\, \sum_{z \in \widetilde{C}(\CC)} \operatorname{Res}_z(\omega)
+\,=\, \sum_{\alpha \in P^{-1}(0)} \zeta_\alpha^{-1}
+\,=\, \Tr_{K_P/\QQ}(\zeta_n^{-1})
+\,=\, \frac{\deg(P)}{\varphi(n)} \Tr_{\QQ(\zeta_n)/\QQ}(\zeta_n^{-1})
+\,=\, \frac{\deg(P)}{\varphi(n)}\, \mu(n).
+\]
+Since $b + 1$ is squarefree, its divisor $n > 1$ is squarefree, so $\mu(n) = (-1)^{\omega(n)} \neq 0$, a contradiction.
+\end{proof}
+\subsection{The step from one curve to all pairs}
+
+\begin{corollary}\label{cor:A19-COR}
+Fix an odd prime $\ell\ge5$. Assume the truncated Vojta inequality for the log surfaces described below~\cite{Vojta1987,Vojta1998}. For odd perfect numbers with regular exponents in $\{2,\ell-1\}$ and at most $s$ one-way arrows, one has $\omega(N)\ll_\ell s+1$. In particular, for fixed $\ell,s$ there are finitely many such numbers.
+\end{corollary}
+\begin{proof}
+We give the uniformity argument in three steps.
+\paragraph{Repeated factors.}
+For each ordered pair of permitted exponents $a,b$, let $X=\PP^1\times\PP^1$. Take as boundary $D$ the vertical fibers over $0,\infty$ and the roots of $G_{a+1}$, and the corresponding horizontal fibers for $G_{b+1}$. This is a reduced normal crossings divisor with $K_X+D$ of bidegree $(a,b)$. The precise input is that, outside a proper closed subset,
+\[
+ a\log p+b\log q\le
+ \log\rad\bigl(pqG_{a+1}(p)G_{b+1}(q)\bigr)
+ +\frac{\log p+\log q}{2\ell}+O_\ell(1)
+\]
+for distinct rational primes $p,q$. Indeed at primes of good reduction the truncated counting function counts each prime meeting the boundary once.
+
+If $q^2\mid G_{a+1}(p)$ and $p\mid G_{b+1}(q)$, the radical is at most $G_{a+1}(p)G_{b+1}(q)/q$. Also $p<2q^b$. Thus the alleged inequality gives $\log q\le\frac12\log q+O_\ell(1)$. The remaining points lie on finitely many curves and points. Theorem~\ref{thm:A19} applies to every curve since $b+1\in\{3,\ell\}$. Write $\mathcal E$ for the resulting finite union of repeated pairs over the four choices.
+
+\paragraph{Neighbors of the Euler prime.}
+Write $\alpha+1=2k$ with $k$ odd. Call an odd target $x$ of $Q$ good if it returns to $Q$ and all its other outputs return to $x$. Each failed target uses a distinct one-way arrow, so there are at most $s$ failures. For a good target put $m=\ord_x Q$ and $b_x=v_Q(S_x)$. Modulo $x$, every factor of $S_x$ other than $Q$ has order dividing $3$ or $\ell$ by the return condition. Hence $m\mid 3\ell b_x$.
+
+We show that $\tau(k)\le2s+2$. For $d>1$ dividing $k$ take $m=2d$, $T=d/\rad(d)$ and $F=\Phi_m(Q)$. The identity $\Phi_m(X)=\Phi_{\rad(m)}(X^T)$ and the linear coefficient $-\mu(\rad(m))$ give $v_Q(F^{Q-1}-1)=T$. For a good prime factor $x$ of order $m$, the order of $Q^{b_x}$ modulo $x$ is odd and squarefree. Therefore $2T\mid b_x$. If $n_x=Q$, the valuation of $G_Q(x)$ at $Q$ would be one by lifting, which is impossible. Since $n_x$ is prime we have $Q\nmid n_x$, and lifting at the order of $x$ modulo $Q$ gives
+\[
+                    x^{Q-1}\equiv1\pmod {Q^{2T}} .
+\]
+The integer $F$ is odd because $m$ has at least two prime factors. An odd prime $z\mid F$ of smaller order $f$ must satisfy $m=fz^j$ for some $j\ge1$ and $v_z(F)=1$. To see this, factor $Q^{fu}-1$ into cyclotomic factors. The factors divisible by $z$ have indices divisible by $f$, and lifting gives $v_z(Q^{fu}-1)=v_z(Q^f-1)+v_z(u)$. Subtracting the contributions at proper divisors of $u$ proves the assertion by induction. As $f\mid z-1$, $z$ is the largest prime factor of $m$ and hence unique.
+
+If every factor of order $m$ is good, this extra prime must exist and satisfy $v_Q(z^{Q-1}-1)=T$. For a fixed $z$ the possible $T$ increase strictly with $j$, so this accounts for at most $\omega(k)$ choices of $d$. Every other $d$ uses a distinct failed target. Thus $\tau(k)-1\le s+\omega(k)$, giving the bound by $2\omega(k)\le\tau(k)$.
+
+There are now at most $2\tau(k)$ possible orders. For the good targets $X_m$ of one order, their product divides $(Q^m-1)/2$. Consequently
+\[
+ Q^{\sum_{x\in X_m} b_x}\le\prod_{x\in X_m}S_x
+ \le2\left(\frac{Q^m-1}{2}\right)^{\ell-1}<Q^{m(\ell-1)} .
+\]
+Since $b_x\ge m/(3\ell)$, this bounds $|X_m|<3\ell(\ell-1)$. Including failed targets and incoming one-way neighbors gives $O_\ell(s+1)$ neighbors of $Q$.
+
+\paragraph{Counting the remaining vertices.}
+Mark $Q$ and its neighbors, one-way endpoints, coordinates of pairs in $\mathcal E$, and the vertices $3,\ell$ together with their regular suppliers when they occur. For $3$ or $\ell$ distinct from $Q$, the column budget bounds the number of suppliers by $\ell-1$. If $\ell=Q$, the preceding Euler estimate applies. The number of marks is $O_\ell(s+1)$.
+
+Let $A,B$ be the sets of regular vertices of exponents $2,\ell-1$, respectively, and let a subscript $0$ denote unmarked vertices. Each unmarked vertex has only regular reciprocal neighbors, with multiplicity one in each direction. No $p\in A_0$ can have a neighbor in $A$. Otherwise $p\mid\Phi_3(y)$ gives $p\equiv1\bmod3$, hence $3\mid S_p$, making $p$ marked. Similarly $q\in B_0$ has no neighbor in $B$. Thus $p\in A_0$ has $p\equiv2\bmod3$ and $S_p=q_1q_2$ with $q_1<q_2$ in $B$. Since $q_2>p$, the larger target determines $p$. Indeed the two roots of $X^2+X+1$ in $[1,q_2-1]$ sum to $q_2-1\equiv0\bmod3$, so at most one is $2\bmod3$. Therefore $|A_0|\le |B|$.
+
+Each $q\in B_0$ has $\ell-1$ neighbors in $A$. Each $p\in A$ can have at most two such neighbors by its incoming budget. Thus $(\ell-1)|B_0|\le2|A|$, giving
+\[
+ (\ell-3)|B_0|\le2|A\setminus A_0|+2|B\setminus B_0| .
+\]
+This bounds the support as claimed. Finiteness for bounded support follows from Nielsen's bound~\cite{NielsenBound}.
+\end{proof}
+
+\subsection{A surface that reduces to a curve}
+\begin{theorem}[A composite rational function]
+\label{thm:A34}
+Let $\ell \ge 5$ be an odd prime, and let $S : \Phi_\ell(q) = R(w_1, w_2)$ be a $\QQ$-irreducible surface ($R \in \QQ(w_1, w_2)$ nonconstant) such that $R$ is composite over $\CC$:
+\[
+R(w_1, w_2) \,=\, g\bigl(\psi(w_1, w_2)\bigr), \qquad g \in \CC(t),\quad \deg(g) \ge 2,\quad \psi \in \CC(w_1, w_2) \text{ nonconstant}.
+\]
+Then the set of integers $q \in \ZZ$ occurring at $\QQ$-rational points $(w_1, w_2, q) \in S(\QQ)$ is finite.
+\end{theorem}
+\begin{proof}
+\emph{Step 1 (Simplicity and pairwise distinctness of all $\ell - 2$ critical values of $\Phi_\ell$).}
+Differentiating $(q - 1)\Phi_\ell(q) = q^\ell - 1$ once and twice yields
+\[
+\Phi_\ell(q) + (q - 1)\Phi'_\ell(q) \,=\, \ell q^{\ell - 1}, \qquad
+2\Phi'_\ell(q) + (q - 1)\Phi''_\ell(q) \,=\, \ell(\ell - 1) q^{\ell - 2}.
+\]
+Since $\Phi'_\ell(0) = 1 \neq 0$ and $\Phi'_\ell(1) = \ell(\ell - 1)/2 \neq 0$, every critical point $\alpha \in \CC$ ($\Phi'_\ell(\alpha) = 0$) satisfies $\alpha \notin \{0, 1\}$. Therefore:
+\begin{enumerate}[label=(\roman*)]
+\item $(\alpha - 1)\Phi''_\ell(\alpha) = \ell(\ell - 1)\alpha^{\ell - 2} \neq 0$, so all $\ell - 2$ roots $\alpha_1, \dots, \alpha_{\ell - 2}$ of $\Phi'_\ell$ are simple;
+\item setting $c := \Phi_\ell(\alpha) = \ell \alpha^{\ell - 1} \neq 0$ (and $c \neq \ell$, else $\alpha^{\ell - 1} = 1 \implies (\alpha - 1)\ell = \alpha - 1 \implies \alpha = 1$), substituting into $(\alpha - 1) c = \alpha(c/\ell) - 1$ gives the unique linear inversion
+\[
+\alpha \,=\, \frac{\ell(c - 1)}{(\ell - 1) c}.
+\]
+Hence the $\ell - 2$ critical values $c_1, \dots, c_{\ell - 2}$ are pairwise distinct, and over each $c_j$ the equation $\Phi_\ell(q) = c_j$ has exactly one double root $\alpha_j$ and $\ell - 3$ simple roots. For $\ell = 5$, eliminating $\alpha$ between $c = 5\alpha^4$ and $\alpha = \frac{5(c - 1)}{4c}$ shows that $c_1, c_2, c_3$ are the roots of the cubic
+\[
+M_5(c) \;:=\; \frac{4^4 c^5 - 5^5 (c - 1)^4}{(c - 5)^2} \,=\, 256 c^3 - 565 c^2 + 450 c - 125 \;\in\; \ZZ[c],
+\]
+which has no root modulo~$3$ (test the three residues) and is therefore irreducible over $\QQ$.
+\end{enumerate}
+
+\emph{Step 2 (Descent to a rational function over $\QQ$).}
+The decomposition can first be made over a finite Galois extension $K/\QQ$. Indeed, fix degree bounds from the given decomposition, clear denominators and impose coprimality of the outer numerator and denominator by a nonzero resultant. Nonconstancy and preservation of the outer degree are also polynomial open conditions. A nonempty constructible set defined over $\QQ$ has an algebraic point.
+
+Write $\psi=\sum_i b_i f_i$ in a $\QQ$-basis of $K$ with $f_i\in\QQ(w_1,w_2)$. By the trace-dual basis each $f_i$ is a linear combination of conjugates of $\psi$, so is algebraic over $\QQ(R)$. Some $f_i$ lies outside $\QQ(R)$, for otherwise $\psi\in K(R)$ would give a rational right inverse to $g$, contrary to multiplicativity of degrees. The field $\QQ(R,f_i)$ defines a curve dominated by the rational plane. Restriction of the rational map to a general rational line on which $R$ is nonconstant gives a dominant map from that line. By L\"uroth's theorem the field is $\QQ(T)$ for some $T\in\QQ(w_1,w_2)$, and $R=G(T)$ for $G\in\QQ(t)$ of degree $d\ge2$.
+
+Work on the domain where $R$ has a finite value. There $T$ is defined as a map to $\PP^1$, including possible poles. Indeed, write $T=A/B$ in coprime polynomials and represent $G$ by coprime homogeneous forms of the same degree. Substitution gives coprime polynomials since a common irreducible factor would force both $A$ and $B$ to vanish modulo that factor. A base point of $T$ would therefore be a base point of $R$. The image lies on the curve $Y$ given by $\Phi_\ell(q)=G(t)$. It is irreducible over $\QQ$, since a factorization over $\QQ(t)$ would persist on substituting $t=T$.
+\emph{Step 3 (Immediate elimination of geometric reducibility).}
+Suppose $Y$ is geometrically reducible over $\overline{\QQ}$, so $Y_{\overline{\QQ}} = Y_1 \cup \dots \cup Y_r$ ($r \ge 2$). Because $Y$ is $\QQ$-irreducible, $\Gal(\overline{\QQ}/\QQ)$ acts transitively on $\{Y_1, \dots, Y_r\}$. Every $\QQ$-rational point $P \in Y(\QQ)$ is fixed by $\Gal(\overline{\QQ}/\QQ)$, so $P \in Y_i$ implies $P \in Y_j$ for all $1 \le j \le r$. Hence $Y(\QQ) \subseteq Y_1 \cap Y_2$, which is finite by B\'ezout's theorem.
+
+\emph{Step 4 (Riemann--Hurwitz and $1$-dimensional Siegel's theorem for geometrically irreducible $Y$).}
+Assume now that $Y$ is geometrically irreducible, and let $\pi_t : \widetilde{Y} \to \PP^1_t$ be the degree-$n$ cover ($n := \ell - 1$) of its smooth projective normalization. Let $s := |G^{-1}(\infty)| \ge 1$ with pole orders $m_1, \dots, m_s$ ($\sum m_i = d$).
+\begin{itemize}
+\item Over any $p \in \PP^1_t$ with $G(p) \notin \{c_1, \dots, c_{\ell - 2}, \infty\}$, $\pi_t$ is unramified.
+\item Over $p \in G^{-1}(c_j)$ of ramification order $e_p$, Step~1 shows that the $\ell - 3$ simple roots of $\Phi_\ell(q) = c_j$ are unramified while the unique double root $(q - \alpha_j)^2 = \text{unit} \cdot z^{e_p}$ contributes $1$ to the ramification divisor $R_{\pi_t}$ if $e_p$ is odd and $0$ if $e_p$ is even. Letting $o_j := \#\{p \in G^{-1}(c_j) : e_p \text{ odd}\}$, we have $R_{\mathrm{fin}}(\pi_t) = \sum_{j=1}^{\ell - 2} o_j$, and since $R_G(c_j) = d - |G^{-1}(c_j)| \ge d - \bigl(o_j + \frac{d - o_j}{2}\bigr) = \frac{d - o_j}{2}$, we get $o_j \ge d - 2 R_G(c_j)$.
+\item Over each pole $p_i \in G^{-1}(\infty)$ of order $m_i$, $q^{-n} = \text{unit} \cdot z^{m_i}$ produces $\gcd(m_i, n)$ points in $q^{-1}(\infty)$ and contributes $n - \gcd(m_i, n)$ to $R_\infty(\pi_t)$, so $R_\infty(\pi_t) = n s - |q^{-1}(\infty)|$.
+\end{itemize}
+By the Riemann--Hurwitz formula for $\pi_t$, the $|q^{-1}(\infty)|$ term cancels cleanly:
+\[
+2 g(\widetilde{Y}) - 2 + |q^{-1}(\infty)| \,=\, n(s - 2) + \sum_{j=1}^{\ell - 2} o_j.
+\]
+By Riemann--Hurwitz for $G : \PP^1_t \to \PP^1_u$, $\sum_{j=1}^{\ell - 2} R_G(c_j) \le (2d - 2) - R_G(\infty) = d + s - 2$, giving
+\begin{equation}
+\label{eq:A34-rh}
+2g(\widetilde Y)-2+|q^{-1}(\infty)|\ge(\ell-3)s+(\ell-4)d-2\ell+6\ge(\ell-4)(d-1)-1.
+\end{equation}
+For every $(\ell, d) \neq (5, 2)$, the right-hand side of \eqref{eq:A34-rh} is at least $+1$. At $(\ell, d) = (5, 2)$: if $s = 2$, \eqref{eq:A34-rh} gives $2(2) + 1(2) - 4 = +2 > 0$; if $s = 1$, move the unique rational pole to infinity. Then $G \in \QQ[t]$ is a quadratic polynomial whose unique finite critical value $v_1$ lies in $\QQ$, whereas $c_1, c_2, c_3$ are roots of the $\QQ$-irreducible cubic $M_5(c)$ (Step~1), so $v_1 \notin \{c_1, c_2, c_3\}$. Hence $R_G(c_j) = 0$ and $o_j = 2$ for all $j \in \{1, 2, 3\}$, giving $2 g(\widetilde{Y}) - 2 + |q^{-1}(\infty)| = 4(1 - 2) + 6 = +2 > 0$.
+
+Thus in every geometrically irreducible case, $2 g(\widetilde{Y}) - 2 + |q^{-1}(\infty)| \ge 1$ (either $g(\widetilde{Y}) \ge 1$, or $g(\widetilde{Y}) = 0$ with $|q^{-1}(\infty)| \ge 3$), so $1$-dimensional Siegel's theorem over $\QQ$ implies that $q \in \ZZ$ takes only finitely many values.
+\end{proof}
+
+\subsection{A local degree test under a boundary condition}
+
+A distinct local question concerns two polynomials $G,W$ over $\QQ_p$.
+We give the precise condition on disk data under which their root counts
+must be proportional. Throughout this paragraph $G$ denotes a polynomial,
+not a geometric sum.
+
+\begin{proposition}\label{thm:A55-1}
+Let $G,W$ have positive degrees $d_G,d_1$. Suppose disjoint closed disks $D_1,\ldots,D_r$ over $\overline{\QQ}_p$ contain all roots of both polynomials. Let $m_a,d_a$ be their respective root counts on $D_a$, with multiplicity, and assume $m_a>0$. Write $M_{aa}$ for the valuation defining the radius of $D_a$ and $M_{ab}$ for the valuation of the difference of the centers of $D_a,D_b$ when $a\ne b$. Assume the boundary valuations of each polynomial are constant across disks, that is, $Mm$ and $Md$ are each constant vectors. Then
+\[
+                    d_Gd_a=d_1m_a\qquad(1\le a\le r).
+\]
+If $d_1=2u$, $d_G=2v$ and $\gcd(u,v)=1$, then $r\le2$.
+\end{proposition}
+\begin{proof}
+The ultrametric inequality gives nested partitions by valuation. Starting at a common level $t_{\min}$ below all entries of $M$, record every increase in level by $\Delta_S$ on the cluster $S$ that persists to the next level. The diagonal levels are terminal. Disjointness gives a positive last interval for every singleton. Thus
+\[
+             M_{ab}=t_{\min}+\sum_{S\ni a,b}\Delta_S .
+\]
+Put $x=d_Gd-d_1m$. Its coordinates sum to zero and $Mx$ is constant, whence
+\[
+ 0=x^\top Mx=\sum_S\Delta_S\left(\sum_{a\in S}x_a\right)^2 .
+\]
+The singleton terms imply $x=0$. In the last case $v\mid m_a$ and $\sum m_a=2v$, proving the assertion.
+\end{proof}
+In applications such as $G\mid\Phi_3(W)$ and $W\mid\Phi_5(G)$, one must justify the disk and boundary hypotheses separately. Evaluating a polynomial only at roots of the other does not by itself calculate a boundary norm.

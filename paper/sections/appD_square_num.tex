@@ -1,0 +1,53 @@
+\section{Deletion and the square-numerator bound}\label{app:square-num}
+
+\subsection{Two different reduced fractions}
+For the deletion of a regular prime power $x=r^{2j}$ coprime to $m$, equality $A=x$ in \eqref{eq:sn} identifies the candidate component. The exact completion test is
+\[
+                   \sigma(mx)=2mx\quad\Longleftrightarrow\quad D=\sigma(x).
+\]
+Indeed $I(mx)=(2x/D)(\sigma(x)/x)$. For instance, a proposed deletion with $A=r^2$ must have $D=r^2+r+1$. The conjecture in Section~\ref{sec:open-problems} deliberately omits this condition.
+
+In contrast, deleting the Euler component from $N=Q^\alpha M$ leaves a square $M$. Here
+\[
+ \frac{\sigma(M)}{M}
+     =\frac{2Q^\alpha}{\sigma(Q^\alpha)}
+     =\frac{Q^\alpha}{\sigma(Q^\alpha)/2}.
+\]
+The last expression is in lowest terms since $Q\nmid\sigma(Q^\alpha)$. Thus $U(M)=Q^\alpha$, $D(M)=\sigma(Q^\alpha)/2$ and
+\[
+       2D(M)-U(M)=1+Q+\cdots+Q^{\alpha-1}.
+\]
+For $\alpha=1$ the difference is exactly one. This is a consistency check on the simple-prime case of Section~\ref{sec:five-sixteenths}.
+
+\subsection{How much can the higher exponents hide?}
+
+\begin{proposition}\label{prop:sn-size}
+Under \eqref{eq:sn}, suppose $A=L^2<b$. Write $V=\prod_{p^a\parallel s,\,a\ge4}p^a$ and let $w$ be the number of primes $p^2\parallel s$. Then
+\[
+               w\le3\log_3 A+3E+1,\qquad A<13^{\max(8,E)} .
+\]
+\end{proposition}
+\begin{proof}
+We have $A<D<3A/2$, so $A>1$ and $L\ge3$. Every exact-square base exceeds $L$ and hence differs from three. Let $w_1,w_2$ count those bases congruent to $1,2$ modulo three, respectively. For every odd prime $z$, the identity $D\sigma(m)=2Am$ gives
+\[
+     v_z(D)+\sum_{p^a\parallel m}v_z(\sigma(p^a))=v_z(A)+v_z(m).
+\]
+Each of the $w_1$ rows contains one factor three. As $Q\ne3$, $w_1\le v_3(AV)$. For $p\equiv2\bmod3$, every prime factor of $G_3(p)$ is $1\bmod3$ by order. Select a factor different from $Q$ whenever possible. The length-three case of the Nagell--Ljunggren theorem~\cite[Theorem NL]{NL} excludes $G_3(p)=Q^h$ with $h>1$ for odd $p$, since the exceptional positive base is $18$. Strict increase allows at most one $p$ with $G_3(p)=Q$.
+
+Let $\Omega_1(u)=\sum_{z\equiv1\bmod3}v_z(u)$ over primes. Every selected factor uses a separate valuation, even if two rows choose the same prime. Consequently
+\[
+ w_2\le2w_1+\Omega_1(AV)+1,\qquad
+ w\le3v_3(AV)+\Omega_1(AV)+1\le3\log_3 A+3E+1 .
+\]
+When $3\nmid V$ the last $3E$ may be replaced by $E$.
+
+Suppose $A\ge13^{\max(8,E)}$. Then $L\ge13^4$ and every $p^a\parallel V$ has $p>A^{1/a}\ge13$, hence $p\ge17$. If $E>0$, put $t_p=a/E$ for these components. Their sum is one and $1/p<13^{-1/t_p}$. The function $13^{-1/t}/t$ increases on $(0,1]$ by differentiation. At $5/6$ it is less than $1/17$, since $13^6\,5^5>102^5$. If all $t_p\le5/6$, summing gives $\sum_{p\mid V}1/p<1/17$. Otherwise use $1/17$ for the one large share and the ratio at $1/6$ for the rest. Their shares sum to less than $1/6$. In either case, including $V=1$,
+\[
+ \sum_{p\mid V}\frac1p\le\frac1{17}+13^{-6}.
+\]
+The other regular primes contribute at most
+\[
+ \frac{w}{L}\le \frac{6\log_3 L+2\log_{13}L+1}{L}<\frac{80}{13^4}.
+\]
+Indeed the middle expression decreases for $L\ge13^4$, and $13^4<3^{10}$. Adding the two bounds gives $\sum_{p\mid s}1/p<1/16$. Since $\prod_{p\mid s}(1-1/p)\ge1-\sum_{p\mid s}1/p$ and $Q\ge5$, we get $I(m)<(5/4)(16/15)=4/3$, a contradiction.
+\end{proof}

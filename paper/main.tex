@@ -1,0 +1,163 @@
+\documentclass[11pt,oneside]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.1in,right=1.1in,top=1.04in,bottom=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable,multirow}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{152F45}
+\definecolor{accent}{HTML}{006962}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+ pdftitle={Prime Divisors and Reciprocal Divisibility in Odd Perfect Numbers},
+ pdfauthor={Jacob Alan Sussman},bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{accent}}{\thesubsection}{.7em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}}{\thesubsubsection}{.7em}{}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\setlist[enumerate]{itemsep=3pt,topsep=4pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+\allowdisplaybreaks[2]
+
+% Running headers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}J. A. SUSSMAN\quad\textcolor{accent}{/}\quad ODD PERFECT NUMBERS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}\nouppercase{\leftmark}\qquad\bfseries\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{Section \thesection}{}}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% Theorem environments numbered by section
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Standard number-theoretic macros
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Qtwo}{\mathbb{Q}_2}
+\newcommand{\Ztwo}{\mathbb{Z}_2}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calI}{\mathcal{I}}
+\newcommand{\calK}{\mathcal{K}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calN}{\mathcal{N}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\calV}{\mathcal{V}}
+\newcommand{\calW}{\mathcal{W}}
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\calY}{\mathcal{Y}}
+\newcommand{\calZ}{\mathcal{Z}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Done}{D_{\mathrm{one}}}
+\newcommand{\rrec}{r_{\mathrm{rec}}}
+\newcommand{\Pmax}{P_{\max}}
+\newcommand{\Ppure}{P_{\mathrm{pure}}}
+\newcommand{\Poneway}{P_{\mathrm{oneway}}}
+\DeclareRobustCommand{\_}{\ifmmode\text{\textunderscore}\else\textunderscore\allowbreak\fi}
+\pdfstringdefDisableCommands{\def\_{\string_}}
+\DeclareRobustCommand{\leancode}[1]{\ifmmode\text{\small\ttfamily #1}\else{\small\ttfamily #1}\fi}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{accent} NUMBER THEORY\hfill 24 DECEMBER 2026}\par
+\vspace{8mm}
+{\raggedright\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}
+Prime divisors and reciprocal\\
+divisibility in odd perfect numbers\par}
+\vspace{5mm}
+{\large Jacob Alan Sussman\par}
+\vspace{7mm}
+\noindent\textcolor{accent}{\rule{\linewidth}{1.1pt}}\par
+\vspace{4mm}
+\noindent{\sffamily\bfseries\color{ink} Abstract}\par\smallskip
+\noindent
+For an odd perfect number $N$, a prime divisor of $\sigma(p^{v_p(N)})$ records a transfer of valuation between two primes of $N$. We use this bookkeeping at three scales. For each prime $P\mid N$, a multiplier inequality gives $P^{16}\le K N^5$ with an absolute constant obtained from an explicit $abc$ estimate at increment $1/1000$. In the underlying simple graph, with cycle rank $c$ and $r$ reciprocal pairs, we obtain $\omega(N)\le 5c-3+3r$. For regular exponents in $\{2,4\}$ or $\{2,4,6\}$, finite certificates force at least four or three composite regular divisor sums, respectively.
+
+\medskip\noindent
+We also prove a finiteness result for repeated divisibility on a fixed curve and isolate the additional input for a uniform bound. For varying exponents we give subgroup incidence bounds with an explicit sum over lengths and a fixed-divisor criterion for prime sparsity. These results leave unrestricted finiteness and nonexistence open.
+
+\vfill
+\noindent{\sffamily\bfseries\color{ink} Proofs and supporting files}\par\smallskip
+\noindent Section~\ref{sec:open-problems} gives three conjectures on deficient integers and four more specific problems. Appendix~\ref{app:lean} explains which results have been formalized in Lean.\par
+\medskip
+\noindent{\sffamily\color{accent}\hyperref[sec:open-problems]{Open problems}\qquad\hyperref[app:lean]{Formal proofs}\qquad\hyperref[app:square-num]{Deletion identities}}
+\clearpage
+\markboth{Contents}{}
+{\small\tableofcontents}
+\clearpage
+
+\input{sections/sec01_intro}
+\input{sections/sec02_supply_graph}
+\input{sections/sec03_five_sixteenths}
+\input{sections/sec04_recip_pade}
+\input{sections/sec05_cycle_rank}
+\input{sections/sec06_bounded_branching}
+\input{sections/sec07_algebraic_loci}
+\input{sections/sec08_bgk_bridge}
+\input{sections/sec09_sieve_barriers}
+\input{sections/sec10_fourier_tk}
+\input{sections/sec11_open}
+
+\clearpage
+\appendix
+\input{sections/appA_lean}
+\input{sections/appB_comp}
+\input{sections/appC_counterexamples}
+\input{sections/appD_square_num}
+
+\clearpage
+\markboth{References}{}
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

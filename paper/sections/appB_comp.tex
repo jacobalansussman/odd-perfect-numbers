@@ -1,0 +1,27 @@
+\section{Anatomy of the two certificates}\label{app:comp}
+
+A composite row can be entered with a proper divisor or a partial factorization. Only certified multiplicities enter the column count. For example, the two assignments $3^4\parallel N$ and $11^2\parallel N$ exhaust the column at $11$ since $\sigma(3^4)=121$. A further regular row divisible by $11$ now violates the column budget. This exclusion needs no estimate on other factors of that row.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Certificate constructor & $\{2,4\}$ & $\{2,4,6\}$\\
+\midrule
+Membership branch &265&165\\
+Role branch &44&85\\
+Column contradiction &3&3\\
+Abundancy lower bound &249&94\\
+Abundancy upper bound &46&149\\
+Composite count &0&42\\
+\midrule
+Total nodes &607&538\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are counts of explicit tree constructors. A missing optional child at a role branch is allowed only when the corresponding transition is discharged by the verifier. Once the Euler prime has been assigned, for example, a second distinct prime cannot be assigned that role.
+
+\paragraph{How to inspect a leaf.}
+Start at \code{initState24} or \code{initState246} in the respective verifier. Follow the choices in the corresponding certificate, updating the forced primes, roles and partial column totals. At an upper-bound leaf compare the maximum abundancy still permitted by the unassigned paths with two, using the path estimate of Section~\ref{sec:bounded-branching}. A lower-bound leaf uses the partial product already forced. All comparisons are rational.
+
+\paragraph{Why a finite tree suffices.}
+The two \code{Cert} files supply concrete inputs and evaluations. The \code{Theorem} files prove that successful evaluation excludes any compatible completion. The \code{Final} files prove soundness of the actual tables, and \code{BSplitNatPerfectAdapter} supplies the arithmetic hypotheses.

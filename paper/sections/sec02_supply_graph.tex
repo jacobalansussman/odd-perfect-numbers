@@ -1,0 +1,344 @@
+\section{Valuation identities and the graph of prime divisors}
+\label{sec:supply-graph}
+
+For $N$ perfect, every odd prime power supplied by one row of $\sigma(N)$ has a destination in $N$. Tracking those destinations retains information that the single equation $I(N)=2$ conceals. We first give the exact local identity, then sum it over a cut.
+
+\subsection{Euler's factorization and the abundancy index}
+\label{subsec:euler-form}
+
+We write $\sigma(n) = \sum_{d \mid n} d$ for the sum-of-divisors function, $I(n) := \sigma(n)/n$ for the abundancy index, and $\calP(n)$ for the set of distinct prime divisors of a positive integer $n$. For a prime $p$ and $a \in \ZZ_{\ge 0}$, we denote the geometric row sum by
+\[
+S_p(a) \;:=\; \sigma(p^a) \,=\, \sum_{j=0}^{a} p^j \,=\, \frac{p^{a+1} - 1}{p - 1},
+\]
+abbreviating $S_p := \sigma(p^{v_p(N)})$ when an odd perfect number $N$ is fixed.
+
+\begin{lemma}[Prime-Power Divisor Sums]
+\label{lem:prime-power-basics}
+Let $p$ be an odd prime and $a \in \ZZ_{\ge 0}$.
+\begin{enumerate}[label=(\alph*)]
+\item $\gcd(p^a, \sigma(p^a)) = 1$.
+\item If $a \ge 1$, then $p^a < \sigma(p^a) < \frac{3}{2} p^a$, and moreover
+\begin{equation}
+\label{eq:log-abundancy}
+0 \;<\; \log\frac{\sigma(p^a)}{p^a} \;<\; \frac{1}{p - 1}.
+\end{equation}
+\item $\sigma(p^a) \equiv a + 1 \pmod{2}$.
+\item If $a$ is odd and $4 \nmid \sigma(p^a)$, then $p \equiv a \equiv 1 \pmod{4}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Reducing $\sigma(p^a) = 1 + p + \dots + p^a$ modulo $p$ gives $\sigma(p^a) \equiv 1 \pmod{p}$, so $p \nmid \sigma(p^a)$, whence $\gcd(p^a, \sigma(p^a)) = 1$.
+
+(b) For $a \ge 1$, $\sigma(p^a) = p^a + \sum_{j=0}^{a-1} p^j > p^a$. From $(p-1)\sigma(p^a) = p^{a+1} - 1 < p \cdot p^a$, we obtain
+\[
+\frac{\sigma(p^a)}{p^a} \;<\; \frac{p}{p-1} \,=\, 1 + \frac{1}{p-1}.
+\]
+Since $p \ge 3$, $p/(p-1) \le 3/2$, giving $2\sigma(p^a) < 3p^a$. Taking logarithms and using $\log(1 + x) \le x$ for $x > 0$ yields \eqref{eq:log-abundancy}.
+
+(c) Since $p$ is odd, $p^j \equiv 1 \pmod{2}$ for every $j \ge 0$, so $\sigma(p^a) = \sum_{j=0}^a p^j \equiv a + 1 \pmod{2}$.
+
+(d) Write $a = 2k + 1$ with $k \ge 0$. Grouping terms in pairs gives the exact factorization
+\[
+\sigma(p^{2k+1}) \,=\, (p + 1)\sum_{j=0}^{k} p^{2j}.
+\]
+Since $p$ is odd, $2 \mid (p+1)$, and $p^{2j} \equiv 1 \pmod{2}$ implies $\sum_{j=0}^k p^{2j} \equiv k + 1 \pmod{2}$. Because $4 \nmid \sigma(p^a)$, we cannot have $4 \mid (p+1)$ (forcing $p \equiv 1 \pmod{4}$) and we cannot have $2 \mid \sum_{j=0}^k p^{2j}$ (forcing $k$ even, hence $a = 2k+1 \equiv 1 \pmod{4}$).
+\end{proof}
+
+\begin{theorem}[Euler's Parity Characterization~\cite{Euler1849}]
+\label{thm:euler-parity}
+Let $N > 0$ be an odd integer satisfying $\sigma(N) \equiv 2 \pmod{4}$ (in particular, any odd perfect number). Then there exists a unique prime $Q \in \calP(N)$ with odd exponent $\alpha = v_Q(N)$. Moreover, $Q \equiv \alpha \equiv 1 \pmod{4}$, and $a_p := v_p(N)$ is even for every $p \in \calP(N) \setminus \{Q\}$.
+\end{theorem}
+\begin{proof}
+By multiplicativity of $\sigma$,
+\[
+\sigma(N) \,=\, \prod_{p \in \calP(N)} \sigma(p^{v_p(N)}).
+\]
+Let $\calO := \{p \in \calP(N) : v_p(N) \equiv 1 \pmod{2}\}$. By Lemma~\ref{lem:prime-power-basics}(c), a factor $\sigma(p^{v_p(N)})$ is even if and only if $p \in \calO$. If $|\calO| = 0$, then $\sigma(N)$ would be odd, contradicting $\sigma(N) \equiv 2 \pmod{4}$. If $|\calO| \ge 2$, then at least two factors in the product are even, forcing $4 \mid \sigma(N)$, again a contradiction. Hence $|\calO| = 1$; let $Q$ be its unique element and $\alpha = v_Q(N)$. Since $\sigma(Q^\alpha) \mid \sigma(N)$ and $4 \nmid \sigma(N)$, we have $4 \nmid \sigma(Q^\alpha)$, so Lemma~\ref{lem:prime-power-basics}(d) yields $Q \equiv \alpha \equiv 1 \pmod{4}$. Every $p \in \calP(N) \setminus \{Q\}$ lies outside $\calO$, so $v_p(N)$ is even.
+\end{proof}
+
+We call $Q$ the \emph{Euler prime} of $N$, $\alpha = v_Q(N)$ the \emph{Euler exponent}, and every $p \in \calP(N) \setminus \{Q\}$ a \emph{regular prime} with even exponent $a_p = v_p(N) \in 2\ZZ_{>0}$. Writing $N = Q^\alpha m^2$ with $m = \prod_{p \neq Q} p^{a_p/2}$ odd and $\gcd(Q, m) = 1$, the perfection equation $\sigma(N) = 2N$ becomes
+\begin{equation}
+\label{eq:sec2-balance}
+\frac{\sigma(Q^\alpha)}{2} \prod_{p \in \calP(N) \setminus \{Q\}} \sigma(p^{a_p}) \,=\, Q^\alpha \prod_{p \in \calP(N) \setminus \{Q\}} p^{a_p}.
+\end{equation}
+
+\subsection{Deleting the smallest component}
+\label{subsec:smallest-deletion}
+
+For any positive integer $m$, write the abundancy index $I(m) = \sigma(m)/m$ in lowest terms as
+\[
+I(m) \,=\, \frac{U(m)}{D(m)}, \qquad U(m) \;:=\; \frac{\sigma(m)}{\gcd(m, \sigma(m))}, \qquad D(m) \;:=\; \frac{m}{\gcd(m, \sigma(m))},
+\]
+so that $\gcd(U(m), D(m)) = 1$ and $\sigma(m) D(m) = U(m) m$. Denote by $\mathrm{oddPart}(n) := n / 2^{v_2(n)}$ the largest odd divisor of $n$. The following deletion identity isolates the smallest prime-power component of an odd perfect number and links global perfection to the multiplier equations analyzed in \S\ref{sec:five-sixteenths} and Appendix~\ref{app:square-num}.
+
+\begin{proposition}[Smallest-Component Deletion]
+\label{prop:smallest-deletion}
+Let $N$ be an odd perfect number, let $x = t^j := \min_{p \in \calP(N)} p^{v_p(N)}$ be its smallest full prime-power component, and set $m := N / x$. Then the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item $m > 1$ is odd, $\gcd(m, t^j) = 1$, $v_p(m) = v_p(N)$ for all $p \in \calP(m)$, and $t^j < p^{v_p(m)}$ for every $p \in \calP(m)$;
+\item $\frac{4}{3} < I(m) < 2$, i.e., $4 D(m) < 3 U(m)$ and $U(m) < 2 D(m)$;
+\item $\mathrm{oddPart}(U(m)) = t^j$, so $U(m) \in \{t^j, 2 t^j\}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since $N > 1$ (as $\sigma(1) = 1 \neq 2$), $\calP(N)$ is nonempty and the minimum $x = t^j$ is attained at a unique prime $t \in \calP(N)$ (distinct prime powers cannot be equal). Thus $\gcd(m, x) = 1$, $m$ is odd, $v_p(m) = v_p(N)$ for all $p \in \calP(m)$, and $x < p^{v_p(m)}$ for every $p \in \calP(m)$.
+
+By multiplicativity of $\sigma$, $\sigma(m)\sigma(x) = \sigma(N) = 2 m x$. Multiplying by $D(m)$ and using $\sigma(m)D(m) = U(m)m$ gives
+\begin{equation}
+\label{eq:del-balance}
+U(m)\,\sigma(x) \,=\, 2 x\, D(m).
+\end{equation}
+By Lemma~\ref{lem:prime-power-basics}(b), $x < \sigma(x) < \frac{3}{2} x$, so \eqref{eq:del-balance} immediately gives
+\[
+\frac{4}{3} \;<\; \frac{2x}{\sigma(x)} \,=\, \frac{U(m)}{D(m)} \;<\; 2.
+\]
+In particular $I(m) > 4/3 > 1$, forcing $m > 1$. Finally, $\gcd(U(m), D(m)) = 1$ in \eqref{eq:del-balance} implies $U(m) \mid 2x$, while Lemma~\ref{lem:prime-power-basics}(a) gives $\gcd(x, \sigma(x)) = 1$, forcing $x \mid U(m)$. Since $x$ is odd, $U(m) \in \{x, 2x\}$, hence $\mathrm{oddPart}(U(m)) = x = t^j$.
+\end{proof}
+
+\subsection{The directed graph and the valuation equations}
+\label{subsec:supply-graph-def}
+
+
+
+\begin{definition}[Prime-Supply Graph and Edge Weights]
+\label{def:supply-graph}
+Let $N = Q^\alpha \prod_{p \neq Q} p^{a_p}$ be an odd perfect number with vertex set $V := \calP(N)$ (setting $a_Q := \alpha$ for uniform notation).
+\begin{enumerate}[label=(\alph*)]
+\item The \emph{directed prime-supply graph} $G(N) = (V, E)$ has a directed arrow $p \to q$ whenever $q \mid S_p$, equipped with integer multiplicity
+\[
+e_{p \to q} \;:=\; v_q(S_p) \;\in\; \ZZ_{\ge 0}
+\]
+and logarithmic weight
+\[
+w_{p \to q} \;:=\; e_{p \to q} \log q \,\ge\, 0.
+\]
+By Lemma~\ref{lem:prime-power-basics}(a), $e_{p \to p} = 0$, so $G(N)$ is loopless.
+\item Define vertex heights $h_p := \log p > 0$ and logarithmic row excesses
+\[
+\varepsilon_p \;:=\; \log\frac{S_p}{p^{a_p}} \;>\; 0 \quad (p \neq Q), \qquad
+\varepsilon_Q \;:=\; \log\frac{S_Q}{2 Q^\alpha} \,=\, \log\frac{S_Q}{Q^\alpha} - \log 2 \;<\; 0.
+\]
+(Note that $\varepsilon_Q < 0$ because $S_Q/Q^\alpha < 3/2 < 2$ by Lemma~\ref{lem:prime-power-basics}(b).)
+\item Let $G_{\mathrm{undir}}(N)$ be the simple undirected graph on $V$ obtained by placing an undirected edge $\{p,q\}$ whenever $e_{p \to q} + e_{q \to p} > 0$. An unordered pair $\{p,q\} \subset V$ is called a \emph{reciprocal pair} if both $e_{p \to q} > 0$ and $e_{q \to p} > 0$; otherwise an edge of $G_{\mathrm{undir}}(N)$ is a \emph{one-way arrow}. We write $\rrec = \rrec(N)$ for the number of reciprocal pairs, $s = s(N) = |E(G_{\mathrm{undir}}(N))| - \rrec(N)$ for the number of one-way arrows, and $c = c(N) := |E(G_{\mathrm{undir}}(N))| - |V| + 1$ for the cycle rank of $G_{\mathrm{undir}}(N)$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Exact Valuation and Logarithmic Flux Conservation]
+\label{prop:valuation-conservation}
+For every odd perfect number $N$ and every prime $q \in V = \calP(N)$:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Incoming valuation conservation)} $\displaystyle \sum_{p \in V} e_{p \to q} \,=\, a_q$, and therefore
+\begin{equation}
+\label{eq:log-inflow}
+\sum_{p \in V} w_{p \to q} \,=\, a_q h_q.
+\end{equation}
+\item \emph{(Outgoing logarithmic flux)} For every $p \in V$,
+\begin{equation}
+\label{eq:log-outflow}
+\sum_{q \in V} w_{p \to q} \,=\, a_p h_p + \varepsilon_p.
+\end{equation}
+\item \emph{(Global logarithmic balance)}
+\begin{equation}
+\label{eq:global-log-balance}
+\sum_{p \in V \setminus \{Q\}} \varepsilon_p + \log\frac{S_Q}{Q^\alpha} \,=\, \log 2, \qquad\text{equivalently}\qquad \sum_{p \in V} \varepsilon_p \,=\, 0.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\frac{S_Q}{2} \prod_{p \neq Q} S_p = N$, every odd prime divisor of $S_p$ lies in $V$. Taking the $q$-adic valuation of \eqref{eq:sec2-balance} for any $q \in V$ (noting $q \neq 2$) gives
+\[
+a_q \,=\, v_q(N) \,=\, v_q(S_Q/2) + \sum_{p \neq Q} v_q(S_p) \,=\, \sum_{p \in V} e_{p \to q},
+\]
+and multiplying by $h_q = \log q$ yields \eqref{eq:log-inflow}. For \eqref{eq:log-outflow}, since $S_p$ is odd for $p \neq Q$ and $2 \parallel S_Q$, prime factorization gives $S_p = \prod_{q \in V} q^{e_{p \to q}}$ for $p \neq Q$ and $S_Q/2 = \prod_{q \in V} q^{e_{Q \to q}}$; taking logarithms produces \eqref{eq:log-outflow}. Summing \eqref{eq:log-outflow} over all $p \in V$ and comparing with the sum of \eqref{eq:log-inflow} over all $q \in V$ gives $\sum_{p \in V} \varepsilon_p = 0$, which is \eqref{eq:global-log-balance}.
+\end{proof}
+
+\subsection{Strong connectivity and cut bounds}
+\label{subsec:bscc}
+
+For any subset $W \subseteq V$, define the outgoing and incoming logarithmic cut fluxes across $W$ by
+\[
+E_{\mathrm{out}}(W) \;:=\; \sum_{u \in W} \sum_{v \in W^c} w_{u \to v}, \qquad
+E_{\mathrm{in}}(W) \;:=\; \sum_{u \in W^c} \sum_{v \in W} w_{u \to v},
+\]
+where $W^c := V \setminus W$.
+
+\begin{theorem}[Universal Strong Connectivity and Exact Odd-Integer Cut Bounds]
+\label{thm:bscc}
+Let $N$ be an odd perfect number with prime-supply graph $G(N) = (V, E)$, and let $\emptyset \neq W \subsetneq V$ be any proper nonempty subset of vertices.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Exact cut-flux excess)} If $Q \notin W$, then
+\begin{equation}
+\label{eq:cut-flux-excess}
+E_{\mathrm{out}}(W) - E_{\mathrm{in}}(W) \,=\, \sum_{u \in W} \varepsilon_u \;>\; 0.
+\end{equation}
+\item \emph{(Exact odd-integer cut factorization and two-sided lower bounds)} Let $M := \prod_{u \in W} u^{a_u}$ when $Q \notin W$, and write $\sigma(M)/M = A/B$ in lowest terms ($\gcd(A, B) = 1$). Then $A$ and $B$ are coprime positive odd integers satisfying $1 < A/B < 2$ and
+\begin{equation}
+\label{eq:exact-AB-cut}
+A \,=\, \exp\bigl(E_{\mathrm{out}}(W)\bigr) \,\ge\, 5, \qquad B \,=\, \exp\bigl(E_{\mathrm{in}}(W)\bigr) \,\ge\, 3.
+\end{equation}
+Consequently, for \emph{every} proper nonempty cut $W \subsetneq V$ (whether $Q \in W$ or $Q \notin W$),
+\begin{equation}
+\label{eq:two-sided-cut}
+E_{\mathrm{out}}(W) \,\ge\, \log 3 \qquad\text{and}\qquad E_{\mathrm{in}}(W) \,\ge\, \log 3,
+\end{equation}
+with the sharper bound $\log 5$ on $E_{\mathrm{out}}(W)$ if $Q \notin W$ and on $E_{\mathrm{in}}(W)$ if $Q \in W$.
+\item \emph{(Strong connectivity)} The directed prime-supply graph $G(N)$ is strongly connected. In particular, $G_{\mathrm{undir}}(N)$ is connected and its cycle rank satisfies $c(N) = |E(G_{\mathrm{undir}}(N))| - \omega(N) + 1 \ge 0$.
+\end{enumerate}
+\end{theorem}
+\begin{remark}
+\label{rem:bscc-careful}
+Note carefully that positivity of the cut difference $E_{\mathrm{out}}(W) - E_{\mathrm{in}}(W) > 0$ alone only guarantees $E_{\mathrm{out}}(W) > 0$ and does \emph{not} by itself preclude $E_{\mathrm{in}}(W) = 0$. The lower bound $E_{\mathrm{in}}(W) \ge \log 3$ (and hence strong connectivity) requires the integrality and strict bound $1 < \sigma(M)/M < 2$ proved in part~(b) below.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bscc}]
+(a) Assume $Q \notin W$. Splitting the sum over $v \in V$ into $v \in W$ and $v \in W^c$ in \eqref{eq:log-outflow} and summing over $u \in W$ gives
+\[
+\sum_{u \in W} \sum_{v \in W} w_{u \to v} + E_{\mathrm{out}}(W) \,=\, \sum_{u \in W} a_u h_u + \sum_{u \in W} \varepsilon_u.
+\]
+Similarly, splitting the sum over $u \in V$ into $u \in W$ and $u \in W^c$ in \eqref{eq:log-inflow} and summing over $v \in W$ gives
+\[
+\sum_{u \in W} \sum_{v \in W} w_{u \to v} + E_{\mathrm{in}}(W) \,=\, \sum_{v \in W} a_v h_v.
+\]
+Subtracting the two identities cancels the internal sum $\sum_{u,v \in W} w_{u \to v}$ and the vertex sum $\sum_{u \in W} a_u h_u$, yielding $E_{\mathrm{out}}(W) - E_{\mathrm{in}}(W) = \sum_{u \in W} \varepsilon_u$. Since $W$ is nonempty and $\varepsilon_u > 0$ for every $u \neq Q$, this sum is strictly positive.
+
+(b) Still assuming $Q \notin W$, set $M = \prod_{u \in W} u^{a_u}$. Since $W \neq \emptyset$ and $Q \notin W$, $M$ is an odd integer $> 1$, and $\sigma(M) = \prod_{u \in W} S_u$ is odd (by Lemma~\ref{lem:prime-power-basics}(c), since every $a_u$ is even) and divides $\sigma(N) = 2N$. Because every prime divisor $q \mid \sigma(M)$ is odd and divides $2N$, we have $q \in V$, with
+\[
+v_q(\sigma(M)) \,=\, \sum_{u \in W} e_{u \to q}.
+\]
+On the other hand, $v_q(M) = a_q$ for $q \in W$ and $v_q(M) = 0$ for $q \in W^c$. By Proposition~\ref{prop:valuation-conservation}(a), for every $q \in W$ we have
+\[
+v_q(\sigma(M)) \,=\, \sum_{u \in W} e_{u \to q} \,\le\, \sum_{u \in V} e_{u \to q} \,=\, a_q \,=\, v_q(M).
+\]
+Consequently, letting $g := \gcd(\sigma(M), M)$, $A := \sigma(M)/g$, and $B := M/g$, we read off the exact $q$-adic valuations of $A$ and $B$:
+\begin{itemize}
+\item For $q \in W^c$: $v_q(g) = 0$, so $v_q(A) = \sum_{u \in W} e_{u \to q}$ and $v_q(B) = 0$.
+\item For $q \in W$: $v_q(g) = v_q(\sigma(M))$, so $v_q(A) = 0$ and $v_q(B) = a_q - \sum_{u \in W} e_{u \to q} = \sum_{u \in W^c} e_{u \to q}$.
+\end{itemize}
+Thus $A = \prod_{u \in W} \prod_{v \in W^c} v^{e_{u \to v}} = \exp(E_{\mathrm{out}}(W))$ and $B = \prod_{u \in W^c} \prod_{v \in W} v^{e_{u \to v}} = \exp(E_{\mathrm{in}}(W))$ exactly.
+
+Now both $A \mid \sigma(M)$ and $B \mid M$ are odd positive integers with $\gcd(A, B) = 1$, and
+\[
+1 \;<\; \frac{A}{B} \,=\, \frac{\sigma(M)}{M} \,=\, \prod_{u \in W} \frac{S_u}{u^{a_u}} \;<\; \prod_{u \in V} \frac{S_u}{u^{a_u}} \,=\, \frac{\sigma(N)}{N} \,=\, 2,
+\]
+where the first inequality holds because $W \neq \emptyset$ and the strict upper bound holds because $Q \in W^c$ contributes $S_Q/Q^\alpha > 1$. Since $A/B$ is strictly between $1$ and $2$, $B$ cannot equal $1$; being an odd integer $> 1$, we must have $B \ge 3$. Since $A > B$ and $A$ is also odd, we must have $A \ge B + 2 \ge 5$. Taking logarithms yields $E_{\mathrm{out}}(W) = \log A \ge \log 5$ and $E_{\mathrm{in}}(W) = \log B \ge \log 3$, proving \eqref{eq:exact-AB-cut}.
+
+If instead $Q \in W$, then $W^c$ is a proper nonempty subset of $V$ avoiding $Q$. Applying \eqref{eq:exact-AB-cut} to $W^c$ gives $E_{\mathrm{out}}(W) = E_{\mathrm{in}}(W^c) \ge \log 3$ and $E_{\mathrm{in}}(W) = E_{\mathrm{out}}(W^c) \ge \log 5$. This proves \eqref{eq:two-sided-cut}.
+
+(c) By \eqref{eq:two-sided-cut}, every proper nonempty subset $W \subsetneq V$ has at least one directed arrow leaving $W$ and at least one directed arrow entering $W$. A finite directed graph with this property is strongly connected: for any $u \in V$, the set $R(u)$ of vertices reachable from $u$ has no outgoing arrows, hence $R(u) = V$. Strong connectivity implies that $G_{\mathrm{undir}}(N)$ is connected. In particular $c\ge0$. Excluding trees requires the additional leaf argument in Section~\ref{sec:cycle-rank}.
+\end{proof}
+
+\subsection{Level sets and directed conductance}
+\label{subsec:universal-digraph-lemmas}
+
+We record two purely algebraic graph-theoretic inequalities on weighted digraphs satisfying the conservation laws of Proposition~\ref{prop:valuation-conservation}. Their hypotheses are stated separately because a stationary density on a restricted graph needs justification. Rational versions appear in the formal development.
+
+\begin{theorem}[Projection by level sets]
+\label{thm:tree-collapse}
+Let $V$ be a finite vertex set with nonnegative edge weights $w : V \times V \to \RR_{\ge 0}$, positive vertex heights $h : V \to \RR_{>0}$, and nonnegative auxiliary vertex weights $q_{\mathrm{out}} : V \to \RR_{\ge 0}$. For any subset $S \subseteq V$, define the subgraph surplus
+\[
+F^+(S) \;:=\; \sum_{u \in S} \sum_{v \in S} w(u, v) + \sum_{v \in S} q_{\mathrm{out}}(v) - \sum_{v \in S} h(v).
+\]
+Suppose $m_v : V \to \ZZ_{\ge 0}$ and $m_e : V \times V \to \ZZ_{\ge 0}$ are vertex and edge multiplicities (for instance, the projection of a finite subtree $T$ in the universal cover of $G(N)$) satisfying $m_e(u, v) \le \min(m_v(u), m_v(v))$ for all $u, v \in V$, and define
+\[
+F_{\mathrm{tree}}^+ \;:=\; \sum_{u, v \in V} m_e(u, v)\, w(u, v) + \sum_{v \in V} m_v(v)\, q_{\mathrm{out}}(v) - \sum_{v \in V} m_v(v)\, h(v).
+\]
+If $F_{\mathrm{tree}}^+ > 0$, then there exists a nonempty simple vertex subset $S \subseteq V$ with $|S| \le \sum_{v \in V} m_v(v)$ and
+\begin{equation}
+\label{eq:tree-collapse}
+\frac{F^+(S)}{\sum_{v \in S} h(v)} \,\ge\, \frac{F_{\mathrm{tree}}^+}{\sum_{v \in V} m_v(v)\, h(v)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $M := \max_{v \in V} m_v(v)$. Since $F_{\mathrm{tree}}^+ > 0$, we have $M \ge 1$ and $H_T := \sum_{v \in V} m_v(v) h(v) > 0$. Define the upper level sets
+\[
+S_j \;:=\; \{v \in V : m_v(v) > j\} \qquad (0 \le j < M).
+\]
+For every function $g : V \to \RR$, layer-cake summation gives $\sum_{j=0}^{M-1} \sum_{v \in S_j} g(v) = \sum_{v \in V} m_v(v) g(v)$. Likewise, a pair $(u, v)$ belongs to $S_j \times S_j$ if and only if $j < \min(m_v(u), m_v(v))$, so
+\[
+\sum_{j=0}^{M-1} \sum_{u, v \in S_j} w(u, v) \,=\, \sum_{u, v \in V} \min(m_v(u), m_v(v))\, w(u, v) \,\ge\, \sum_{u, v \in V} m_e(u, v)\, w(u, v),
+\]
+using $m_e(u, v) \le \min(m_v(u), m_v(v))$ and $w(u, v) \ge 0$. Combining these identities gives
+\[
+\sum_{j=0}^{M-1} F^+(S_j) \,\ge\, F_{\mathrm{tree}}^+.
+\]
+Therefore
+\[
+\sum_{j=0}^{M-1} \left( F^+(S_j)\, H_T - F_{\mathrm{tree}}^+ \sum_{v \in S_j} h(v) \right)
+\,=\, H_T \left( \sum_{j=0}^{M-1} F^+(S_j) - F_{\mathrm{tree}}^+ \right) \,\ge\, 0.
+\]
+Hence at least one index $j \in \{0, \dots, M-1\}$ satisfies $F^+(S_j) H_T \ge F_{\mathrm{tree}}^+ \sum_{v \in S_j} h(v)$. Since $j < M$, any maximizer $v_M$ of $m_v$ lies in $S_j$, so $S_j$ is nonempty, $\sum_{v \in S_j} h(v) > 0$, and $|S_j| = \sum_{v \in S_j} 1 \le \sum_{v \in S_j} m_v(v) \le \sum_{v \in V} m_v(v)$. Dividing by $H_T \sum_{v \in S_j} h(v)$ gives \eqref{eq:tree-collapse}.
+\end{proof}
+
+\begin{theorem}[Conductance with boundary loss]
+\label{thm:directed-cheeger}
+Let $V_{\mathrm{reg}}$ be a finite vertex set with nonnegative internal edge weights $w : V_{\mathrm{reg}} \times V_{\mathrm{reg}} \to \RR_{\ge 0}$ and nonnegative boundary weight $q_{\mathrm{out}} : V_{\mathrm{reg}} \to \RR_{\ge 0}$ satisfying the cut-flux bound
+\[
+\sum_{u \in W^c}\sum_{v \in W} w(u, v) - \sum_{u \in W}\sum_{v \in W^c} w(u, v) \,\le\, \sum_{u \in W} q_{\mathrm{out}}(u) \qquad (\forall W \subseteq V_{\mathrm{reg}}).
+\]
+Suppose $f : V_{\mathrm{reg}} \to \RR_{>0}$ is a positive stationary density for the internal weights, meaning
+\[
+\sum_{u \in V_{\mathrm{reg}}} w(u, v) f(u) \,=\, \Bigl(\sum_{x \in V_{\mathrm{reg}}} w(v, x)\Bigr) f(v) \qquad (\forall v \in V_{\mathrm{reg}}).
+\]
+Let $\tilde{\pi}(u) := \sum_{x \in V_{\mathrm{reg}}} w(u, x) + q_{\mathrm{out}}(u)$, assume $P_F := \sum_{u \in V_{\mathrm{reg}}} \tilde{\pi}(u) f(u) > 0$, and let $\Phi_\star \in [0, 1]$ satisfy the directed conductance bound
+\[
+\Phi_\star \sum_{u \in W} \tilde{\pi}(u) \,\le\, \sum_{u \in W}\sum_{v \in W^c} w(u, v) + \sum_{u \in W} q_{\mathrm{out}}(u) \qquad (\forall \emptyset \neq W \subseteq V_{\mathrm{reg}}).
+\]
+Setting $Q_F := \sum_{u \in V_{\mathrm{reg}}} q_{\mathrm{out}}(u) f(u)$ and $R_\nu := Q_F / P_F$, we have
+\begin{equation}
+\label{eq:directed-cheeger}
+\sum_{\substack{u, v \in V_{\mathrm{reg}} \\ f(v) < f(u)}} w(u, v)\,\frac{(f(u) - f(v))^2}{2 f(u)} \,\le\, Q_F
+\qquad\text{and}\qquad
+\frac{1}{4}\Phi_\star^2 \,\le\, R_\nu.
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{Step 1 (Cut-level inequality).} For any $t \ge 0$, set $W_t := \{u \in V_{\mathrm{reg}} : f(u) > t\}$. Summing the stationarity identity over $v \in W_t$ and canceling the internal sum over $W_t \times W_t$ yields the exact boundary balance
+\[
+\sum_{u \in W_t}\sum_{v \in W_t^c} w(u, v) f(u) \,=\, \sum_{u \in W_t^c}\sum_{v \in W_t} w(u, v) f(u).
+\]
+Since $f(u) \le t$ for every $u \in W_t^c$ and $w(u, v) \ge 0$, the right-hand side is at most $t \sum_{u \in W_t^c}\sum_{v \in W_t} w(u, v)$. Subtracting $t \sum_{u \in W_t}\sum_{v \in W_t^c} w(u, v)$ and applying the cut-flux hypothesis to $W_t$ yields
+\begin{equation}
+\label{eq:cut-level-bound}
+\sum_{u \in W_t}\sum_{v \in W_t^c} w(u, v)\bigl(f(u) - t\bigr) \,\le\, t \sum_{u \in W_t} q_{\mathrm{out}}(u).
+\end{equation}
+
+\emph{Step 2 (Discrete level-set integration).} Order the distinct values of $f$ on $V_{\mathrm{reg}}$ as $0 < c_0 < c_1 < \dots < c_r$. For any threshold $a > 0$, define
+\begin{align*}
+\mathcal{Q}(a) &\;:=\; \sum_{\substack{u, v \\ f(u) > a,\, f(v) < f(u)}} w(u, v)\,\frac{(f(u) - \max(a, f(v)))^2}{2 f(u)}, \\
+\mathcal{L}(a) &\;:=\; \sum_{\substack{u, v \\ f(u) > a,\, f(v) < f(u)}} w(u, v)\bigl(f(u) - \max(a, f(v))\bigr).
+\end{align*}
+Consider any consecutive interval $(a, b) = (c_k, c_{k+1})$ containing no values of $f$, and set $t := (a + b)/2$. Then $W_t = \{u : f(u) \ge b\}$ and $W_t^c = \{v : f(v) \le a\}$. For any $(u, v)$ with $f(u) \ge b$ and $f(v) \le a$, we have $f(u) \ge b > t$ and $\max(a, f(v)) = a$, $\max(b, f(v)) = b$, so
+\[
+\frac{(f(u) - a)^2 - (f(u) - b)^2}{2 f(u)} \,=\, (b - a)\,\frac{f(u) - t}{f(u)} \,\le\, \frac{b - a}{t}\bigl(f(u) - t\bigr),
+\]
+while for all other pairs the $(a)$- and $(b)$-terms coincide (or both vanish when $f(u) = b$, where the left-hand side equals $(b - a)^2/(2b) = (b-a)(b-t)/b \le \frac{b-a}{t}(b-t)$). Summing over $(u, v)$ and applying \eqref{eq:cut-level-bound} at $t = (a+b)/2$ cancels $t$ and gives
+\[
+\mathcal{Q}(a) - \mathcal{Q}(b) \,\le\, \frac{b - a}{t} \sum_{u \in W_t}\sum_{v \in W_t^c} w(u, v)(f(u) - t) \,\le\, (b - a)\sum_{u \in W_t} q_{\mathrm{out}}(u).
+\]
+Telescoping from $a = c_0 = \min f$ up to $c_r = \max f$ (where $\mathcal{Q}(c_r) = 0$) and noting that $\sum_{k=0}^{r-1} (c_{k+1} - c_k)\sum_{f(u) \ge c_{k+1}} q_{\mathrm{out}}(u) = \sum_{u} q_{\mathrm{out}}(u)(f(u) - c_0) \le Q_F$ proves the first inequality in \eqref{eq:directed-cheeger}.
+
+For the linear functional $\mathcal{L}$, the same consecutive gap $(a, b)$ gives the exact identity
+\[
+\mathcal{L}(a) - \mathcal{L}(b) \,=\, (b - a)\sum_{u \in W_t}\sum_{v \in W_t^c} w(u, v).
+\]
+Multiplying the conductance bound for $W_t$ by $(b - a)$ and telescoping from $c_0$ to $c_r$ gives
+\[
+\Phi_\star \sum_{u \in V_{\mathrm{reg}}} \tilde{\pi}(u)(f(u) - c_0) \,\le\, E_{\mathrm{var}} + \sum_{u \in V_{\mathrm{reg}}} q_{\mathrm{out}}(u)(f(u) - c_0),
+\]
+where $E_{\mathrm{var}} := \mathcal{L}(c_0) = \sum_{f(v) < f(u)} w(u, v)(f(u) - f(v))$. Adding the conductance inequality for $W = V_{\mathrm{reg}}$ multiplied by $c_0$, namely $\Phi_\star c_0 \sum_u \tilde{\pi}(u) \le c_0 \sum_u q_{\mathrm{out}}(u)$, yields
+\begin{equation}
+\label{eq:cheeger-cond-int}
+\Phi_\star P_F \,\le\, E_{\mathrm{var}} + Q_F.
+\end{equation}
+
+\emph{Step 3 (Cauchy--Schwarz completion).} Applying the Cauchy--Schwarz inequality to $E_{\mathrm{var}} = \sum_{f(v) < f(u)} \sqrt{w(u, v) f(u)} \cdot \sqrt{w(u, v)(f(u) - f(v))^2 / f(u)}$ gives
+\[
+E_{\mathrm{var}}^2 \,\le\, \Bigl(\sum_{u, v} w(u, v) f(u)\Bigr)\Bigl(\sum_{f(v) < f(u)} w(u, v)\frac{(f(u) - f(v))^2}{f(u)}\Bigr) \,\le\, P_F \cdot (2 Q_F),
+\]
+using $\sum_v w(u, v) \le \tilde{\pi}(u)$ and the first inequality of \eqref{eq:directed-cheeger}. Suppose for contradiction that $R_\nu = Q_F/P_F < \frac{1}{4}\Phi_\star^2$. Since $\Phi_\star \in [0, 1]$, we have $Q_F < \frac{1}{4}\Phi_\star^2 P_F \le \frac{1}{4}\Phi_\star P_F$, so \eqref{eq:cheeger-cond-int} forces $E_{\mathrm{var}} > \frac{3}{4}\Phi_\star P_F$. Squaring gives
+\[
+E_{\mathrm{var}}^2 \;>\; \frac{9}{16}\Phi_\star^2 P_F^2 \;>\; \frac{1}{2}\Phi_\star^2 P_F^2 \;>\; 2 P_F Q_F \,\ge\, E_{\mathrm{var}}^2,
+\]
+a contradiction. Thus $\frac{1}{4}\Phi_\star^2 \le R_\nu$.
+\end{proof}

@@ -1,0 +1,8 @@
+info: V79Unconditional/Main.lean:57:0: oai_explicit_abc_discharges_ABC1001 : MultiplierTransfer.ABC1001
+info: V79Unconditional/Main.lean:58:0: odd_perfect_five_sixteenths_unconditional : ∃ K,
+  0 < K ∧ ∀ (N : ℕ), 0 < N → N % 2 = 1 → N.Perfect → ∀ (P : ℕ), Nat.Prime P → P ∣ N → P ^ 16 ≤ K * N ^ 5
+info: V79Unconditional/Main.lean:59:0: prime_multiplier_transfer_unconditional : MultiplierTransfer.PrimeMultiplierTransferTarget
+info: V79Unconditional/Main.lean:61:0: 'V79Unconditional.oai_explicit_abc_discharges_ABC1001' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: V79Unconditional/Main.lean:62:0: 'V79Unconditional.odd_perfect_five_sixteenths_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: V79Unconditional/Main.lean:63:0: 'V79Unconditional.prime_multiplier_transfer_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9495 jobs).

@@ -1,0 +1,15 @@
+.lake/
+__pycache__/
+*.pyc
+/abc/OAI/
+/abc/V79Unconditional/MultiplierTransferOddPerfectV79.lean
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.log
+/paper/*.out
+/paper/*.pdf
+/paper/*.toc
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.synctex.gz

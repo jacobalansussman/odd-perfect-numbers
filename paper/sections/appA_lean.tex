@@ -1,0 +1,34 @@
+\section{Guide to the formal proofs}\label{app:lean}
+
+The repository contains two Lean projects. The main project in \code{lean/} uses Lean 4.37.1. Its entry point is \code{OddPerfect.Paper.PaperAudit}. The project in \code{abc/} uses Lean 4.34.1 to match the external formalization in~\cite{OpenAIMathABC2026}. Each project has a pinned Mathlib revision. The second stages the same multiplier source and the necessary upstream imports.
+
+\subsection*{Two forms of the prime bound}
+The main project proves the transfer inequality in
+\code{MultiplierTransferGlobal.prime\_multiplier\_transfer}.
+Its hypothesis \code{ABC1001At C} is \eqref{eq:abc1001}. The declaration
+\code{OddPerfect.Paper.V79Bridge.odd\_perfect\_five\_sixteenths\_from\_openai\_abc}
+takes the real inequality as an argument. In the separate project,
+\code{V79Unconditional.oai\_explicit\_abc\_discharges\_ABC1001} specializes the imported theorem. The resulting declaration
+\code{V79Unconditional.odd\_perfect\_five\_sixteenths\_unconditional}
+has the mathematical type
+\[
+ \exists K\in\NN,\ K>0\ \land\
+ \forall N>0,\quad N\text{ odd and perfect}\Longrightarrow
+ \forall P\text{ prime},\quad P\mid N\Longrightarrow P^{16}\le K N^5 .
+\]
+Its final type has no free $abc$ hypothesis. Its proof imports the theorem in~\cite{OpenAIMathABC2026}.
+
+\subsection*{The finite proofs}
+The declarations
+\code{bsplit24\_literal\_nat\_perfect} and
+\code{bsplit246\_literal\_nat\_perfect} in
+\code{OddPerfect.Paper.BSplitAdapter} take \code{Nat.Perfect N}, \code{Odd N} and the stated restriction on even exponents. The result counts primes in \code{N.primeFactors} with even exponent and nonprime row sum. A prime divisor has positive exponent, so each such sum exceeds one.
+
+\subsection*{Reading the remaining declarations}
+\begin{itemize}[leftmargin=1.3em]\raggedright
+\item In \code{Manuscript}, \code{independent\_set\_count} and \code{contraction\_count} prove the numerical implications in Section~\ref{sec:cycle-rank}. The incidence estimates and the arithmetic of leaves are arguments in the text.
+\item \code{Manuscript.finite\_growth} iterates a rational inequality over its allowed range. \code{Manuscript.absent\_edge\_regression} checks the example in Appendix~\ref{app:counterexamples}.
+\item \code{A19ResidueCore} treats the derivative identity and related algebra. Siegel's theorem, the global residue argument and the Vojta hypothesis are outside this formalization.
+\item \code{KFoldCollisionBarrier}, \code{HigherPowerMultisetBarrier} and \code{TuranKubiliusFixedDivisor} contain finite inequalities. The subgroup exponential-sum theorem is an external input, and the distribution estimates in \eqref{eq:fixed} remain hypotheses.
+\end{itemize}
+The axiom report lists the declarations inspected. A proof of a conditional statement leaves the hypotheses of that statement to be established in each application.

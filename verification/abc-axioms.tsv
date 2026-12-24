@@ -1,0 +1,4 @@
+declaration	axioms
+V79Unconditional.oai_explicit_abc_discharges_ABC1001	Classical.choice, Quot.sound, propext
+V79Unconditional.odd_perfect_five_sixteenths_unconditional	Classical.choice, Quot.sound, propext
+V79Unconditional.prime_multiplier_transfer_unconditional	Classical.choice, Quot.sound, propext

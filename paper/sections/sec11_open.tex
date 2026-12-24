@@ -1,0 +1,122 @@
+\section{Open problems and their consequences}\label{sec:open-problems}
+
+The first three conjectures give alternative ways to approach the general problem. Conjectures~\ref{conj:sn} and~\ref{conj:den} would each imply nonexistence. Conjecture~\ref{conj:finite} would imply finiteness. The four problems that follow isolate steps that can be studied without assuming the existence of an odd perfect number. The distinction between deleting a regular component and deleting the Euler component is essential throughout.
+
+\subsection{A conjecture sufficient for nonexistence}
+
+Let $m=Q^\alpha s$ be odd with $Q$ prime, $Q\equiv\alpha\equiv1\bmod4$, $(Q,s)=1$, and $s$ a square divisible by at least two distinct primes. Suppose
+\begin{equation}\label{eq:sn}
+      \frac43<I(m)=\frac{2A}{D}<2,\qquad (2A,D)=1,\qquad
+      b=\min_{p^a\parallel s}p^a .
+\end{equation}
+Here and in this section $p$ in a component $p^a\parallel s$ is prime. The symbol $b$ denotes a component size, distinct from the count $b(N)$ in Section~\ref{sec:bounded-branching}. Since $v_2(\sigma(m))=1$, the integer $A$ is odd.
+
+\begin{conjecture}[Square numerator]\label{conj:sn}
+Under \eqref{eq:sn}, if $A$ is a square then $A\ge b$.
+\end{conjecture}
+
+\begin{proposition}\label{prop:delete-regular}
+Conjecture~\ref{conj:sn} would exclude every odd perfect number. It suffices to prove it when $A$ is a power of a single prime coprime to $m$.
+\end{proposition}
+\begin{proof}
+Delete the smallest \emph{regular} component $x=r^{2j}$ of an odd perfect number and call the result $m$. There are at least three regular components before deletion. This follows, for example, from the lower bound on the number of distinct prime divisors~\cite{NielsenOmega}.
+The fraction $I(m)=2x/\sigma(x)$ is already reduced since $\sigma(x)$ is odd and coprime to $x$. It lies strictly between $4/3$ and $2$. Thus $A=x<b$ and $(A,m)=1$, as required.
+\end{proof}
+
+\begin{example}
+For $m=5\cdot7^2\cdot11^2=29645$, we get
+\[
+ I(m)=\frac{6\cdot57\cdot133}{29645}=\frac{2\cdot57^2}{4235}.
+\]
+Here $A$ really is a square, but $A=3249$ exceeds $b=49$. Thus ruling out square numerators altogether would already fail on three primes.
+\end{example}
+
+\paragraph{A first test.}
+Fix the deleted prime $r$ and require only $A=r^2$. Proving $A\ge b$ in that case excludes every candidate whose smallest regular component is $r^2$. Conversely, a counterexample to the proposed inequality need not be a perfect number. For example, if $A=9$ then $9<D<27/2$ and $(18,D)=1$, leaving only $D=11,13$. Of these only $13=\sigma(9)$ could complete a perfect number, by Appendix~\ref{app:square-num}.
+
+\subsection{A weaker conjecture sufficient for finiteness}
+
+For $m$ in \eqref{eq:sn} write $E=\sum_{p^a\parallel s,\,a\ge4}a$.
+Appendix~\ref{app:square-num} proves that any failure with $A$ square satisfies
+\[
+                      A<13^{\max(8,E)} .
+\]
+In particular $E$ measures the concentration of exponents outside the square rows. It omits the unrestricted Euler exponent.
+
+\begin{conjecture}[Bounded higher exponents in the exceptional set]\label{conj:finite}
+There is an absolute $E_0$ such that $E\le E_0$ for every $m$ in \eqref{eq:sn} with $A=r^{2j}<b$, $r$ prime and $(r,m)=1$.
+\end{conjecture}
+\begin{proposition}\label{prop:finite}
+Conjecture~\ref{conj:finite} implies that there are finitely many odd perfect numbers. An explicit $E_0$ gives a computable upper bound.
+\end{proposition}
+\begin{proof}
+For a deletion as in Proposition~\ref{prop:delete-regular}, Proposition~\ref{prop:sn-size} bounds the number of exact squares in $s$ by $3\log_3 A+3E+1$. There are at most $E/4$ other components in $s$. Restoring the deleted prime and including $Q$ gives
+\[
+ \omega(N)\le 3+3\max(8,E_0)\log_3 13+13E_0/4 .
+\]
+Now use $N<2^{4^{\omega(N)}}$~\cite{NielsenBound}.
+\end{proof}
+
+One alternative is to prove Conjecture~\ref{conj:sn} only for all $m$ above a fixed threshold. This also gives finiteness, since a fixed $m$ determines at most one deleted component through its reduced numerator. To prove nonexistence by that route one must also exclude the remaining finite range.
+
+\subsection{A bound for repeated prime factors}
+
+A different question concerns cancellation in the fraction $\sigma(m)/m$. Set
+\[
+ H(m)=\frac{m}{\rad(m)}=\prod_{p^a\parallel m}p^{a-1}.
+\]
+Large $H(m)$ means that many copies of primes remain after one copy of each prime has been removed. A small denominator $D(m)$ means that many of those copies cancel against the divisor sum.
+
+\begin{conjecture}[Denominator bound]\label{conj:den}
+For every odd $m>1$ with $I(m)<2$ and $4\nmid\sigma(m)$,
+\[
+                  H(m)\le 10^{45}D(m)^3 .
+\]
+\end{conjecture}
+
+\begin{proposition}\label{prop:den}
+Conjecture~\ref{conj:den} would exclude every odd perfect number. A bound $H(m)\le C D(m)^\beta$ with \emph{any} fixed $C\ge1$ and $\beta\ge0$ would imply finiteness. In both statements it suffices to consider the narrower class in \eqref{eq:sn} with $A=r^{2j}<b$ and $(r,m)=1$.
+\end{proposition}
+\begin{proof}
+Delete the smallest regular component $x$ as before. Then $m=Q^\alpha s$, $D(m)=\sigma(x)<3x/2$ and $4\nmid\sigma(m)$. Write $k=\omega(N)$. Each of the $k-2$ components of $s$ exceeds $x$, and $\rad(s)\le\sqrt{s}$. Hence
+\[
+     x^{k-2}< s\le m/Q\le H(m)^2\le C^2(3x/2)^{2\beta}.
+\]
+The middle inequality follows from $H(m)=Q^{\alpha-1}s/\rad(s)$. Since $x\ge9$, taking logarithms gives
+\[
+              k<2+2\beta+2\log_9\!\big(C(3/2)^\beta\big).
+\]
+Nielsen's upper bound~\cite{NielsenBound} proves finiteness.
+
+For $\beta=3$, put $T=C^2(3/2)^6$. As $k\ge9$~\cite{NielsenOmega}, the same inequality gives $x<T$. Thus $N/Q=xm/Q\le T x^7<T^8$. Also $Q\mid\sigma(N/Q^\alpha)$ and $I(N/Q^\alpha)<2$, so $Q<2N/Q$. It follows that
+\[
+                    N<2T^{16}.
+\]
+For $C=10^{45}$ we have $T<10^{92}$ and $N<10^{1473}$, contradicting $N>10^{1500}$~\cite{OchemRao}. This explains the choice of constant.
+\end{proof}
+
+\paragraph{A way to start.}
+A counterexample to Conjecture~\ref{conj:den} outside the narrower class leaves the restricted question intact. Within that class one can first ask for a polynomial bound with no prescribed exponent. Even that version would settle the finiteness question.
+
+
+\subsection{Four problems for restricted families and estimates}
+
+\begin{openproblem}[Repeated reciprocal factors]\label{prob:repeated}
+For even $a,b\ge2$ with $b+1$ squarefree, prove that the prime pairs $q^2\mid G_{a+1}(p)$, $p\mid G_{b+1}(q)$ lie on finitely many algebraic curves. A first case is $(a,b)=(4,2)$.
+\end{openproblem}
+Theorem~\ref{thm:A19} turns containment into finiteness. Solving the four exponent choices from $\{2,\ell-1\}$ would remove the surface height assumption from Corollary~\ref{cor:A19-COR}. The restriction on one-way arrows would remain.
+
+\begin{openproblem}[Long paths]\label{prob:path}
+Prove the three inequalities in \eqref{eq:direct-conditions} and show that eleven consecutive suppressed vertices are impossible, or identify the first admissible configuration missed by the proposed restrictions.
+\end{openproblem}
+An affirmative solution gives the numerical conclusion of Proposition~\ref{thm:cycle-rank-34c}. A fixed cycle rank would then bound the support. To use this for general finiteness would require an additional bound on $c$.
+
+\begin{openproblem}[Composite rows]\label{prob:rows}
+Can one raise the two lower bounds in Theorem~\ref{thm:bsplit} by one? Start by allowing one more split row in each verifier and identifying the first surviving branch.
+\end{openproblem}
+A successful computation would exclude two further cases. A surviving branch records necessary conditions and would have to pass the full valuation equations to yield a number.
+
+\begin{openproblem}[Averaging over moduli]\label{prob:moduli}
+In the test range of Section~\ref{sec:fourier-tk}, let $\ell$ be prime and let $\mathcal Q$ contain all primes in $[Q,2Q]$ congruent to $1\bmod\ell$. Prove $A_1\ll Y/\log Q$ and \eqref{eq:fixed} for the subgroup weights, or find a sequence of lengths on which one estimate fails.
+\end{openproblem}
+Theorem~\ref{thm:tk} would then give a saving for prime incidences. The next question would be whether this saving is uniform enough to sum over lengths and to control valuations using Corollary~\ref{cor:repeated}. Even a proof at this scale alone would distinguish a distribution problem from a difficulty caused by large repeated factors.

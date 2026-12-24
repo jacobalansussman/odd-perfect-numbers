@@ -1,0 +1,89 @@
+\section{Cycle rank and the number of reciprocal pairs}\label{sec:cycle-rank}
+
+Write $k=\omega(N)$, let $s$ count one-way arrows, and let $\rrec$ count unordered reciprocal pairs. The underlying simple graph has $s+\rrec$ edges. Its cycle rank is
+\[
+                 c=s+\rrec-k+1 .
+\]
+Two counts will be useful. The first bounds the number of degree-two vertices having no reciprocal edge. The second bounds the number of paths left after suppressing degree-two vertices. Only the second needs an estimate on path length.
+
+\subsection{Where a leaf can attach}
+
+Let $d_y$ denote undirected degree, $n_y=a_y+1$, and $t_y$ the number of regular leaves adjacent to $y$. We use the primitive divisor theorem of Bang and Zsigmondy~\cite{Zsigmondy1892}. For each divisor $j>2$ of $n_y$, there is an odd prime of order $j$ for $y$ dividing $S_y$. The exceptional pair with base two does not arise. If $2\mid n_y$, then $y=Q\equiv1\bmod4$, and an odd prime divisor of $(Q+1)/2>1$ supplies order two. Distinct orders give distinct neighbors, so
+\begin{equation}\label{eq:tau-branch}
+                d_y\ge\tau(n_y)-1 ,
+\end{equation}
+where $\tau$ counts positive divisors.
+
+\begin{lemma}\label{lem:regular-leaf}
+Every regular leaf has a neighbor of degree at least three. In fact
+$(d_y-2)_+\ge t_y$ for every vertex $y$.
+\end{lemma}
+\begin{proof}
+Let $x$ be a regular leaf adjacent to $y$. Then $S_x=y^h$ for some $h\ge1$ and $v_x(S_y)=a_x\ge2$. Put $f=\ord_x(y)$. Since $v_x(y^h-1)=1$ and $f\mid h$, we have $v_x(y^f-1)=1$. Also $f\mid n_y$. If $f=1$, lifting the exponent in the quotient $(y^{n_y}-1)/(y-1)$ gives $v_x(n_y)=a_x\ge2$. If $f>1$, the same calculation gives $a_x=1+v_x(n_y)$, since $f\mid x-1$. Hence $x\mid n_y$ in both cases.
+
+When $f>1$, the coprime factors $x,f>1$ give $\tau(n_y)\ge4$. When $f=1$, use the primes of orders $x$ and $x^2$ together with $x$ itself, which has order one. This proves $d_y\ge3$. For two or more leaves, if any has $f=1$ then $\tau(n_y)\ge3\cdot 2^{t_y-1}$. Otherwise choose the smallest leaf $x$. Its order $f>1$ has a prime factor smaller than every leaf, giving $\tau(n_y)\ge2^{t_y+1}$. Both estimates imply $d_y\ge t_y+2$ for $t_y\ge2$.
+\end{proof}
+
+\begin{corollary}\label{cor:no-tree-supply}
+The underlying graph has $c\ge1$.
+\end{corollary}
+\begin{proof}
+Let $L$ count regular leaves, $e=\mathbf{1}_{d_Q=1}$, and $H=\sum_y(d_y-2)_+$. The degree sum gives $H=2c-2+L+e$. By Lemma~\ref{lem:regular-leaf}, $H\ge\sum_y t_y=L$, hence $2c\ge2-e\ge1$.
+\end{proof}
+
+\subsection{An independent set and an incidence count}
+
+\begin{theorem}\label{thm:pure-oneway}
+Every odd perfect number satisfies
+\begin{equation}\label{eq:oneway-main}
+        k\le 5c-3+3\rrec,\qquad 6k\le5s+8\rrec+2 .
+\end{equation}
+In particular, if there are no reciprocal pairs then $k\le5c-3$.
+\end{theorem}
+\begin{proof}
+Let $U$ be the set of regular vertices of degree two with no incident reciprocal edge. Each has one incoming and one outgoing arrow by strong connectivity. If $p,y\in U$ and $p\to y$, then $S_p=y^{a_y}$, because the unique outgoing arrow of $p$ is the unique incoming arrow of $y$. Lemma~\ref{lem:ljunggren-exclusion} forces $p=3$, $y=11$, $a_y=2$. But $S_{11}=7\cdot19$, giving two outgoing arrows. Thus $U$ is independent. In particular $2|U|\le s$.
+
+Let $B$ count vertices of degree at least three, $x=\mathbf{1}_{d_Q=2}$ and $T$ count regular degree-two vertices incident to reciprocal edges. Then
+\[
+        |V\setminus U|=B+L+e+x+T,\qquad B\le H=2c-2+L+e.
+\]
+Every leaf uses a reciprocal edge. Counting incidences of these edges, we have
+\[
+                 L+e+T+\underbrace{L}_{\text{branch endpoints}}\le2\rrec .
+\]
+The last $L$ incidences are distinct even when several leaves meet the same branch. Lemma~\ref{lem:regular-leaf} ensures that none was counted among the preceding terms. With $e+x\le1$ we obtain
+\[
+ |V\setminus U|\le2c-1+2\rrec,\qquad
+ 2k\le4c-2+4\rrec+s .
+\]
+Substitution of $s=k+c-1-\rrec$ proves the first assertion. Substitution of $c=s+\rrec+1-k$ gives the second.
+\end{proof}
+
+The proof counts distinct edges. In particular, replacing a one-way arrow of valuation one by an arrow of valuation ten would leave the last count unchanged. This is why a bound on repeated valuations and a bound on reciprocal pairs have different roles.
+
+\subsection{The additional hypotheses for a bound in terms of cycle rank alone}
+
+Keep all vertices of degree other than two, the Euler prime, and the prime $3$ when present. Write $z=\mathbf{1}_{3\mid N,\,d_3=2}$. The number retained is $V_0=B+L+e+x+z$. Suppress all other vertices, allowing multiple edges and loops. A cycle with only one retained vertex produces a loop. Let $D$ count edges between retained vertices that already existed before suppression and $M$ count the other edges. Connectivity and preservation of cycle rank give
+\[
+                         M+D+1=V_0+c .
+\]
+Every regular leaf supplies one direct edge, so $D\ge L$ by Lemma~\ref{lem:regular-leaf}.
+
+\begin{proposition}[Contraction with explicit hypotheses]\label{thm:cycle-rank-34c}
+Assume that
+\begin{equation}\label{eq:direct-conditions}
+ B\le2c-2+e,\qquad L\le2c-2+e,\qquad D\ge L+e+z .
+\end{equation}
+If each suppressed path has at most $m$ internal vertices, then
+\[
+ k\le (3m+4)c-2m-2+2e .
+\]
+In particular, an upper bound of ten on all these interiors yields $k\le34c-20$, improved to $34c-22$ when $d_Q\ne1$.
+\end{proposition}
+\begin{proof}
+Since $e+x\le1$ and $z\le1$, $V_0\le4c-2+2e$. Moreover
+$M\le B+x+c-1\le3c-2$. Now $k\le V_0+mM$.
+\end{proof}
+
+\paragraph{Precisely what remains to be shown.}
+The first two inequalities of \eqref{eq:direct-conditions} ask for $H\ge B+L$ and $H\ge2L$. The elementary argument above gives only $H\ge\max(B,L)$. The last inequality needs extra direct edges when $e$ or $z$ is positive. Finally one needs an arithmetic classification covering all paths, including the ends of a path that meets a retained vertex twice. The local congruences of Section~\ref{sec:recip-pade} apply when their divisibility and size conditions hold. Enumerating words that obey prescribed local restrictions does not establish that every prime path satisfies the restrictions. Accordingly we use \eqref{eq:oneway-main} without these hypotheses and keep the contraction proposition separate.
