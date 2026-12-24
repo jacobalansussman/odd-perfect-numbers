@@ -131,7 +131,7 @@ hypotheses and the abc interface is a parameter in this project.
 #print axioms OddPerfect.Paper.SplitRowPrimes.all_19_bsplit_pure_row_primes
 #print axioms OddPerfect.Paper.SplitRowPrimes.all_22_bsplit_pure_row_primes
 
--- 10. Wall 3 Shell-Cut Flux Quantization (incl. #121 Ballast Patch) & Anchored Flat-Core Growth
+-- 10. Shell-Cut Flux Quantization & Anchored Flat-Core Growth
 #print axioms OddPerfect.Paper.Wall3AnchorLadder.shell_cut_flux_quantization
 #print axioms OddPerfect.Paper.Wall3AnchorLadder.shell_cut_flux_quantization_ballast
 #print axioms OddPerfect.Paper.Wall3AnchorLadder.drifting_ladder_quadratic_size_bound
@@ -163,25 +163,25 @@ hypotheses and the abc interface is a parameter in this project.
 #print axioms OddPerfect.Paper.BSplit246Final.table246_sound
 #print axioms OddPerfect.Paper.BSplit246Final.bsplit246_unconditional_b_ge_3
 
--- 14. Unconditional Cycle-Rank Record ω(N) ≤ 61c - 38 (B-ONEWAY-BLOCK-KILL, Round 23)
+-- 14. Contracted Cycle-Rank Counting (ω(N) ≤ 61c - 38 under path hypotheses)
 #print axioms OddPerfect.Paper.CycleRank.oneway_rl_exclusion_contradiction
 #print axioms OddPerfect.Paper.CycleRank.oneway_suffix_max_len_le_5
 #print axioms OddPerfect.Paper.CycleRank.oneway_suffix_exact_8_words
 #print axioms OddPerfect.Paper.CycleRank.prime_graph_61c_counting
 
--- 15. Unconditional World-Record Cycle-Rank ω(N) ≤ 52c - 32 (B-PADE2-X5 & B-VALLEY-COLLISION, Round 24)
+-- 15. Contracted Cycle-Rank Counting (ω(N) ≤ 52c - 32 under path hypotheses)
 #print axioms OddPerfect.Paper.CycleRank.pade2_x5_log_deriv_identity
 #print axioms OddPerfect.Paper.CycleRank.valley_collision_contradiction
 #print axioms OddPerfect.Paper.CycleRank.pure_recip_valley_max_len_10
 #print axioms OddPerfect.Paper.CycleRank.prime_graph_52c_counting
 
--- 16. Unconditional World-Record Cycle-Rank ω(N) ≤ 46c - 28 & p.9 Corollaries (B-V3-EXTEND, Round 25)
+-- 16. Contracted Cycle-Rank Counting (ω(N) ≤ 46c - 28 under path hypotheses)
 #print axioms OddPerfect.Paper.CycleRank.composite_v2_g_ell_not_dvd
 #print axioms OddPerfect.Paper.CycleRank.pure_recip_v3_extend_max_len_8
 #print axioms OddPerfect.Paper.CycleRank.prime_graph_46c_counting
 #print axioms OddPerfect.Paper.CycleRank.prime_graph_p9_corollaries
 
--- 17. Unconditional Flat Model 3A Kill on {2k}, {2,4}, {2,4,6}, {2,4,6,10} (B-MODEL3A-DIV-VIETA, Round 25)
+-- 17. Vieta-Parity In-Degree Cap & Farkas Leakage Floors
 #print axioms OddPerfect.Paper.Model3ADivVieta.vieta_parity_in_degree_cap
 #print axioms OddPerfect.Paper.Model3ADivVieta.divisibility_drop_rad
 #print axioms OddPerfect.Paper.Model3ADivVieta.farkas_leakage_floor_pure_2k
@@ -189,13 +189,13 @@ hypotheses and the abc interface is a parameter in this project.
 #print axioms OddPerfect.Paper.Model3ADivVieta.farkas_leakage_floor_246
 #print axioms OddPerfect.Paper.Model3ADivVieta.farkas_leakage_floor_24610
 
--- 18. Unconditional k-Fold Product-Collision Combinatorial Engine (Theorem R25-1, Round 25)
+-- 18. k-Fold Product-Collision Combinatorial Inequality
 #print axioms OddPerfect.Paper.KFoldCollision.prime_multiset_prod_inj
 #print axioms OddPerfect.Paper.KFoldCollision.fiber_cauchy_schwarz_collision
 #print axioms OddPerfect.Paper.KFoldCollision.prime_divisors_card_le_of_lt_pow
 #print axioms OddPerfect.Paper.KFoldCollision.kfold_collision_global_sum_bound
 
--- 19. Unconditional World-Record Cycle-Rank ω(N) ≤ 40c - 24 & p.9 Corollaries (Round 26, #182/#184)
+-- 19. Contracted Cycle-Rank Counting (ω(N) ≤ 40c - 24 under path hypotheses)
 #print axioms OddPerfect.Paper.CycleRank.b4block_low_kill_6_4_mod3
 #print axioms OddPerfect.Paper.CycleRank.b4block_low_kill_6_4_size
 #print axioms OddPerfect.Paper.CycleRank.valley_asym_contradiction
@@ -204,7 +204,7 @@ hypotheses and the abc interface is a parameter in this project.
 #print axioms OddPerfect.Paper.CycleRank.prime_graph_40c_counting
 #print axioms OddPerfect.Paper.CycleRank.prime_graph_40c_p9_corollaries
 
--- 20. Unconditional World-Record Cycle-Rank ω(N) ≤ 34c - 20 & Wall-3 Quantized Tree Kill (Rounds 27-28)
+-- 20. Contracted Cycle-Rank Counting (ω(N) ≤ 34c - 20 under path hypotheses) & Quantized Tree Bounds
 #print axioms OddPerfect.Paper.CycleRank.b_valley_lift_ba_contradiction
 #print axioms OddPerfect.Paper.CycleRank.b_bababab_bernoulli_kill
 #print axioms OddPerfect.Paper.CycleRank.b_oneway_b4a6_pade_kill
@@ -214,19 +214,19 @@ hypotheses and the abc interface is a parameter in this project.
 #print axioms OddPerfect.Paper.Wall3AnchorLadder.row_quantization_macro_jump
 #print axioms OddPerfect.Paper.Wall3AnchorLadder.upward_bipartite_tree_vojta_surplus
 
--- 21. Unconditional Higher-Power Multiset-Pigeonhole Barrier ≤ 14*ℓ (Theorem R28-1 Piece 3, Round 28)
+-- 21. Higher-Power Multiset-Pigeonhole Bound (≤ 14*ℓ)
 #print axioms OddPerfect.Paper.HigherPowerMultiset.multiset_pigeonhole_subgroup_cap
 #print axioms OddPerfect.Paper.HigherPowerMultiset.higher_power_sum_le_14_mul_ell
 #print axioms OddPerfect.Paper.HigherPowerMultiset.higher_power_prime_sets_sum_le_14_mul_ell
 
--- 22. Unconditional 2-Adic Quartic Annihilation Core (Theorem A54.1, Round 27)
+-- 22. 2-Adic Quartic Norm & Imprimitivity Core
 #print axioms OddPerfect.Paper.TwoAdicQuarticNorm.a54_1_mu5_disjoint_mu3_nontriv
 #print axioms OddPerfect.Paper.TwoAdicQuarticNorm.zomega8_unit_count_eq_48
 #print axioms OddPerfect.Paper.TwoAdicQuarticNorm.a54_1_galois_closure_norm_obstruction
 #print axioms OddPerfect.Paper.TwoAdicQuarticNorm.a54_1_transitive_fibers_equal_card
 #print axioms OddPerfect.Paper.TwoAdicQuarticNorm.a54_1_imprimitivity_not_2_1_1
 
--- 23. Wall-3 Euler-Tour Packing, 2nd-Shell Minimax, & 3-Shell Star-Collapse (Rounds 29-30)
+-- 23. Euler-Tour Packing, 2nd-Shell Minimax, & 3-Shell Flux Bounds
 #print axioms OddPerfect.Paper.Wall3StarCollapse.euler_tour_arc_pigeonhole
 #print axioms OddPerfect.Paper.Wall3StarCollapse.dense_subtree_packing_constants
 #print axioms OddPerfect.Paper.Wall3StarCollapse.upward_horiz_tree_flux_identity
@@ -236,7 +236,7 @@ hypotheses and the abc interface is a parameter in this project.
 #print axioms OddPerfect.Paper.Wall3StarCollapse.three_shell_star_collapse_expectation
 #print axioms OddPerfect.Paper.Wall3StarCollapse.three_shell_star_collapse_positive_corollaries
 
--- 24. Universal Ultrametric Ratio Rigidity at EVERY Prime p (Theorem A55.1, Round 28)
+-- 24. Ultrametric Ratio Rigidity (Proposition 7.5)
 #print axioms OddPerfect.Paper.UltrametricRigidity.ultrametric_quad_form_identity
 #print axioms OddPerfect.Paper.UltrametricRigidity.ultrametric_ratio_rigidity
 #print axioms OddPerfect.Paper.UltrametricRigidity.coprime_half_disk_count_le_two
@@ -248,7 +248,7 @@ hypotheses and the abc interface is a parameter in this project.
 #print axioms OddPerfect.Paper.Wall2Sparsity.sparse_t3_exact_critical_fractions
 #print axioms OddPerfect.Paper.Wall2Sparsity.core_cone_bv_level_le_quarter
 
--- 26. Wall-3 Universal 3-Shell Flux & Complete r=1 Model 3B Closure + r>=2 Skip-Layers (Round 31)
+-- 26. Universal 3-Shell Flux & Multi-Shell Skip-Layer Bounds
 #print axioms OddPerfect.Paper.Wall3UniversalR1.three_shell_universal_flux_identity
 #print axioms OddPerfect.Paper.Wall3UniversalR1.r1_global_flux_lower_bound
 #print axioms OddPerfect.Paper.Wall3UniversalR1.r1_global_flux_e2_b2_ge_2
@@ -256,7 +256,7 @@ hypotheses and the abc interface is a parameter in this project.
 #print axioms OddPerfect.Paper.Wall3UniversalR1.multi_shell_skip_layer_flux_identity
 #print axioms OddPerfect.Paper.Wall3UniversalR1.r2_skip_layer_drop_ge_one_seventh
 
--- 27. Round-32 Landmarks: Balanced d_1=8 Closure (A56.1/A56.2), B-123-TIE-KILL (ε_1=1/18), & R32-1
+-- 27. Finite-Field Factorization, ε_1=1/18 Dichotomy, & Two-Tier Bounds
 #print axioms OddPerfect.Paper.BalancedD18.a56_1_phi3_factorization_f4
 #print axioms OddPerfect.Paper.BalancedD18.a56_1_phi5_qbar_exact_2288_factorization
 #print axioms OddPerfect.Paper.BalancedD18.a56_1_no_deg6_subset_sum
@@ -266,7 +266,7 @@ hypotheses and the abc interface is a parameter in this project.
 #print axioms OddPerfect.Paper.BalancedD18.r32_1_super_exponent_absorbed
 #print axioms OddPerfect.Paper.BalancedD18.r32_1_complement_automatic_hypotheses
 
--- 28. Round-33 Landmarks: r=2 Tiny-Absorber Kill, Vanishing-Top Collapse, & Sub-Poly Bridge (R33-2/3)
+-- 28. r=2 Absorber Barrier, Minimax Bridge Floor, & Mass-Balance Cancellation
 #print axioms OddPerfect.Paper.Wall3R2AndSubpoly.r2_tiny_absorber_barrier
 #print axioms OddPerfect.Paper.Wall3R2AndSubpoly.r2_vanishing_top_minimax_floor
 #print axioms OddPerfect.Paper.Wall3R2AndSubpoly.r2_minimax_exact_values
@@ -274,7 +274,7 @@ hypotheses and the abc interface is a parameter in this project.
 #print axioms OddPerfect.Paper.Wall3R2AndSubpoly.r2_rooted_tree_positive_thresholds
 #print axioms OddPerfect.Paper.Wall3R2AndSubpoly.subpoly_exact_mass_balance_cancel
 
--- 29. Round-34 Landmarks: Balanced d_1=12 Half-Closure (A58.1-A58.3), B-R2-SURPLUS-RIGIDITY, & R34-1
+-- 29. Degree-12 Disk Ratios, r=2 Component Surplus-Density, & Continuous-Scale Bounds
 #print axioms OddPerfect.Paper.BalancedD12AndR2Surplus.a58_1_quartic_disk_transfer
 #print axioms OddPerfect.Paper.BalancedD12AndR2Surplus.a58_2_no_deg8_subset_sum
 #print axioms OddPerfect.Paper.BalancedD12AndR2Surplus.a58_3_case1_ratio_exclusion
@@ -283,7 +283,7 @@ hypotheses and the abc interface is a parameter in this project.
 #print axioms OddPerfect.Paper.BalancedD12AndR2Surplus.r34_1_pointwise_activation_iff
 #print axioms OddPerfect.Paper.BalancedD12AndR2Surplus.r34_1_composite_log_cancellation
 
--- 30. Round-35 Landmark: Unconditional Exact CRT Reciprocal-Pair Barrier (Theorem R35-2)
+-- 30. Exact CRT Reciprocal-Pair Counting Bound
 #print axioms OddPerfect.Paper.ReciprocalPairCRT.cyclotomic_roots_zmod_card_le_totient
 #print axioms OddPerfect.Paper.ReciprocalPairCRT.interval_mod_fiber_card_le
 #print axioms OddPerfect.Paper.ReciprocalPairCRT.crt_reciprocal_pair_count_le

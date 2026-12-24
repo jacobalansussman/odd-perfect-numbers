@@ -117,7 +117,7 @@ theorem prime_graph_73c_counting
 
 /-! ## Section 3: Unconditional Sharpening to `ω(N) ≤ 70 c - 44` (`B-EULER-LEAF-BRANCH` + Right-Trim `23 → 22`)
 
-Formalizes the two new unconditional local/counting upgrades verified in Round 20:
+Formalizes two local and counting lemmas for degree-2 paths:
 1. **`euler_leaf_neighbor_not_deg2` (`B-EULER-LEAF-BRANCH`)**: If an Euler prime `Q` is a leaf
    (`Q + 1 = 2 y^s` with `y` odd prime, `Q ∣ S_y`, `y ≥ 3`), its neighbor `y` cannot have degree `2`
    with a regular second neighbor `z` of odd divisor-length `n_z` (since `Q ≡ -1 (mod y)` and
@@ -844,10 +844,10 @@ theorem pure_recip_40c_max_len_6 :
       ∀ k ∈ List.range (total + 1), regime4AsymValid total start k = false) := by
   decide
 
-/-- **Step 5 — UNCONDITIONAL WORLD RECORD `ω(N) ≤ 40c - 24` (`40c - 26` if `d_Q ≥ 2`, `≤ 16` at `c = 1`)
+/-- **Step 5 — Contracted counting bound `ω(N) ≤ 40c - 24` (`40c - 26` if `d_Q ≥ 2`, `≤ 16` at `c = 1`)
 & Page-9 Corollaries (`k ≤ 26r + 7`, `ω(m) ≤ 13(...)`)**:
 Combining `P_pure ≤ 12` and `P_oneway ≤ 12` (`B-ONEWAY-CONG-KILL` + `B = 2` `L ≤ 8`) yields
-`P_max = max P_pure P_oneway ≤ 12`, giving ALL THREE unconditional world records! -/
+`P_max = max P_pure P_oneway ≤ 12` under the contracted-graph hypotheses. -/
 theorem prime_graph_40c_counting
     {c e xQ x3 B L Y R Vrem M E00 Ppure Poneway k : ℕ}
     (hc : 1 ≤ c) (he : e ≤ 1) (hexQ : e + xQ ≤ 1) (hx3 : x3 ≤ 1)

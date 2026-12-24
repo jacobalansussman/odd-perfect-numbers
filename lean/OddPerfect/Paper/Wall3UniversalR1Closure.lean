@@ -19,7 +19,7 @@ theorem three_shell_universal_flux_identity (e s a b c e_up1 e_hor e_up2 γ : �
   rw [hsub]
   ring
 
-/-- **Internal-Cycle-Free Global Flux Lower Bound (`#218 B-MODEL3B-R1-COMPLETE-CLOSURE`)**:
+/-- **Internal-Cycle-Free Global Flux Lower Bound**:
 Given finite component index set `I` with `a i ≥ 1`, `c i ≥ 0`, `γ i ≥ 0`, `e ≥ 2`, `k_min ≥ 1`,
 `e - s ≥ 1 / k_min`, and internal-cycle-free conservation
 `∑ i ∈ I, (a i - 1 + c i + γ i) ≥ (k_min * e - 1) * ∑ i ∈ I, a i`:
@@ -66,7 +66,7 @@ theorem r1_global_flux_lower_bound {ι : Type*} (I : Finset ι)
     linarith
   linarith
 
-/-- **Universal `e = 2, k_min = 1, b_2 ≥ 2` Closure (`#219` Polish `B2`)**:
+/-- **Universal `e = 2, k_min = 1, b_2 ≥ 2` Bound**:
 When `e = 2`, `2 - s ≥ 3/2` (`b_2 ≥ 2 ⇒ s ≤ 1/2`), and conservation gives
 `∑ (a_i - 1 + c_i + γ_i) ≥ ∑ a_i` (equivalently `∑ c_i + ∑ γ_i ≥ |I|`), we obtain
 `∑ F_up i ≥ (1 / 2) * (∑ a_i)` for ALL `(a_i, c_i, γ_i)`! -/
@@ -99,7 +99,7 @@ theorem r1_global_flux_e2_b2_ge_2 {ι : Type*} (I : Finset ι)
     ring
   linarith
 
-/-- **Bounded-Density Positive-Flux Component Pigeonhole (`#218 B-MODEL3B-R1-COMPLETE-CLOSURE`)**:
+/-- **Bounded-Density Positive-Flux Component Pigeonhole**:
 If `∑ F i ≥ α * S_tot`, `∑ b i ≤ C_B * S_tot`, `0 < S_tot`, `0 < α`, `0 < C_B`, `0 < K_ub`, and
 `∀ i ∈ I, F i ≤ K_ub * (a i + c i)` and `0 ≤ b i`, then there EXISTS `i* ∈ I` with:
 1. `0 < F i*` and `(α / C_B) * b i* ≤ F i*` (strictly positive density-beating flux!), AND
@@ -159,7 +159,7 @@ theorem r1_bounded_density_component_exists {ι : Type*} (I : Finset ι)
   have hid2 : (C_B / α) * (K_ub * (a i + c i)) = (C_B * K_ub / α) * (a i + c i) := by ring
   linarith
 
-/-- **Multi-Shell (`r ≥ 2`) Skip-Layer Tree Flux Identity (`#218` §2)**:
+/-- **Multi-Shell (`r ≥ 2`) Skip-Layer Tree Flux Identity**:
 For ANY tree `T = A ∪ B_1 ∪ … ∪ B_r` with `|A| = a`, `|B_j| = b_j`, and total edges
 `e_tot = a + (∑ b_j) - 1` (all targeting `A` at height `h_T`), `|A|` cancels identically:
 `h_T * e_tot - (h_T * a + ∑ b_j * h_j) = ∑ b_j * (h_T - h_j) - h_T`! -/

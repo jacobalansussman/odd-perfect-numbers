@@ -6,7 +6,7 @@ open scoped BigOperators
 
 namespace OddPerfect.Paper.Wall3StarCollapse
 
-/-- **Circular-Gap Pigeonhole Lemma (`#208 B-DENSE-SUBTREE-PACKING` Combinatorial Core)**:
+/-- **Circular-Gap Pigeonhole Lemma**:
 If `m ≥ 1` nonnegative cyclic gaps `g : Fin m → ℕ` satisfy `∑ i, g i ≤ C * m`, then for ANY
 window width `k : ℕ`, there exists a starting index `i₀ : Fin m` whose `k` consecutive cyclic gaps
 have total length `≤ k * C`!
@@ -60,7 +60,7 @@ theorem dense_subtree_packing_constants :
     11 * (2 * 1063) + 1 = 23387 := by
   decide
 
-/-- **Horizontal Edges Inside `V_T` Are Flux-Free (`#207 B-UPWARD-HORIZ-TREE`)**:
+/-- **Horizontal Edges Inside `V_T` Are Flux-Free**:
 For any tree `T = A ∪ B` (`A ⊂ V_T` at height `p`, `B ⊂ V_{T-1}` at height `q`) with
 `e_hor + e_up = a + b - 1`, `F(T)/H = p * (e_hor + e_up) - (p * a + q * b) = (p - q) * b - p`. -/
 theorem upward_horiz_tree_flux_identity (p q a b e_hor e_up : ℚ)
@@ -69,7 +69,7 @@ theorem upward_horiz_tree_flux_identity (p q a b e_hor e_up : ℚ)
   rw [htree]
   ring
 
-/-- **2nd-Shell Height Quantization (`#213 B-2ND-SHELL-QUANT-MINIMAX` Part (i))**:
+/-- **2nd-Shell Height Quantization**:
 If `k ∈ ℕ` (`1 ≤ k ≤ Kmax`), `b₂ ∈ ℕ`, `e ∈ ℕ` (`2 ≤ e`), `0 < s < e`, and `b₂ * s = k * e - 1`,
 then `b₂ ≥ k` and `e - s ≥ 1 / (Kmax : ℚ)`, hence `e / s ≥ (Kmax * e) / (Kmax * e - 1)`! -/
 theorem second_shell_height_quantization {k Kmax b₂ e : ℕ} {s : ℚ}
@@ -122,7 +122,7 @@ theorem second_shell_height_quantization {k Kmax b₂ e : ℕ} {s : ℚ}
     nlinarith
   exact ⟨hb2_ge, hgap, hratio⟩
 
-/-- **Universal `s`-Free & `x`-Free Minimax Upward-Bridge Floor (`#213 B-2ND-SHELL-QUANT-MINIMAX` Part (ii))**:
+/-- **Universal `s`-Free & `x`-Free Minimax Upward-Bridge Floor**:
 For ANY `e ≥ 2`, `θ > 0`, and ANY ratio `x : ℚ` (`x = |V_T| / |V_{T-1}|`):
 `max (θ - ((e : ℚ) + 1) * x) (((e : ℚ) - 1) * x) ≥ ((e : ℚ) - 1) / (2 * (e : ℚ)) * θ`! -/
 theorem second_shell_quant_minimax_floor {e : ℕ} {θ x : ℚ} (he : 2 ≤ e) (hθ : 0 < θ) :
@@ -161,7 +161,7 @@ theorem second_shell_minimax_exact_values :
     (((10 : ℚ) - 1) / (2 * 10)) * (1 / 118) = 9 / 2360 := by
   norm_num
 
-/-- **3-Shell Star-Collapse Expectation Theorem (`#213 B-3SHELL-STAR-COLLAPSE`)**:
+/-- **3-Shell Star-Collapse Expectation Inequality**:
 When `E_hor(V_{T-1}) = ∅`, global 2nd-shell gap `e - s ≥ 1 / (e_min - 1)` and upward parent lower
 bound `avg_N_up ≥ e * (e_min - 1 - 1 / e)` per top vertex `v₀ ∈ V_T` yield the exact expectation
 lower bound:

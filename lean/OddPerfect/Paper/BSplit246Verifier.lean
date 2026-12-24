@@ -48,7 +48,7 @@ structure Table246Sound (T : Table246) : Prop where
     (e.pf.map Prod.fst).Nodup ∧
     (if e.isPure then
       Nat.Prime (sigmaPow p a) ∧ e.pf = [(sigmaPow p a, 1)] ∧
-      -- Zero-merger table guards (`#141` / `#143`):
+      -- Zero-merger table guards:
       -- (1) every assigned pure `r4` row has `σ(p^4) < σ(19^6)` (no side-leaf merges into it);
       -- (2) no assigned pure `r6` row can equal `σ(y^4)` for any prime `y ≥ 3` (cannot be a side-leaf)!
       (a = 4 → sigmaPow p 4 < sigmaPow 19 6) ∧

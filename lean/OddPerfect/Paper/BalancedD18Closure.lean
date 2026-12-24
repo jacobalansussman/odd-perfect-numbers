@@ -111,9 +111,9 @@ theorem a56_2_f4_odd_degree_prohibition (d : ℕ) (hodd : Odd d) :
       decide
   exact ⟨hmod, by rw [hmod]; decide⟩
 
-/-! ### Part 2: `Theorem B-123-TIE-KILL` Quantitative `ε_1 = 1/18` Dichotomy (`#224` + `#226`) -/
+/-! ### Part 2: Quantitative `ε_1 = 1/18` Dichotomy -/
 
-/-- **Branch 1 Convex Combination (`#226` `ε_1 = 1/18` Patch)**:
+/-- **Branch 1 Convex Combination (`ε_1 = 1/18`)**:
 If `S_pos ≥ (1/18) * V_T` and `S_pos ≥ C_pos - V_T`, then `S_pos ≥ (1/37) * (V_T + C_pos)`! -/
 theorem b123_branch1_convex_comb {S_pos V_T C_pos : ℚ}
     (h1 : (1 / 18 : ℚ) * V_T ≤ S_pos)
@@ -121,7 +121,7 @@ theorem b123_branch1_convex_comb {S_pos V_T C_pos : ℚ}
     (1 / 37 : ℚ) * (V_T + C_pos) ≤ S_pos := by
   linarith
 
-/-- **Branch 2 Clean-Component Count & `v_3(N) > d_max` Contradiction (`#224` + `#226` Patch)**:
+/-- **Branch 2 Clean-Component Count & `v_3(N) > d_max` Contradiction**:
 When `S_pos < (1/18) * V_T`, at least `(1/2) * V_T` components are 100%-clean, Markov gives at
 least `(1/4) * V_T` bounded-size clean components, and excluding at most `2` components containing
 prime `3` or the Euler prime `q_*`, each remaining clean component contributes `2` factors of `3`
@@ -133,9 +133,9 @@ theorem b123_branch2_v3_contradiction {V_T d_max v3 : ℚ}
     d_max < v3 := by
   linarith
 
-/-! ### Part 3: `Theorem R32-1` Global 4D Wall-2 Phase-Diagram Core (`#223`) -/
+/-! ### Part 3: Two-Tier Phase-Diagram Inequalities -/
 
-/-- **Automatic Super-Exponent Absorption (`#223 Theorem R32-1`)**:
+/-- **Automatic Super-Exponent Absorption**:
 On the entire 4D Wall-2 cone `C_4` (`x₁ + e₁ = x₃ + e₃`, `e₃ > 0`), `x₃ ≥ 2 * x₁` AUTOMATICALLY
 implies `x₃ < 2 * e₁` (equivalently `x₁ < e₁ + e₃`), so `Theorem R25-1` absorbs 100% of the
 super-exponent half-space `x₃ ≥ 2 * x₁` (`a_p ≥ p`) unconditionally! -/
@@ -144,7 +144,7 @@ theorem r32_1_super_exponent_absorbed {x₁ e₁ x₃ e₃ : ℚ}
     x₃ < 2 * e₁ ∧ x₁ < e₁ + e₃ := by
   constructor <;> linarith
 
-/-- **Automatic Complement Hypotheses (`#223 Theorem R32-1`)**:
+/-- **Automatic Complement Hypotheses**:
 On 100% of the complement of `R25-1` and `Parseval–Kakeya` (`x₁ ≥ e₁ + e₃ ∧ 2 * e₃ ≤ e₁`), ALL
 FOUR hypotheses of `R28-1`/`R28-2`/`R29-3` hold AUTOMATICALLY:
 1. `x₃ < 2 * x₁` (`Q_max < p^2` ⇒ `HigherPowerMultisetBarrier.lean` `≤ 14*ℓ` automatic!),

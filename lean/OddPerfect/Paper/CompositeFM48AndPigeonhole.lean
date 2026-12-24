@@ -7,7 +7,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 open scoped BigOperators
 namespace OddPerfect.Paper.CompositeFM48
 
-/-! ## Section 1: Exact Wrap-Around `d`-Fold Multiset Pigeonhole (`Handoff #77` Thm 1A) -/
+/-! ## Section 1: Exact Wrap-Around `d`-Fold Multiset Pigeonhole -/
 
 /-- All `d`-fold products (with repetition) of elements from `S`. -/
 def prodSet (S : Finset ℕ) : ℕ → Finset ℕ
@@ -128,7 +128,7 @@ private lemma Ico_filter_mod_le {Q : ℕ} (H : Finset (ZMod Q)) (A t ρ : ℕ) (
     have : H.card * (t + 1) = H.card * t + H.card := by ring
     omega
 
-/-- **Theorem (`Handoff #77` Thm 1A)**: Exact Wrap-Around `d`-Fold Multiset Pigeonhole. -/
+/-- Exact wrap-around `d`-fold multiset pigeonhole inequality. -/
 theorem wraparound_multiset_pigeonhole {Q Y_min Y d t ρ : ℕ} {S : Finset ℕ} {H : Finset (ZMod Q)}
     (hS_prime : ∀ p ∈ S, Nat.Prime p) (hS_ne : S.Nonempty) (hS_range : ∀ p ∈ S, Y_min < p ∧ p ≤ Y)
     (hH_one : (1 : ZMod Q) ∈ H) (hH_mul : ∀ x ∈ H, ∀ y ∈ H, x * y ∈ H) (hS_H : ∀ p ∈ S, (p : ZMod Q) ∈ H)
@@ -141,7 +141,7 @@ theorem wraparound_multiset_pigeonhole {Q Y_min Y d t ρ : ℕ} {S : Finset ℕ}
     exact Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨hlo, by omega⟩, hH⟩
   exact (Finset.card_le_card hsub).trans (Ico_filter_mod_le H ((Y_min + 1) ^ d) t ρ hρ)
 
-/-! ## Section 2: Composite-Length Unbounded-Exponent FM48 Sandwiches (`Handoff #77` Thm 4A) -/
+/-! ## Section 2: Composite-Length Cyclotomic Power Sandwiches -/
 
 /-- `Φ_{m^2}(p) = ∑_{j=0}^{m-1} p^{j*m}`. -/
 def phiSq (m p : ℕ) : ℕ := ∑ j ∈ Finset.range m, p ^ (j * m)
@@ -167,7 +167,7 @@ private lemma add_one_pow_ge (a m : ℕ) : a ^ m + m * a ^ (m - 1) ≤ (a + 1) ^
           a ^ (n + 1 + 1) + (n + 1 + 1) * a ^ (n + 1) + (n + 1) * a ^ n := by ring
       simp only [Nat.add_sub_cancel] at ih hmul ⊢; omega
 
-/-- **Theorem (`Handoff #77` Thm 4A-1)**: Universal `(p^(m-1))^m < Φ_{m^2}(p) < (p^(m-1)+1)^m`. -/
+/-- Universal sandwich `(p^(m-1))^m < Φ_{m^2}(p) < (p^(m-1)+1)^m`. -/
 theorem phi_sq_m_pow_sandwich {m p : ℕ} (hm : 3 ≤ m) (hp : 2 ≤ p) :
     (p ^ (m - 1)) ^ m < phiSq m p ∧ phiSq m p < (p ^ (m - 1) + 1) ^ m := by
   have hm_eq : m = (m - 1) + 1 := by omega
@@ -207,12 +207,12 @@ theorem phi_sq_not_mth_pow {m p : ℕ} (hm : 3 ≤ m) (hp : 2 ≤ p) (q : ℕ) :
   · exact not_lt_of_ge (Nat.pow_le_pow_left hle m) h1
   · exact not_lt_of_ge (Nat.pow_le_pow_left (by omega : p ^ (m - 1) + 1 ≤ q) m) h2
 
-/-- **Theorem (`Handoff #77` Thm 4A-2)**: `p^2 < p^2 + p + 1 < (p+1)^2` and non-squareness. -/
+/-- Quadratic sandwich `p^2 < p^2 + p + 1 < (p+1)^2` and non-squareness. -/
 theorem phi3_sq_sandwich {p : ℕ} (hp : 1 ≤ p) : p ^ 2 < p ^ 2 + p + 1 ∧ p ^ 2 + p + 1 < (p + 1) ^ 2 := by
   have hsq : (p + 1) ^ 2 = p ^ 2 + 2 * p + 1 := by ring
   omega
 
-/-- **Theorem (`Handoff #77` Thm 4A-3)**: Discriminant sandwich `(k^2-4)^2 < D(k) < (k^2-3)^2`. -/
+/-- Discriminant sandwich `(k^2-4)^2 < D(k) < (k^2-3)^2`. -/
 theorem disc_k_sandwich {k : ℤ} (hk : 5 ≤ k) :
     (k ^ 2 - 4) ^ 2 < k ^ 4 - 6 * k ^ 2 - 4 * k - 3 ∧ k ^ 4 - 6 * k ^ 2 - 4 * k - 3 < (k ^ 2 - 3) ^ 2 := by
   have h1 : (k ^ 4 - 6 * k ^ 2 - 4 * k - 3) - (k ^ 2 - 4) ^ 2 = 2 * (k - 5) ^ 2 + 16 * (k - 5) + 11 := by ring
@@ -220,7 +220,7 @@ theorem disc_k_sandwich {k : ℤ} (hk : 5 ≤ k) :
   have hsq : 0 ≤ (k - 5) ^ 2 := sq_nonneg (k - 5)
   constructor <;> linarith only [h1, h2, hsq, hk]
 
-/-- **Corollary (`Handoff #77` Thm 4A-3b)**: `D(k)` is never a square for any `k ≥ 1`. -/
+/-- `D(k)` is never a square for any `k ≥ 1`. -/
 theorem disc_k_not_square {k : ℤ} (hk : 1 ≤ k) (s : ℤ) : k ^ 4 - 6 * k ^ 2 - 4 * k - 3 ≠ s ^ 2 := by
   intro hs; set t : ℤ := |s|; have ht : t ^ 2 = k ^ 4 - 6 * k ^ 2 - 4 * k - 3 := by rw [sq_abs, hs]
   have ht0 : 0 ≤ t := abs_nonneg s

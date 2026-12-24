@@ -121,7 +121,7 @@ theorem anchor_flat_core_exp_growth (G : ℕ → ℚ) {ρ B : ℚ} (hρ : 1 < ρ
       field_simp [ne_of_gt hρ1]; ring
     linarith only [hpow, hmul, hid, hstep]
 
-/-- **Patched `#121` Ballast Generalization**: If downward edges across cut `W_r → W_r^c` have
+/-- **Ballast Generalization**: If downward edges across cut `W_r → W_r^c` have
 minimum target height `≥ (1 - α) * h_prev` (`0 ≤ α < 1`), then `K_dn * h_prev - K_up * h_cur ≥ Δ`
 still yields the sharp bound `((1 - α) - Δ / h_prev) / (δ + α) ≤ K_up` whenever `K_up + 1 ≤ K_dn`
 (reducing to `shell_cut_flux_quantization` at `α = 0`, and tracking `@discriminator`'s `Model 3C`
@@ -142,7 +142,7 @@ theorem shell_cut_flux_quantization_ballast {K_dn K_up : ℕ} {h_prev h_cur δ �
     mul_le_mul_of_nonneg_right hgapQ (by linarith only [hα1])
   linarith only [h2, hmul]
 
-/-- Exact sharp anchor contrast thresholds (including `#121` sharp `η → 0⁺` limit `(d - 1) / d`:
+/-- Exact anchor contrast thresholds (including the `η → 0⁺` limit `(d - 1) / d`:
 `1/2` on `{2, 4, 6}` and `3/4` on `{4, 6}`, tightening `3/8` and `11/16`!). -/
 theorem anchor_contrast_thresholds :
     ((4 * (2 : ℚ) - 5) / (4 * 2) = 3 / 8) ∧
@@ -151,7 +151,7 @@ theorem anchor_contrast_thresholds :
     (((4 : ℚ) - 1) / 4 = 3 / 4) := by
   norm_num
 
-/-! ## Section 3: `B-ROW-QUANTIZATION` & `B-UPWARD-BIPARTITE-TREE` (Rounds 27–28, `#192`/`#202`/`#204`) -/
+/-! ## Section 3: Row Quantization & Upward Bipartite Tree Bounds -/
 
 theorem row_quantization_macro_jump {A B_dn d_max : ℕ} {h_low h_top : ℚ}
     (hA_pos : 1 ≤ A) (hA_le : A ≤ d_max) (hB : A + 1 ≤ B_dn)
