@@ -1,6 +1,6 @@
 \section{Subgroup estimates for reciprocal arrows}\label{sec:bgk-bridge}
 
-Consider a source prime $p$ and a target $q$. The condition $q\mid G_{n_p}(p)$ implies $p^{n_p}=1$ modulo $q$. A return arrow adds a different condition, $q^{n_q}=1$ modulo $p$. Keeping the two lengths in their correct places is essential when we sum over the source primes.
+Consider a source prime $p$ and a target prime $q$. The divisibility $q\mid G_{n_p}(p)$ places $p$ in the $n_p$-th root subgroup modulo $q$, whereas a return arrow contributes the reverse condition $q^{n_q}\equiv 1\pmod p$. Keeping the two source lengths attached to their respective primes is essential when summing over sources.
 
 \subsection{Order and subgroup size}
 \begin{lemma}[Composite-Length Order and $n$-th Root Subgroup Bound]
@@ -52,42 +52,42 @@ Let $\mathcal P$ be a set of source primes in an interval $I$ of $Y$ consecutive
 Here $C_\delta$ is a constant depending only on $\delta$.
 \end{proposition}
 \begin{proof}
-Fix $q,n$. A counted $p$ of length $n$ lies in $H_n(q)$ modulo $q$ by Lemma~\ref{lem:composite-order-subgroup}. The interval injects modulo $q$, giving both trivial bounds. Write $e_q(x)=\exp(2\pi ix/q)$. Orthogonality gives the upper bound
+Fix $q$ and $n$. By Lemma~\ref{lem:composite-order-subgroup}, each counted source prime $p$ of length $n$ reduces into $H_n(q)$ modulo $q$. Since $I$ has length $Y\le q$, the interval injects modulo $q$, yielding the two trivial upper bounds $Y$ and $h_{q,n}$. Writing $e_q(x)=\exp(2\pi i x/q)$, orthogonality gives
 \[
  \#\{u\in I:u\bmod q\in H_n(q)\}
  =\frac{1}{q}\sum_{a\bmod q}
        \left(\sum_{u\in I}e_q(-au)\right)
        \left(\sum_{z\in H_n(q)}e_q(az)\right).
 \]
-The zero frequency contributes $Yh_{q,n}/q$. For $a\ne0$ the first factor is bounded by $\min(Y,q/(2\min(a,q-a)))$ for representatives $1\le a<q$. Its sum in absolute value is $O(q\log q)$. Applying the subgroup estimate to the second factor in the large-subgroup case gives the remaining term. The reverse divisibility condition can only decrease this bound. Summing proves \eqref{eq:cost}.
+The zero frequency $a=0$ contributes $Yh_{q,n}/q$. For $1\le a<q$, the linear exponential sum over $I$ is bounded in modulus by $\min\{Y,q/(2\min(a,q-a))\}$, whose sum over nonzero $a$ is $O(q\log q)$. Applying Theorem~\ref{thm:bgk-input} to the subgroup sum when $h_{q,n}\ge q^\delta$ yields the third bound in \eqref{eq:cost}. Because the reverse divisibility condition can only reduce the count, summing over $q\in\mathcal Q$ and $n\in\mathcal L_q$ gives \eqref{eq:cost}.
 \end{proof}
 
-For a single length with $Y\le q^{1-\epsilon}$ and $h_{q,n}\ge q^\delta$, this saves a power over $h_{q,n}$. It can still exceed $Y$. A large length need not give a large subgroup, since its gcd with $q-1$ can be small.
+For a single length with $Y\le q^{1-\epsilon}$ and $h_{q,n}\ge q^\delta$, this saves a power of $q$ over $h_{q,n}$, though the bound can still exceed $Y$. Moreover, a large length $n$ need not produce a large subgroup, because $\gcd(n,q-1)$ may still be small.
 
 \begin{corollary}[A sufficient condition for scarcity]\label{cor:scarcity}
-Suppose that each target has at most $L$ relevant lengths, each with subgroup size at most $H$, that $q\asymp Q$ and $Y\le Q^{1-\epsilon}$ for some fixed $\epsilon>0$. Then
+Suppose that each target $q\in\mathcal Q$ has at most $L$ relevant lengths, each producing a subgroup of order at most $H$, and assume $q\asymp Q$ and $Y\le Q^{1-\epsilon}$ for some fixed $\epsilon>0$. Then
 \[
  R\ll_\delta |\mathcal Q|L\bigl(Q^\delta+
                  H(Q^{-\epsilon}+Q^{-\eta}\log Q)\bigr).
 \]
-If the right side is $o(A)$ for a positive reference count $A$, the counted reciprocal pairs are $o(A)$. In using this condition on several intervals one needs the sum of their error bounds to be $o(A)$.
+Whenever the right-hand side is $o(A)$ for a positive reference count $A$, the counted reciprocal pairs are $o(A)$; if this bound is applied across multiple dyadic intervals, the sum of the resulting error bounds must also be $o(A)$.
 \end{corollary}
 \begin{proof}
-Use $q^\delta$ for the small-subgroup terms and the Fourier bound for the others.
+Apply the $q^\delta$ bound to the small-subgroup terms and the Fourier bound from Proposition~\ref{thm:bgk-reciprocal-scarcity} to the large-subgroup terms.
 \end{proof}
 
 \subsection{From counts to valuation weights}
 
-For an arrow $p\to q$ write $w_{pq}=v_q(S_p)\log q$. If $R$ counts reciprocal arrows and $w_{pq}\le W$ on those arrows, their total mass is at most $WR$. The factors $W$ and the total reference mass must both be specified before taking a limit. For example, a single arrow carrying weight $n$ among $n$ other arrows of weight one has half the mass even though its proportion tends to zero.
+For an arrow $p\to q$, write $w_{pq}=v_q(S_p)\log q$. If there are $R$ reciprocal arrows and $w_{pq}\le W$ on each of them, their total logarithmic weight is at most $WR$. Both the weight cap $W$ and the total reference mass must be specified explicitly before passing to a limit: for instance, a single arrow of weight $n$ among $n$ arrows of weight one accounts for half of the total mass even though its proportion of the edge count tends to zero.
 
 \begin{proposition}\label{thm:four-cut-sharpening}
-Let $F$ be total nonnegative weight on a finite set of arrows. Suppose a set of arrows already estimated has mass $B$ and the reciprocal arrows have mass $R_w$. The mass $\Done$ of all other one-way arrows satisfies
+Let $F$ be the total nonnegative weight on a finite set of arrows. Suppose that an already-estimated subset of arrows carries weight $B$ and the reciprocal arrows carry weight $R_w$. Then the total weight $\Done$ of the remaining one-way arrows satisfies
 \[
                    \Done\ge F-B-R_w .
 \]
-If $B+R_w=o(F)$ then $\Done/F\to1$.
+In particular, if $B+R_w=o(F)$, then $\Done/F\to1$.
 \end{proposition}
 \begin{proof}
-The union of the first two sets has mass at most $B+R_w$. Its complement consists precisely of the arrows counted by $\Done$.
+The union of the estimated subset and the reciprocal arrows has weight at most $B+R_w$, and its complement consists precisely of the arrows counted by $\Done$.
 \end{proof}
-In particular the estimate on $B$ is a separate input. No general assertion about all growing-exponent families follows from the subgroup theorem alone.
+In particular, bounding $B$ requires a separate argument; no general conclusion for growing-exponent families follows from the subgroup exponential-sum bound alone.

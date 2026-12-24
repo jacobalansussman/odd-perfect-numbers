@@ -1,9 +1,6 @@
 \section{Anatomy of the two certificates}\label{app:comp}
 
-A partial factorization of a composite row already restricts other rows.
-If $3^4\parallel N$ and $11^2\parallel N$, then $\sigma(3^4)=121$.
-A factor of $11$ in any other row now gives a contradiction, however
-the rest of that row factors.
+Even a partial factorization of a composite row sharply constrains the remaining rows. For instance, if $3^4\parallel N$ and $11^2\parallel N$, then $\sigma(3^4)=121=11^2$ exhausts the column budget of $11$, so a factor of $11$ in any other row yields an immediate contradiction regardless of how the rest of that row factors.
 \begin{center}\small
 \begin{tabular}{@{}lrr@{}}
 \toprule
@@ -20,12 +17,10 @@ Total nodes &607&538\\
 \bottomrule
 \end{tabular}
 \end{center}
-The table counts explicit tree constructors. A role branch can omit a
-child only if the verifier rules out the transition, for instance the
-assignment of a second Euler prime.
+The table records the counts of explicit tree constructors. A role branch omits a child whenever the verifier proves that the corresponding transition is impossible—for instance, assigning a second Euler prime.
 
 \paragraph{How to inspect a leaf.}
-Start at \code{initState24} or \code{initState246} in the respective verifier. Follow the choices in the corresponding certificate, updating the forced primes, roles and partial column totals. At an upper-bound leaf compare the maximum abundancy still permitted by the unassigned paths with two, using the path estimate of Section~\ref{sec:bounded-branching}. A lower-bound leaf uses the partial product already forced. All comparisons are rational.
+Starting from \code{initState24} or \code{initState246} in the corresponding verifier, follow the choices encoded in the certificate tree while updating the forced primes, assigned roles, and partial column totals. At an abundancy upper-bound leaf, the maximum abundancy permitted by the unassigned paths is compared against two using the path bound of Section~\ref{sec:bounded-branching}; at an abundancy lower-bound leaf, the comparison uses the partial product already forced. Every comparison reduces to exact rational arithmetic.
 
 \paragraph{Why a finite tree suffices.}
-The two \code{Cert} files supply concrete inputs and evaluations. The \code{Theorem} files prove that successful evaluation excludes any compatible completion. The \code{Final} files prove soundness of the actual tables, and \code{BSplitNatPerfectAdapter} supplies the arithmetic hypotheses.
+The two \code{Cert} modules supply the concrete decision trees, while the \code{Theorem} modules prove that a successful verifier run excludes every compatible odd perfect number. The \code{Final} modules establish soundness for the actual tables, and \code{BSplitNatPerfectAdapter} bridges the arithmetic hypotheses on \code{Nat.Perfect} to the verifier inputs.

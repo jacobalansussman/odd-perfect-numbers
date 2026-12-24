@@ -1,6 +1,6 @@
 \section{Product collisions and repeated valuations}\label{sec:sieve-barriers}
 
-A product of residues in a multiplicative subgroup remains in that subgroup. Products of ordinary primes have a second useful property, unique factorization. The next inequality uses both descriptions while keeping track of the size of the products.
+Products of residues in a multiplicative subgroup remain in that subgroup, while products of ordinary primes also enjoy unique factorization. The inequality below plays these two properties off against each other while keeping track of the size of the resulting products.
 \subsection{A finite collision inequality}
 \begin{theorem}[Global $k$-Fold Product-Collision Inequality]
 \label{thm:kfold-collision}
@@ -29,13 +29,13 @@ Substituting into \eqref{eq:kfold-step1} and dividing by $d > 0$ yields \eqref{e
 
 \subsection{Applying the collision count to products}
 
-For a finite set $\mathcal A$ of primes at most $Y$ and a positive integer $j$, take $U_{\rm tot}$ to be the multisets of size $j$ drawn from $\mathcal A$. The product determines the multiset by unique factorization. Suppose $\mathcal A_q\subseteq\mathcal A$ reduces into a multiplicative subgroup of size at most $d$ modulo $q$. Use the multisets drawn from $\mathcal A_q$ for $U_q$, and reduction of the product for $f_q$. Whenever $Y^j<Q^{D+1}$, Theorem~\ref{thm:kfold-collision} gives
+Given a finite set $\mathcal A$ of primes at most $Y$ and an integer $j\ge1$, take $U_{\rm tot}$ to be the set of $j$-element multisets drawn from $\mathcal A$; by unique factorization, the product map $\mathrm{prodVal}$ is injective on $U_{\rm tot}$ with values in $[1,Y^j]$. Suppose that for each $q\in\mathcal Q$ a subset $\mathcal A_q\subseteq\mathcal A$ reduces into a multiplicative subgroup of size at most $d$ modulo $q$, and let $U_q$ consist of the $j$-element multisets from $\mathcal A_q$ with $f_q$ given by reduction modulo $q$. Whenever $Y^j<Q^{D+1}$, Theorem~\ref{thm:kfold-collision} gives
 \[
  \sum_{q\in\mathcal Q}\left(\frac{B_q^2}{d}-B_q\right)
  \le D B(B-1),\qquad B_q=\binom{|\mathcal A_q|+j-1}{j},\quad
  B=\binom{|\mathcal A|+j-1}{j}.
 \]
-This is most useful when many $B_q$ exceed $d$. When $B_q\le d$ throughout, the left side is nonpositive and the inequality gives no restriction. A separate lower bound on the $B_q$ is indispensable.
+This inequality is effective when many $B_q$ exceed $d$; whenever $B_q\le d$ throughout, the left-hand side is nonpositive and yields no constraint, so a separate lower bound on the $B_q$ is essential.
 
 \subsection{Counting repeated factors}
 
@@ -46,18 +46,18 @@ Let $p,Q,\ell,K$ be integers with $p,Q\ge2$, $Q<p^2$ and $\ell\ge1$. For $2\le k
 \]
 \end{theorem}
 \begin{proof}
-Write $N_k=|S_k|$. Whenever $Q^d<p^k$ and $d\ge1$, different multisets of $d$ primes in $S_k$ have different products, all smaller than $p^k$. Their residues lie in $H_k$, hence
+Write $N_k=|S_k|$. Whenever $Q^d<p^k$ and $d\ge1$, distinct $d$-element multisets of primes in $S_k$ have distinct products, all strictly smaller than $p^k$, whose residues modulo $p^k$ lie in $H_k$; hence
 \[
                      \binom{N_k+d-1}{d}\le\ell .
 \]
-In particular $N_k\le\ell$. There are at most two indices $k\ge2$ with $p^k\le Q^2$ and at most two with $Q^2<p^k\le Q^3$, since $Q<p^2$. They contribute at most $4\ell$ together.
+Taking $d=1$ yields $N_k\le\ell$ for every $k\ge2$. Because $Q<p^2$, there are at most two indices $k\ge2$ with $p^k\le Q^2$ and at most two with $Q^2<p^k\le Q^3$, contributing at most $4\ell$ in total.
 
-When $p^k>Q^3$ and $1\le N_k\le2$, we have $k<2\ell$. These terms cost at most $4\ell$. For the remaining positive terms let $k_*$ be the largest index and $M$ the largest $N_k$, omitting the argument if none remain. Let $D$ be the largest integer with $Q^D<p^{k_*}$. Since $N_{k_*}\ge3$,
+Whenever $p^k>Q^3$ and $1\le N_k\le2$, the condition $p^k\le Q^\ell$ gives $k<2\ell$, so these indices contribute at most $4\ell$ together. For the remaining indices (those with $p^k>Q^3$ and $N_k\ge3$), let $k_*$ be the largest index and let $M=\max_k N_k$, omitting the rest of the argument if no such indices exist. Let $D$ be the largest integer satisfying $Q^D<p^{k_*}$. Since $N_{k_*}\ge3$ and $M\ge3$, taking $d=D$ at $k_*$ and $d=3$ at an index attaining $M$ gives
 \[
            D^2/2\le\binom{D+2}{2}\le\ell,\qquad
            M^3/6\le\binom{M+2}{3}\le\ell .
 \]
-The second estimate uses $d=3$ at an index attaining $M$. Since $p^{k_*}\le Q^{D+1}<p^{2D+2}$, at most $2D$ indices occur between $2$ and $k_*$. Finally $2DM\le 2\sqrt{2\ell}\,(6\ell)^{1/3}\le6\ell$. Adding the three estimates gives the result.
+Since $p^{k_*}\le Q^{D+1}<p^{2D+2}$, at most $2D$ indices lie in $[2,k_*]$, and therefore these remaining terms contribute at most $2DM\le 2\sqrt{2\ell}\,(6\ell)^{1/3}\le6\ell$. Adding the three contributions gives $\sum_{k=2}^K N_k\le 14\ell$.
 \end{proof}
 
 \begin{corollary}\label{cor:repeated}
@@ -68,6 +68,6 @@ For an odd prime $p$ and integers $2\le Q<p^2$, $n\ge1$,
 \]
 \end{corollary}
 \begin{proof}
-Take $S_k=\{q\le Q:q\ \text{prime},\ p^k\mid G_n(q)\}$ and $H_k$ the $n$th roots of unity among units modulo $p^k$. These groups have size at most $n$ since the unit group for an odd prime power is cyclic. The geometric identity gives the required inclusion and $p^k\le q^n-1<Q^n$ whenever such a prime exists. Sum the indicators for $k\ge2$, which vanish for all sufficiently large $k$.
+Take $S_k=\{q\le Q:q\ \text{prime},\ p^k\mid G_n(q)\}$ and let $H_k$ be the subgroup of $n$-th roots of unity in $(\ZZ/p^k\ZZ)^\times$. Because the unit group modulo an odd prime power is cyclic, $|H_k|\le n$. Since $(q-1)G_n(q)=q^n-1$, any prime $q\in S_k$ reduces into $H_k$ modulo $p^k$, and $p^k\le q^n-1<Q^n$ whenever $S_k\ne\emptyset$. Summing $|S_k|$ over $k\ge2$ (which vanishes for all sufficiently large $k$) and applying Theorem~\ref{thm:higher-power} with $\ell=n$ proves the bound.
 \end{proof}
-This converts repeated valuation into a finite count for one fixed length. For several lengths the immediate bound costs $14\sum n$ over the distinct lengths used. Reducing that cost is a separate problem.
+This converts repeated $p$-adic valuations into a linear count for a single fixed row length $n$. Across multiple distinct lengths, summing immediately costs $14\sum n$; improving that sum remains a separate problem.

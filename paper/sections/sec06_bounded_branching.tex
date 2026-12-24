@@ -10,38 +10,37 @@ Let $N$ be odd and perfect. If every regular exponent belongs to $\{2,4\}$, then
 \end{theorem}
 
 \begin{proof}[Computer-assisted proof]
-We give the reduction and specify the checked finite calculation. Write $V=\mathcal P(N)$. The input consists of $V$, $Q$, the exponents, the identity $\prod_{p\in V} I(p^{a_p})=2$, and two kinds of restrictions. Every prime divisor of a regular row belongs to $V$, as does every odd prime divisor of $Q+1$. For each $q\in V$ we have
+We first describe the reduction to a finite search and then specify the checked computation. Set $V=\mathcal P(N)$. The input consists of $V$, the Euler prime $Q$, the exponents $a_p$, the perfection identity $\prod_{p\in V} I(p^{a_p})=2$, and two structural constraints: every prime factor of a regular row belongs to $V$ (as does every odd prime factor of $Q+1$), and for each $q\in V$,
 \[
           \sum_{p\in V\setminus\{Q\}}v_q(S_p)+v_q(Q+1)\le a_q .
 \]
-These follow from Section~\ref{sec:supply-graph} and $Q+1\mid S_Q$.
-In particular the use of $Q+1$ is valid for every permitted Euler exponent.
+These constraints follow from Section~\ref{sec:supply-graph} together with $Q+1\mid S_Q$; in particular, using $Q+1$ is valid for every Euler exponent $\alpha$.
 
 \paragraph{Chains of prime values.}
-Draw only the arrows from a pure row $p$ to the prime $S_p$. Each arrow strictly increases the prime. For a fixed exponent the target determines the source by monotonicity. The exponents two and four cannot give the same target, since
+Consider the directed subgraph consisting only of arrows $p\to S_p$ from pure regular rows $p$ to their prime targets $S_p$. Since $a_p\ge2$, each such arrow strictly increases the prime, and for any fixed exponent $a_p$ the target $S_p$ uniquely determines the source $p$ by monotonicity. Moreover, exponents two and four cannot produce the same target: for all $v\ge3$,
 \[
- (2v^2+v)^2 < 4G_5(v)-3 < (2v^2+v+1)^2\qquad(v\ge3)
+ (2v^2+v)^2 < 4G_5(v)-3 < (2v^2+v+1)^2,
 \]
-whereas $4G_3(u)-3=(2u+1)^2$. Thus in the first problem the components are paths (possibly singletons) ending at a split row or at $Q$. In particular there are $b(N)+1$ starting vertices.
+whereas $4G_3(u)-3=(2u+1)^2$ is a square. Hence in the $\{2,4\}$ problem the pure-row subgraph decomposes into vertex-disjoint directed paths (possibly singletons) terminating at a split row or at $Q$, yielding $b(N)+1$ starting vertices.
 
-For the second problem the same argument excludes a collision between exponents two and six. For $v\ge6$, $64G_7(v)-48$ lies strictly between the squares of $8v^3+4v^2+3v+2$ and the next integer, whereas $64G_3(u)-48$ is a square. At $v=3,5$ one checks $4G_7(v)-3=4369,78121$ directly.
+In the $\{2,4,6\}$ problem, the same square-bracketing argument rules out collisions between exponents two and six: for $v\ge6$, $64G_7(v)-48$ lies strictly between $(8v^3+4v^2+3v+2)^2$ and the next integer square, whereas $64G_3(u)-48$ is a square, and at $v=3,5$ one verifies directly that $4G_7(v)-3=4369,78121$ are nonsquares.
 
-If $G_7(x)=G_5(y)$ is prime, the remaining collision is constrained by
+The only remaining collision $G_7(x)=G_5(y)$ (with $G_7(x)$ prime) is constrained by
 \[
  x\equiv4\bmod5,\quad x\ge19,\qquad y\equiv6\bmod7,\quad
  y\not\equiv1\bmod5,\quad y\ge13,\quad y^4<2x^6 .
 \]
-The congruences and small exceptions are checked in \code{merger\_46\_locks}. None of $G_3,G_5,G_7$ takes the value $4$ modulo five, by evaluation on the five residues. Thus $x$ has no pure predecessor. Removing these extra starting vertices leaves disjoint paths with $b(N)+1$ starts. The removed primes still contribute to abundancy, and the second certificate bounds their product separately.
+These congruences and small exceptions are verified in \code{merger\_46\_locks}. Evaluating $G_3,G_5,G_7$ on the five residue classes modulo~$5$ shows that none of them takes the value $4\bmod 5$, so $x$ cannot have a pure predecessor. Deleting these extra starting vertices again leaves disjoint paths with $b(N)+1$ starts, while the deleted primes still contribute to the abundancy product and are bounded separately by the second certificate.
 
 \paragraph{Bounding a path without a length cutoff.}
-If a path starts at $v$, an upper bound on its abundancy product is
+For a pure chain starting at $v$, an upper bound on its abundancy product is
 \[
               F(v)=\frac{v}{v-1}\frac{v^2+v}{v^2+v-1}.
 \]
-Indeed, a successor $w$ satisfies $w\ge v^2+v+1$. For $t=v^2+v$ we have $F(t+1)\le t/(t-1)$ by cross multiplication. Since $F$ decreases, $I(v^{a_v})F(w)\le F(v)$. Backward induction from the terminal vertex proves the bound. The extra starting vertices above are handled by \code{sideLeaves\_chain\_prod\_le}.
+Indeed, any successor $w$ of $v$ satisfies $w\ge v^2+v+1$. Setting $t=v^2+v$, cross-multiplication gives $F(t+1)\le t/(t-1)$, and since $F$ is decreasing we obtain $I(v^{a_v})F(w)\le F(v)$. Backward induction from the terminal vertex therefore yields the bound; the extra starting vertices above are handled by \code{sideLeaves\_chain\_prod\_le}.
 
 \paragraph{Exhaustion.}
-Assume $b(N)\le3$ or $b(N)\le2$, respectively. A certificate node either branches on membership of a prime, branches on its possible roles, or invokes a proved exclusion test. Rows already assigned force additional primes and consume parts of the valuation bounds. The tests at leaves check column capacity, lower or upper bounds for abundancy, or the number of composite rows. The verifiers also justify the pruning of impossible roles. Appendix~\ref{app:comp} gives the exact counts. The two evaluations \code{bsplit24\_cert\_valid} and \code{bsplit246\_cert\_valid}, the proofs of soundness of the tables and the recursive verifiers, and the extraction of their inputs from $N$ yield the claims. The final declarations are listed in Appendix~\ref{app:lean}.
+Assume for contradiction that $b(N)\le3$ (for $\{2,4\}$) or $b(N)\le2$ (for $\{2,4,6\}$). Each node of the corresponding certificate either branches on the membership of a candidate prime, branches on its possible roles, or invokes a proved pruning test. Assigned rows force additional primes and consume column capacity, while leaf tests verify column-capacity violations, lower or upper abundancy bounds, or the composite-row count. The verifiers also establish soundness of the role pruning; Appendix~\ref{app:comp} tabulates the node counts. Together, the evaluations \code{bsplit24\_cert\_valid} and \code{bsplit246\_cert\_valid}, the soundness proofs for the tables and recursive verifiers, and the extraction of valid inputs from $N$ establish Theorem~\ref{thm:bsplit}. The final Lean declarations are listed in Appendix~\ref{app:lean}.
 \end{proof}
 
 \subsection{A recurrence on a subset of vertices}
@@ -125,6 +124,6 @@ If $E_j(u)\le\eta h(u)$ for all vertices and $1\le j\le n+1$, then
 In particular, if $(\rho-1)G_1>\beta$, some finite iterate must exceed the cap at some vertex.
 \end{corollary}
 \begin{proof}
-The preceding inequality gives $G_{j+1}\ge\rho G_j-\beta$ at each allowed step. Subtract the fixed point $\beta/(\rho-1)$ and iterate $n$ times. Finally $G_{n+1}\le C_B$ by the final cap.
+Because $G_{j+1}\ge\rho G_j-\beta$ at every step $1\le j\le n$, subtracting the fixed point $\beta/(\rho-1)$ and iterating $n$ times yields the left-hand side, while $G_{n+1}\le C_B$ follows from the cap at $j=n+1$.
 \end{proof}
-This test specifies the range of validity of the iteration. To apply it to the exclusion of a family one must still prove a positive initial margin and explain why crossing the cap contradicts the arithmetic of that family. A growing iterate alone gives no such contradiction.
+This criterion delineates the exact range over which the exponential growth iteration remains valid. Applying it to rule out a family of odd perfect numbers still requires proving a positive initial margin $(\rho-1)G_1>\beta$ and showing that crossing the cap $E_j(u)\le\eta h(u)$ leads to an arithmetic contradiction; growth of the iterates alone does not suffice.

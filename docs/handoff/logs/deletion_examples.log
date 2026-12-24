@@ -1,0 +1,32 @@
+$ python3 examples/deletion.py 29645
+m = 29645
+factorization = {5: 1, 7: 2, 11: 2}
+I = 6498/4235
+D = 4235
+H = 77
+denominator_conjecture_holds_here = True
+in_section_11_domain = True
+Q = 5
+A = 3249
+b = 49
+E = 0
+square_numerator = True
+square_conjecture_counterexample = False
+
+$ python3 examples/deletion.py 693693
+m = 693693
+factorization = {3: 2, 7: 2, 11: 2, 13: 1}
+I = 722/363
+D = 363
+H = 231
+denominator_conjecture_holds_here = True
+in_section_11_domain = True
+Q = 13
+A = 361
+b = 9
+E = 0
+square_numerator = True
+square_conjecture_counterexample = False
+candidate_regular_component = 361
+sigma_of_candidate = 381
+perfect_completion = False
