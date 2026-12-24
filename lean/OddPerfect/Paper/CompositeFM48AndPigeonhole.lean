@@ -141,9 +141,9 @@ theorem wraparound_multiset_pigeonhole {Q Y_min Y d t ρ : ℕ} {S : Finset ℕ}
     exact Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨hlo, by omega⟩, hH⟩
   exact (Finset.card_le_card hsub).trans (Ico_filter_mod_le H ((Y_min + 1) ^ d) t ρ hρ)
 
-/-! ## Section 2: Composite-Length Cyclotomic Power Sandwiches -/
+/-! ## Section 2: Geometric-Sum Power Sandwiches `G_m(p^m)` -/
 
-/-- `Φ_{m^2}(p) = ∑_{j=0}^{m-1} p^{j*m}`. -/
+/-- `phiSq m p = G_m(p^m) = ∑_{j=0}^{m-1} p^{j*m}` (equals `Φ_{m^2}(p)` when `m` is prime; for composite `m`, e.g. `m = 4, p = 2`, `G_4(2^4) = 4369` whereas `Φ_{16}(2) = 2^8 + 1 = 257 < 4096`). -/
 def phiSq (m p : ℕ) : ℕ := ∑ j ∈ Finset.range m, p ^ (j * m)
 
 private lemma geom_sum_mul_pred (b k : ℕ) (hb : 1 ≤ b) : (b - 1) * ∑ j ∈ Finset.range k, b ^ j + 1 = b ^ k := by
@@ -167,7 +167,7 @@ private lemma add_one_pow_ge (a m : ℕ) : a ^ m + m * a ^ (m - 1) ≤ (a + 1) ^
           a ^ (n + 1 + 1) + (n + 1 + 1) * a ^ (n + 1) + (n + 1) * a ^ n := by ring
       simp only [Nat.add_sub_cancel] at ih hmul ⊢; omega
 
-/-- Universal sandwich `(p^(m-1))^m < Φ_{m^2}(p) < (p^(m-1)+1)^m`. -/
+/-- Universal sandwich `(p^(m-1))^m < G_m(p^m) < (p^(m-1)+1)^m` for `phiSq m p` (`m ≥ 3, p ≥ 2`). -/
 theorem phi_sq_m_pow_sandwich {m p : ℕ} (hm : 3 ≤ m) (hp : 2 ≤ p) :
     (p ^ (m - 1)) ^ m < phiSq m p ∧ phiSq m p < (p ^ (m - 1) + 1) ^ m := by
   have hm_eq : m = (m - 1) + 1 := by omega
@@ -200,7 +200,7 @@ theorem phi_sq_m_pow_sandwich {m p : ℕ} (hm : 3 ≤ m) (hp : 2 ≤ p) :
       rw [mul_assoc] at h1; omega
     have hlt := Nat.lt_of_mul_lt_mul_left hlt_mul; have hbin := add_one_pow_ge (p ^ (m - 1)) m; omega
 
-/-- Corollary: `Φ_{m^2}(p)` is never a perfect `m`-th power for `m ≥ 3, p ≥ 2`. -/
+/-- Corollary: `phiSq m p = G_m(p^m)` is never a perfect `m`-th power for `m ≥ 3, p ≥ 2`. -/
 theorem phi_sq_not_mth_pow {m p : ℕ} (hm : 3 ≤ m) (hp : 2 ≤ p) (q : ℕ) : phiSq m p ≠ q ^ m := by
   have ⟨h1, h2⟩ := phi_sq_m_pow_sandwich hm hp; intro heq; rw [heq] at h1 h2
   rcases le_or_gt q (p ^ (m - 1)) with hle | hgt
@@ -212,7 +212,7 @@ theorem phi3_sq_sandwich {p : ℕ} (hp : 1 ≤ p) : p ^ 2 < p ^ 2 + p + 1 ∧ p 
   have hsq : (p + 1) ^ 2 = p ^ 2 + 2 * p + 1 := by ring
   omega
 
-/-- Discriminant sandwich `(k^2-4)^2 < D(k) < (k^2-3)^2`. -/
+/-- Discriminant sandwich `(k^2-4)^2 < D(k) < (k^2-3)^2` for `k ≥ 5` (`disc_k_not_square` covers `k ≥ 1`). -/
 theorem disc_k_sandwich {k : ℤ} (hk : 5 ≤ k) :
     (k ^ 2 - 4) ^ 2 < k ^ 4 - 6 * k ^ 2 - 4 * k - 3 ∧ k ^ 4 - 6 * k ^ 2 - 4 * k - 3 < (k ^ 2 - 3) ^ 2 := by
   have h1 : (k ^ 4 - 6 * k ^ 2 - 4 * k - 3) - (k ^ 2 - 4) ^ 2 = 2 * (k - 5) ^ 2 + 16 * (k - 5) + 11 := by ring

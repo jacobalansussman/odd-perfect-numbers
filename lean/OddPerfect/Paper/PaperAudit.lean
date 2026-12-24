@@ -54,7 +54,7 @@ hypotheses and the abc interface is a parameter in this project.
 #print axioms OddPerfect.Paper.Digraph.universal_M_bounded_bdy_depth1_identity
 #print axioms OddPerfect.Paper.Digraph.universal_M_bounded_bdy_exp_growth
 
--- 3. Universal Cycle-Rank (73c - 4, 70c - 44, Pure-One-Way 5c - 3 + 3 r_rec) & Prime-Graph Page 6 j=1 Patch + Page 3 Padé
+-- 3. Conditional Cycle-Rank Counting Bounds (73c - 4, 70c - 44 from stated path/cut hypotheses and Pmax = 22; Pure-One-Way 5c - 3 + 3 r_rec) & Prime-Graph Page 6 j=1 Patch + Page 3 Padé
 #print axioms OddPerfect.Paper.CycleRank.deg2_path_oneway_monotone
 #print axioms OddPerfect.Paper.CycleRank.deg2_leaf_path_all_reciprocal
 #print axioms OddPerfect.Paper.CycleRank.prime_graph_73c_counting
