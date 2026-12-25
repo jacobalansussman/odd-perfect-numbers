@@ -1,0 +1,48 @@
+{
+  "title": "Prime divisors and reciprocal divisibility in odd perfect numbers",
+  "abstract": "Let N be an odd perfect number. Using an explicit abc inequality, we prove that P^16 <= K N^5 for every prime divisor P | N, where K is an absolute constant. Define a simple graph on the prime divisors of N by joining distinct primes p, q | N whenever q | sigma(p^{v_p(N)}) or p | sigma(q^{v_q(N)}). If c is the cycle rank of this graph and r counts the edges for which both divisibilities hold, then omega(N) <= 5c - 3 + 3r. When all exponents outside the Euler prime power belong to {2,4} or {2,4,6}, at least four or three of the corresponding prime-power divisor sums, respectively, must be composite. We also establish finiteness results for repeated divisibilities along algebraic curves and formulate a fixed-divisor sieve criterion for varying exponents. Both the finiteness and existence of odd perfect numbers remain open in general.",
+  "comments": "43 pages. Includes updated Conjecture 11.6 (denominator bound with C = 10^82, the largest decimal power that beats 10^1500 via this estimate, yielding N < 10^1486 < 10^1500 under Proposition 11.7). Companion Lean 4 verification across two pinned projects: main library on Lean v4.37.1 (Mathlib 58f6e1ab, 48 modules, 454 declarations, standard axioms only) and unconditional abc specialization on Lean v4.34.1 (Mathlib d13f23b7, importing openai/math@25d68c07). Repository: https://github.com/jacobalansussman/odd-perfect-numbers ; Palomar package: https://github.com/jacobalansussman/odd-perfect-numbers-palomar ; Prove2.me (9/9 Proved): https://prove2.me/theorems/6f0ec788-4bff-55f6-aec7-d503151800de",
+  "subject": "math.NT",
+  "crossListSubjects": [
+    "cs.LO",
+    "math.CO"
+  ],
+  "mscCodes": [
+    "11A25",
+    "11D61",
+    "68V20"
+  ],
+  "authorshipMode": "mixed",
+  "authors": [
+    {
+      "name": "Jacob Sussman",
+      "orcid": null
+    }
+  ],
+  "submittingContributorIndex": 0,
+  "sponsorName": "Jacob Sussman",
+  "aiSystems": [
+    {
+      "model": "ChatGPT",
+      "provider": "OpenAI"
+    },
+    {
+      "model": "Gemini",
+      "provider": "Google"
+    }
+  ],
+  "humanUnderstanding": "some",
+  "provenance": "Directed and sponsored by Jacob Sussman; manuscript synthesis and revision with ChatGPT (OpenAI); independent mathematical audit, Lean 4 verification (v4.37.1 / v4.34.1 with leanchecker replay), and launch packaging with Gemini (Google). Formalized statements are strictly separated from open conjectures and conditional analytic arguments in Appendix A and verification/.",
+  "formalizations": [
+    {
+      "platform": "Prove2.me",
+      "url": "https://prove2.me/theorems/6f0ec788-4bff-55f6-aec7-d503151800de"
+    }
+  ],
+  "correctnessConfirmed": true,
+  "communityInterestConfirmed": true,
+  "citationsConfirmed": true,
+  "license": "CC BY 4.0",
+  "rightsConfirmed": true,
+  "tags": []
+}

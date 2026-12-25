@@ -1,131 +1,125 @@
 \section{Open problems and their consequences}\label{sec:open-problems}
 
-The first three conjectures give alternative ways to approach the general problem. Conjectures~\ref{conj:sn} and~\ref{conj:den} would each imply nonexistence. Conjecture~\ref{conj:finite} would imply finiteness. The four problems that follow isolate steps that can be studied without assuming the existence of an odd perfect number. The distinction between deleting a regular component and deleting the Euler component is essential throughout.
+The first three conjectures below propose alternative routes toward the global problem: Conjectures~\ref{conj:sn} and~\ref{conj:den} would each rule out all odd perfect numbers, while Conjecture~\ref{conj:finite} would establish finiteness. The four open problems that follow isolate concrete subproblems that can be investigated unconditionally, without assuming an odd perfect number exists. Throughout this section, it is crucial to distinguish between deleting a regular prime-power component and deleting the Euler component.
 
 \subsection{A conjecture sufficient for nonexistence}
 
-Let $m=Q^\alpha s$ be odd with $Q$ prime, $Q\equiv\alpha\equiv1\bmod4$, $(Q,s)=1$, and $s$ a square divisible by at least two distinct primes. Suppose
+Let $m=Q^\alpha s$ be odd with $Q$ prime, $Q\equiv\alpha\equiv1\pmod4$, $(Q,s)=1$, and $s$ a square divisible by at least two distinct primes. Suppose
 \begin{equation}\label{eq:sn}
       \frac43<I(m)=\frac{2A}{D}<2,\qquad (2A,D)=1,\qquad
       b=\min_{p^a\parallel s}p^a .
 \end{equation}
-Here and in this section $p$ in a component $p^a\parallel s$ is prime. The symbol $b$ denotes a component size, distinct from the count $b(N)$ in Section~\ref{sec:bounded-branching}. Since $v_2(\sigma(m))=1$, the integer $A$ is odd.
+Here and throughout this section, $p$ in a prime-power component $p^a\parallel s$ denotes a prime; the component size $b$ should not be confused with the composite-row count $b(N)$ of Section~\ref{sec:bounded-branching}. Because $v_2(\sigma(m))=1$, the reduced numerator $2A$ forces $A$ to be odd.
 
 \begin{conjecture}[Square numerator]\label{conj:sn}
 Under \eqref{eq:sn}, if $A$ is a square then $A\ge b$.
 \end{conjecture}
 
 \begin{proposition}\label{prop:delete-regular}
-Conjecture~\ref{conj:sn} would exclude every odd perfect number. It suffices to prove it when $A$ is a power of a single prime coprime to $m$.
+Conjecture~\ref{conj:sn} would rule out every odd perfect number. In fact, it suffices to prove it when $A$ is a power of a single prime coprime to $m$.
 \end{proposition}
 \begin{proof}
-Delete the smallest \emph{regular} component $x=r^{2j}$ of an odd perfect number and call the result $m$. Nielsen's bound $\omega(N)\ge10$~\cite{NielsenOmega} leaves at least eight
-regular components after deletion.
-The fraction $I(m)=2x/\sigma(x)$ is already reduced since $\sigma(x)$ is odd and coprime to $x$. It lies strictly between $4/3$ and $2$. Thus $A=x<b$ and $(A,m)=1$, as required.
+Delete the smallest \emph{regular} prime-power component $x=r^{2j}$ of an odd perfect number $N$ and set $m=N/x$. By Nielsen's lower bound $\omega(N)\ge10$~\cite{NielsenOmega}, at least eight regular components remain in $s$. Since $\sigma(x)$ is odd and coprime to $x$, the fraction $I(m)=2x/\sigma(x)$ is already in lowest terms and lies strictly between $4/3$ and $2$. Hence $A=x<b$ and $(A,m)=1$, placing $m$ inside the restricted class.
 \end{proof}
 
 \begin{example}
-For $m=5\cdot7^2\cdot11^2=29645$, we get
+For $m=5\cdot7^2\cdot11^2=29645$, we find
 \[
  I(m)=\frac{6\cdot57\cdot133}{29645}=\frac{2\cdot57^2}{4235}.
 \]
-Here $A$ really is a square, but $A=3249$ exceeds $b=49$. Thus ruling out square numerators altogether would already fail on three primes.
+Here $A=3249=57^2$ is indeed a square, but $A=3249$ exceeds $b=49$ (and $A$ is composite, with $D=4235\ne\sigma(57^2)$). Thus one cannot rule out square numerators unconditionally on three primes; the comparison $A<b$ with the smallest component is essential.
 \end{example}
 
-\paragraph{A first test.}
-Fix the deleted prime $r$ and require only $A=r^2$. Proving $A\ge b$ in that case excludes every candidate whose smallest regular component is $r^2$. Conversely, a counterexample to the proposed inequality need not be a perfect number. For example, if $A=9$ then $9<D<27/2$ and $(18,D)=1$, leaving only $D=11,13$. Of these only $13=\sigma(9)$ could complete a perfect number, by Appendix~\ref{app:square-num}.
+\paragraph{A first test case.}
+Fix the deleted prime $r$ and restrict to $A=r^2$. Proving $A\ge b$ in that case excludes every odd perfect number whose smallest regular component is $r^2$. Conversely, a counterexample to Conjecture~\ref{conj:sn} need not complete to a perfect number: for example, when $A=9$ the bounds $9<D<27/2$ and $(18,D)=1$ allow both $D=11$ and $D=13$, whereas only $13=\sigma(9)$ could complete a perfect number by Appendix~\ref{app:square-num}.
 
 \subsection{A weaker conjecture sufficient for finiteness}
 
-For $m$ in \eqref{eq:sn} write $E=\sum_{p^a\parallel s,\,a\ge4}a$.
-Appendix~\ref{app:square-num} proves that any failure with $A$ square satisfies
+For $m$ satisfying \eqref{eq:sn}, write $E=\sum_{p^a\parallel s,\,a\ge4}a$.
+Appendix~\ref{app:square-num} proves that any square-numerator counterexample with $A<b$ must satisfy
 \[
                       A<13^{\max(8,E)} .
 \]
-In particular $E$ measures the concentration of exponents outside the square rows. It omits the unrestricted Euler exponent.
+Thus $E$ measures the total multiplicity carried outside the exact-square rows $p^2\parallel s$, while leaving the Euler exponent $\alpha$ unrestricted.
 
 \begin{conjecture}[Bounded higher exponents in the exceptional set]\label{conj:finite}
-There is an absolute $E_0$ such that $E\le E_0$ for every $m$ in \eqref{eq:sn} with $A=r^{2j}<b$, $r$ prime and $(r,m)=1$.
+There exists an absolute constant $E_0$ such that $E\le E_0$ for every $m$ satisfying \eqref{eq:sn} with $A=r^{2j}<b$, $r$ prime, and $(r,m)=1$.
 \end{conjecture}
 \begin{proposition}\label{prop:finite}
-Conjecture~\ref{conj:finite} implies that there are finitely many odd perfect numbers. An explicit $E_0$ gives a computable upper bound.
+Conjecture~\ref{conj:finite} implies that there are only finitely many odd perfect numbers, and an explicit $E_0$ yields an effective upper bound.
 \end{proposition}
 \begin{proof}
-For a deletion as in Proposition~\ref{prop:delete-regular}, Proposition~\ref{prop:sn-size} bounds the number of exact squares in $s$ by $3\log_3 A+3E+1$. There are at most $E/4$ other components in $s$. Restoring the deleted prime and including $Q$ gives
+For a deleted integer $m=N/x$ as in Proposition~\ref{prop:delete-regular}, Proposition~\ref{prop:sn-size} bounds the number of exact-square components $p^2\parallel s$ by $3\log_3 A+3E+1$, while $s$ contains at most $E/4$ components with exponent at least~$4$. Restoring the deleted prime $r$ and the Euler prime $Q$ gives
 \[
  \omega(N)\le 3+3\max(8,E_0)\log_3 13+13E_0/4 .
 \]
-Now use $N<2^{4^{\omega(N)}}$~\cite{NielsenBound}.
+Applying Nielsen's effective bound $N<2^{4^{\omega(N)}}$~\cite{NielsenBound} yields finiteness.
 \end{proof}
 
-One alternative is to prove Conjecture~\ref{conj:sn} only for all $m$ above a fixed threshold. This also gives finiteness, since a fixed $m$ determines at most one deleted component through its reduced numerator. To prove nonexistence by that route one must also exclude the remaining finite range.
+An alternative route to finiteness is to establish Conjecture~\ref{conj:sn} only for all $m$ above a fixed threshold: a fixed $m$ determines at most one candidate deleted component $x=A$ through its reduced numerator. To deduce nonexistence by this approach, however, one must also eliminate the remaining finite range of $m$.
 
 \subsection{A bound for repeated prime factors}
 
-A different question concerns cancellation in the fraction $\sigma(m)/m$. Set
+A complementary question measures cancellation in the abundancy fraction $\sigma(m)/m$. Define
 \[
  H(m)=\frac{m}{\rad(m)}=\prod_{p^a\parallel m}p^{a-1}.
 \]
-Large $H(m)$ means that many copies of primes remain after one copy of each prime has been removed. A small denominator $D(m)$ means that many of those copies cancel against the divisor sum.
+A large value of $H(m)$ indicates that many repeated prime powers remain after removing one copy of each prime, whereas a small reduced denominator $D(m)$ indicates substantial cancellation between $m$ and $\sigma(m)$.
 
 \begin{conjecture}[Denominator bound]\label{conj:den}
-For every odd $m>1$ with $I(m)<2$ and $4\nmid\sigma(m)$,
+For every odd integer $m>1$ satisfying $I(m)<2$ and $4\nmid\sigma(m)$,
 \[
-                  H(m)\le 10^{45}D(m)^3 .
+                  H(m)\le 10^{82}D(m)^3 .
 \]
 \end{conjecture}
 
 \begin{proposition}\label{prop:den}
-Conjecture~\ref{conj:den} would exclude every odd perfect number. A bound $H(m)\le C D(m)^\beta$ with \emph{any} fixed $C\ge1$ and $\beta\ge0$ would imply finiteness. In both statements it suffices to consider the narrower class in \eqref{eq:sn} with $A=r^{2j}<b$ and $(r,m)=1$.
+Conjecture~\ref{conj:den} would rule out every odd perfect number. More generally, an inequality $H(m)\le C D(m)^\beta$ for \emph{any} fixed constants $C\ge1$ and $\beta\ge0$ would imply that there are only finitely many odd perfect numbers. In both statements it suffices to consider the narrower class in \eqref{eq:sn} with $A=r^{2j}<b$ and $(r,m)=1$.
 \end{proposition}
 \begin{proof}
-Delete the smallest regular component $x$ as before. Then $m=Q^\alpha s$, $D(m)=\sigma(x)<3x/2$ and $4\nmid\sigma(m)$. Write $k=\omega(N)$. Each of the $k-2$ components of $s$ exceeds $x$, and $\rad(s)\le\sqrt{s}$. Hence
+Delete the smallest regular component $x$ of an odd perfect number $N$ as before, leaving $m=N/x=Q^\alpha s$. Then $D(m)=\sigma(x)<3x/2$ and $4\nmid\sigma(m)$ (since $2\parallel\sigma(N)=\sigma(m)\sigma(x)$ and $\sigma(x)$ is odd). Writing $k=\omega(N)$, each of the $k-2$ prime-power components of $s$ exceeds $x$, and $\rad(s)\le\sqrt{s}$. Using $H(m)=Q^{\alpha-1}s/\rad(s)$, we have $H(m)^2=Q^{2(\alpha-1)}s^2/\rad(s)^2\ge Q^{\alpha-1}s=m/Q$, whence
 \[
      x^{k-2}< s\le m/Q\le H(m)^2\le C^2(3x/2)^{2\beta}.
 \]
-The middle inequality follows from $H(m)=Q^{\alpha-1}s/\rad(s)$. Since $x\ge9$, taking logarithms gives
+Since $x\ge9$, taking logarithms yields
 \[
-              k<2+2\beta+2\log_9\!\big(C(3/2)^\beta\big).
+              k<2+2\beta+2\log_9\!\big(C(3/2)^\beta\big),
 \]
-Nielsen's upper bound~\cite{NielsenBound} proves finiteness.
+so Nielsen's upper bound~\cite{NielsenBound} implies finiteness.
 
-For $\beta=3$, put $T=C^2(3/2)^6$. By Nielsen's theorem
-$k\ge10$~\cite{NielsenOmega}. Hence $x^2\le x^{k-8}<T$, and
+For $\beta=3$, set $T=C^2(3/2)^6$. By Nielsen's theorem, $k\ge10$~\cite{NielsenOmega}, so $x^2\le x^{k-8}<T$. Consequently,
 \[
                     N/Q=xm/Q\le T x^7<T^{9/2}.
 \]
-Since $Q\mid\sigma(N/Q^\alpha)$ and $I(N/Q^\alpha)<2$, we have
-$Q<2N/Q$. Squaring the preceding bound gives
+Because $Q^\alpha\mid\sigma(N/Q^\alpha)$ and $I(N/Q^\alpha)<2$, we have $Q\le Q^\alpha\le\sigma(N/Q^\alpha)<2N/Q^\alpha\le 2N/Q$. Squaring the bound on $N/Q$ therefore yields
 \[
-                  N<2(N/Q)^2<2T^9 .
+                  N<2(N/Q)^2<2T^9=2\left(\frac{3}{2}\right)^{54}C^{18} .
 \]
-In particular, even $C=10^{82}$ gives $T<10^{166}$ and
-$N<2\cdot10^{1494}$, contradicting $N>10^{1500}$~\cite{OchemRao}.
-This proves the assertion for the proposed $C=10^{45}$ as well.
+With $C=10^{82}$, we have $T<10^{166}$ and $N<2(3/2)^{54}10^{1476}<10^{1486}<10^{1500}$ (indeed, even $2T^9<2\cdot 10^{1494}<10^{1500}$), contradicting Ochem and Rao's lower bound $N>10^{1500}$~\cite{OchemRao}.
 \end{proof}
 
-\paragraph{A way to start.}
-A counterexample to Conjecture~\ref{conj:den} outside the narrower class leaves the restricted question intact. Within that class one can first ask for a polynomial bound with no prescribed exponent. Even that version would settle the finiteness question.
+\paragraph{A starting point.}
+Any counterexample to Conjecture~\ref{conj:den} outside the narrower class \eqref{eq:sn} leaves the restricted implication intact. Inside that class, one may first ask for a polynomial bound $H(m)\le C D(m)^\beta$ without prescribing the exponent~$\beta=3$, as even an arbitrary polynomial exponent would settle finiteness.
 
 
 \subsection{Four problems for restricted families and estimates}
 
 \begin{openproblem}[Repeated reciprocal factors]\label{prob:repeated}
-For even $a,b\ge2$ with $b+1$ squarefree, prove that the prime pairs $q^2\mid G_{a+1}(p)$, $p\mid G_{b+1}(q)$ lie on finitely many algebraic curves. A first case is $(a,b)=(4,2)$.
+For even integers $a,b\ge2$ with $b+1$ squarefree, prove that the prime pairs $(p,q)$ satisfying $q^2\mid G_{a+1}(p)$ and $p\mid G_{b+1}(q)$ lie on finitely many algebraic curves. A natural first test case is $(a,b)=(4,2)$.
 \end{openproblem}
-Theorem~\ref{thm:A19} turns containment into finiteness. Solving the four exponent choices from $\{2,\ell-1\}$ would remove the surface height assumption from Corollary~\ref{cor:A19-COR}. The restriction on one-way arrows would remain.
+Once these pairs lie on finitely many curves, Theorem~\ref{thm:A19} forces finiteness on each curve. Settling the four exponent pairs from $\{2,\ell-1\}$ would remove the log-surface height assumption from Corollary~\ref{cor:A19-COR}, though the restriction to $s$ one-way arrows would remain.
 
 \begin{openproblem}[Long paths]\label{prob:path}
-Prove the three inequalities in \eqref{eq:direct-conditions} and show that eleven consecutive suppressed vertices are impossible, or identify the first admissible configuration missed by the proposed restrictions.
+Establish the three structural inequalities in \eqref{eq:direct-conditions} and prove that eleven consecutive suppressed vertices are impossible, or else identify the first admissible configuration missed by those local restrictions.
 \end{openproblem}
-An affirmative solution gives the numerical conclusion of Proposition~\ref{thm:cycle-rank-34c}. A fixed cycle rank would then bound the support. To use this for general finiteness would require an additional bound on $c$.
+An affirmative resolution would supply the numerical hypotheses of Proposition~\ref{thm:cycle-rank-34c}, bounding the support $\omega(N)$ linearly in the cycle rank $c$; deducing general finiteness would still require an independent bound on $c$.
 
 \begin{openproblem}[Composite rows]\label{prob:rows}
-Can one raise the two lower bounds in Theorem~\ref{thm:bsplit} by one? Start by allowing one more split row in each verifier and identifying the first surviving branch.
+Can either lower bound in Theorem~\ref{thm:bsplit} be increased by one? As a concrete starting point, allow one additional split row in each certificate verifier and identify the first surviving branch.
 \end{openproblem}
-A successful computation would exclude two further cases. A surviving branch records necessary conditions and would have to pass the full valuation equations to yield a number.
+Excluding the next threshold would rule out two further families of exponent patterns; conversely, any surviving branch records necessary conditions that would still have to satisfy the full valuation equations to produce a candidate number.
 
 \begin{openproblem}[Averaging over moduli]\label{prob:moduli}
-In the test range of Section~\ref{sec:fourier-tk}, let $\ell$ be prime and let $\mathcal Q$ contain all primes in $[Q,2Q]$ congruent to $1\bmod\ell$. Prove $A_1\ll Y/\log Q$ and \eqref{eq:fixed} for the subgroup weights, or find a sequence of lengths on which one estimate fails.
+In the test regime of Section~\ref{sec:fourier-tk}, let $\ell$ be prime and let $\mathcal Q$ be the set of primes in $[Q,2Q]$ congruent to $1\bmod\ell$. Either prove $A_1\ll Y/\log Q$ together with the fixed-divisor estimates \eqref{eq:fixed} for the subgroup weights, or construct a sequence of lengths $\ell$ along which one of these estimates fails.
 \end{openproblem}
-Theorem~\ref{thm:tk} would then give a saving for prime incidences. The next question would be whether this saving is uniform enough to sum over lengths and to control valuations using Corollary~\ref{cor:repeated}. Even a proof at this scale alone would distinguish a distribution problem from a difficulty caused by large repeated factors.
+Via Theorem~\ref{thm:tk}, positive estimates would yield a genuine saving for prime incidences; the remaining step would then be to make that saving uniform enough to sum over lengths and control repeated valuations via Corollary~\ref{cor:repeated}. Even a resolution at this fixed scale would clarify whether the barrier is genuinely arithmetic or an artifact of large repeated factors.

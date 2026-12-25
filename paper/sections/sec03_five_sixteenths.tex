@@ -1,7 +1,7 @@
 \section{The \texorpdfstring{$5/16$}{5/16} bound for prime divisors}
 \label{sec:five-sixteenths}
 
-A prime occurring to exponent one is the only difficult case. Deleting it leaves a square, and its incoming valuation singles out a divisor sum of that square. The argument below explains the choice of weights, gives the elementary and large-exponent estimates, and specifies the exact finite case split in the accompanying machine proof for exponent four.
+A prime divisor occurring with exponent one is the only difficult case: deleting it leaves a square, and its incoming multiplicity singles out a divisor sum of that square. Below we motivate the choice of weights, prove the elementary and large-exponent estimates, and describe the finite case analysis handled by the accompanying formal proof for exponent four.
 
 \subsection{The Diophantine input and the two bounds}
 Write $\rad(n)$ for the product of the distinct prime divisors of $n$.
@@ -163,30 +163,30 @@ where $K_{\mathrm{quad}} := 36 + 72^2 + (3^5 \cdot 36 \cdot 2^{10})^5$ is uncond
 For $a\ge6$, the inequality \eqref{eq:supplier-power-target} holds with the first summand of \eqref{eq:prime-supplier-const} alone.
 \end{proposition}
 \begin{proof}
-Put $b=((p-1)d-1)/p^t$ and $T=(p-1)dL$. The equation $(p-1)dP=p^{a+1}-1$ gives
+Set $b=((p-1)d-1)/p^t$ and $T=(p-1)dL$. Expanding $(p-1)dP=p^{a+1}-1$ using $P+1=p^t L$ gives
 \[
                  p^{a+1-t}+b=T .
 \]
-Thus $b$ is an integer, and it is positive because $p\ge3$. The integer $T$ is prime to $p$ and $a+1-t\ge1$, so the two summands are coprime.
+Because $p^t\mid P+1$, $(p-1)d\equiv 1\pmod{p^t}$, so $b$ is an integer; since $p\ge3$ and $d\ge1$, $b$ is positive. Moreover, $T$ is coprime to $p$ and $a+1-t\ge1$, so the two summands $p^{a+1-t}$ and $b$ are coprime.
 
-The important point is to keep $dL$ together. For every prime $q$, write $i=v_q(dL)$, $j=v_q(e)$, $k=v_q(U)$. Since $edL=UA$ with $A$ a square, $i+j+k$ is even. If $i>0$, it is therefore at least two. Consequently $\rad(dL)^2\mid UedL$. Using $b\le pd/p^t$ gives
+The key observation is to group $dL$ together. For each prime $q$, write $i=v_q(dL)$, $j=v_q(e)$, and $k=v_q(U)$. Since $edL=UA$ and $A$ is a square, $i+j+k$ is even; hence whenever $i>0$, we have $i+j+k\ge2$. Consequently $\rad(dL)^2\mid UedL$. Together with $b\le pd/p^t$, this yields
 \begin{align*}
  \rad(p^{a+1-t}bT)^2
  &\le p^2 b^2(p-1)^2 UedL\\
  &= p^2b^2(p-1)UeT
  \le p^5 YT/p^{2t}.
 \end{align*}
-Square \eqref{eq:abc1001} and divide by $T^{1001}$. This gives
+Squaring \eqref{eq:abc1001} and dividing by $T^{1001}$ gives
 \[
  p^{999(a+1-t)+2002t}\le T^{999}p^{2002t}
  \le C^2p^{5005}Y^{1001}.
 \]
-After cancellation the exponent on the left is $999a+1003t-4006$. The margin after taking fifth powers is
+After canceling $p^{5005}$, the exponent of $p$ on the left is $999a+1003t-4006$. Comparing its fifth power with $(p^{a+5t})^{1001}$ leaves the margin
 \[
  5(999a+1003t-4006)-1001(a+5t)
-       =3994a+10t-20030>0 .
+       =3994a+10t-20030>0 ,
 \]
-We obtain $(p^{a+5t})^{1001}\le C^{10}(Y^5)^{1001}$. Taking roots and enlarging the constant proves the assertion.
+since $a\ge6$. Thus $(p^{a+5t})^{1001}\le C^{10}(Y^5)^{1001}$, and taking $1001$-st roots and enlarging the constant completes the proof.
 \end{proof}
 
 \subsubsection*{Positive valuation at small exponents}
@@ -240,32 +240,32 @@ By \eqref{eq:canceled-P}, $\sum k_r=a$, $e=D\sigma(R)M$. Set $W_0=UD\sigma(R)$, 
 Either $p\le6W_0$ or some $r\in\mathcal T$ satisfies $r\le6W_0$.
 \end{lemma}
 \begin{proof}
-The balance gives
+The balance $U m P = D(P+1)\sigma(m)$ rearranges to
 \[
- \frac{D\sigma(R)}{UR}=\frac{P}{P+1}\frac{1}{I(p^a)}
+ \frac{D\sigma(R)}{UR}=\frac{P}{P+1}\cdot\frac{1}{I(p^a)}
                    \prod_{r\in\mathcal T}\frac{1}{I(r^{v_r(A)})}<1.
 \]
-The distance from one is at least $1/(UR)$ by integrality and at most $1/P+1/p+\sum_{r\in\mathcal T}1/r$ by the geometric series bound and $1-\prod(1-x_i)\le\sum x_i$ for $0\le x_i\le1$. Now $|\mathcal T|\le a\le4$ and $UR\le W_0$.
+By integrality, the gap $1 - D\sigma(R)/(UR)$ is at least $1/(UR)$. On the other hand, using $I(q^c) < q/(q-1)$ and the inequality $1-\prod(1-x_i)\le\sum x_i$ for $0\le x_i\le1$, the same gap is at most $1/P+1/p+\sum_{r\in\mathcal T}1/r$. Since $|\mathcal T|\le a\le4$ (so at most six reciprocals appear) and $UR\le W_0$, at least one of $p$ or some $r\in\mathcal T$ must be at most $6W_0$.
 \end{proof}
 
 \begin{proposition}[Quadratic supplier]\label{prop:v79-branch4}
 If $a=2$ in the remaining cases, then $p^2\le K_{\rm quad}Y^5$.
 \end{proposition}
 \begin{proof}
-The first alternative of Lemma~\ref{lem:small-supplier} gives $p^2\le36Y^2$. Otherwise choose the indicated $r$ and abbreviate $v=v_r(A)$, $h=h_r$, $k=k_r$. If $v=2$, then $p\le\sigma(r^2)<2r^2\le72Y^2$. Suppose $v\ge4$. Since $rh\le6W_0M=6Ue$ we have
+In the first alternative of Lemma~\ref{lem:small-supplier}, $p^2\le36W_0^2\le36Y^2$. Otherwise choose the indicated $r\in\mathcal T$ and abbreviate $v=v_r(A)$, $h=h_r$, and $k=k_r$. If $v=2$, then $p\le\sigma(r^2)<2r^2\le72W_0^2\le72Y^2$. Suppose now that $v\ge4$. Since $rh\le6W_0M=6Ue$, we have
 \[
              r^5\le rhp^k\le6Uep^k .
 \]
-We claim that $p^k\le3er^2(1+d)^k$. Put $F=1+d$, $H=(1-r)h$ and $E=e/h$. Then $Hp^k\equiv1\bmod r^v$ by the geometric sum identity. Also $r^v\mid E(p^2+p+F)$, since $UA=e d(P+1)$ and $r\nmid h$. For $k=1$ multiply this divisibility by $H^2$. For $k=2$ first multiply by $p^2-p+F$ and then by $H^2$. Thus $r^v$ divides $E$ times the respective integer
+We claim that $p^k\le3er^2(1+d)^k$. Set $F=1+d$, $H=(1-r)h$, and $E=e/h$. The geometric sum identity $\sigma(r^v)=(r^{v+1}-1)/(r-1)=h p^k$ gives $Hp^k\equiv1\pmod{r^v}$. Moreover, $r^v\mid E(p^2+p+F)$, because $UA=ed(P+1)$ and $r\nmid h$. For $k=1$, multiply this divisibility by $H^2$; for $k=2$, multiply first by $p^2-p+F$ and then by $H^2$. Using $Hp^k\equiv 1\pmod{r^v}$, we deduce that $r^v$ divides $E$ times
 \[
-             1+H+FH^2 \quad\text{or}\quad (1+FH)^2-H.
+             1+H+FH^2 \quad\text{or}\quad (1+FH)^2-H,
 \]
-Both are positive and at most $2F^k r^2h^2$, since $H\le-2$. Hence $hp^k=\sigma(r^v)<3r^v/2\le3EF^k r^2h^2$, proving the claim. Raising it to the fifth power and using the bound for $r^5$ twice gives
+respectively. Since $H\le-2$, both integers are positive and bounded above by $2F^k r^2h^2$. Hence $hp^k=\sigma(r^v)<3r^v/2\le3EF^k r^2h^2$, establishing the claim. Raising this inequality to the fifth power and applying $r^5\le6Uep^k$ twice yields
 \[
  p^3\le p^{3k}\le3^5\cdot36\,U^2 e^7 (1+d)^{5k}
         \le (3^5\cdot36\cdot2^{10})Y^7 .
 \]
-Taking fifth powers, using $p^{14}\le p^{15}$ and taking seventh roots proves the stated bound with room in the constant.
+Raising both sides to the fifth power, using $p^{14}\le p^{15}$, and taking seventh roots gives the stated bound with room to spare in the constant.
 \end{proof}
 
 \begin{proposition}[Quartic supplier, computer-assisted]\label{prop:v79-branch5}
@@ -274,18 +274,18 @@ $p^4\le K_{\rm quart}(C)Y^5$, where $K_{\rm quart}$ is the function
 \code{quarticSupplierConstant} in the multiplier module.
 \end{proposition}
 \begin{proof}
-We use the formal proof of \code{original\_quartic\_supplier\_bound} in the namespace \code{MultiplierTransferGlobal}. Its integer arguments, in order, are $C,m,P,U,D,p,A,d$. The hypotheses are \eqref{eq:abc1001}, primality of $p$, $p\ge3$, $P\ne0$, positivity and squareness of $A$, positivity of $U,D,d$, coprimality of $p,A$, $m=p^4A$, $\sigma(p^4)=dP$, \eqref{eq:multiplier-balance}, $t=0$, $p\nmid UD$, oddness of $A$ and $p\le P$. All have been obtained above. The quotient in its conclusion is the exact integer $D\sigma(A)/p^4=e$.
+We invoke the formal proof of \code{original\_quartic\_supplier\_bound} in the namespace \code{MultiplierTransferGlobal}. Its integer arguments, in order, are $C,m,P,U,D,p,A,d$. Its hypotheses—namely \eqref{eq:abc1001}, primality of $p$, $p\ge3$, $P\ne0$, positivity and squareness of $A$, positivity of $U,D,d$, coprimality of $p$ and $A$, $m=p^4A$, $\sigma(p^4)=dP$, \eqref{eq:multiplier-balance}, $t=0$, $p\nmid UD$, oddness of $A$, and $p\le P$—have all been established above. The quotient appearing in its conclusion is the integer $D\sigma(A)/p^4=e$.
 
-Here is the case split inside the proof. It indicates where to inspect the larger polynomial and radical estimates in the source. Write $J=\sum_{r\in\mathcal T,\,v_r(A)>2} k_r$.
+The formal proof proceeds via the following case split, which locates the larger polynomial and radical bounds in the source. Write $J=\sum_{r\in\mathcal T,\,v_r(A)>2} k_r$.
 \begin{enumerate}[label=\arabic*.]
-\item If $J\ge2$, use \code{original\_multiple\_higher\_bound}. In the complement $J\le1$.
-\item If no $q\in\mathcal T$ of exponent two divides $e$, use \code{original\_no\_square\_divisor\_bound}. If $p\le2e$, use $p^4\le16Y^5$.
-\item Otherwise there is a unique such $q$ and $k_q=1$, by \code{unique\_square\_divisor\_data}. Indeed, $p\mid q^2+q+1<2q^2$ implies $q>\sqrt{p/2}$. Two such primes dividing $e$ would contradict $2e<p$, as would $p^2\mid q^2+q+1$.
-\item Distinguish $q\mid M$ from $q\nmid M$. In the first case the proof combines \code{original\_product\_square\_weight}, the supplier gap and \code{product\_case\_fifths}. In the second it invokes \code{original\_residual\_square\_bound}. These alternatives matter because $q$ can divide the cofactor of a different supplier.
+\item If $J\ge2$, apply \code{original\_multiple\_higher\_bound}; otherwise $J\le1$.
+\item If no $q\in\mathcal T$ of exponent two divides $e$, apply \code{original\_no\_square\_divisor\_bound} (using $p^4\le16Y^5$ when $p\le2e$).
+\item Otherwise there is a unique such prime $q$, and it satisfies $k_q=1$ by \code{unique\_square\_divisor\_data}: indeed, $p\mid q^2+q+1<2q^2$ implies $q>\sqrt{p/2}$, so two such primes dividing $e$ (or $p^2\mid q^2+q+1$) would contradict $2e<p$.
+\item Finally, distinguish $q\mid M$ from $q\nmid M$. In the first subcase, the proof combines \code{original\_product\_square\_weight}, the supplier gap, and \code{product\_case\_fifths}; in the second, it invokes \code{original\_residual\_square\_bound}. This distinction is needed because $q$ may divide the cofactor of a different supplier.
 \end{enumerate}
-The machine proof supplies the inequalities in these subcases and adds the nonnegative constants in its definition of $K_{\rm quart}$. Appendix~\ref{app:lean} gives the verification procedure.
+The machine proof establishes the bounds in every subcase and sums the nonnegative constants defining $K_{\rm quart}$. Appendix~\ref{app:lean} describes the verification procedure.
 \end{proof}
 
 \begin{proof}[Completion of the transfer theorem]
-The five cases prove \eqref{eq:supplier-power-target} with the sum in \eqref{eq:prime-supplier-const}. Lemma~\ref{lem:canonical-supplier}(c) now gives \eqref{eq:prime-multiplier-transfer}. The specialization above proves Theorem~\ref{thm:five-sixteenths}.
+Together, the five cases establish \eqref{eq:supplier-power-target} for the constant $K_{\mathrm{sup}}(C)$ defined in \eqref{eq:prime-supplier-const}. Lemma~\ref{lem:canonical-supplier}(c) then yields \eqref{eq:prime-multiplier-transfer}, and the specialization proved earlier completes the proof of Theorem~\ref{thm:five-sixteenths}.
 \end{proof}

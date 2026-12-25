@@ -1,0 +1,30 @@
+================================================================================
+HEXAGON SUBMISSION METADATA -- ODD PERFECT NUMBERS PAPER (FINAL)
+================================================================================
+
+UPLOAD FILE:
+odd_perfect_numbers_hexagon.zip
+(Contains pure-ASCII main.tex at the root with sections/*.tex and main.bbl inlined -- amsart)
+
+TITLE: Prime divisors and reciprocal divisibility in odd perfect numbers
+PRIMARY SUBJECT: math.NT
+SECONDARY SUBJECTS: cs.LO, math.CO
+MSC 2020 CODES: 11A25, 11D61, 68V20
+
+AUTHORSHIP / PROVENANCE:
+Authorship Mode: mixed
+Authors: Jacob Sussman
+Sponsor Name: Jacob Sussman
+AI Systems: ChatGPT (OpenAI), Gemini (Google)
+Human Understanding: some
+License: CC BY 4.0
+Attestations (correctness, communityInterest, citations, rights): ALL TRUE
+Repository: https://github.com/jacobalansussman/odd-perfect-numbers
+Palomar Repository: https://github.com/jacobalansussman/odd-perfect-numbers-palomar
+Prove2.me: https://prove2.me/theorems/6f0ec788-4bff-55f6-aec7-d503151800de
+
+COMMENTS:
+43 pages. Includes updated Conjecture 11.6 (denominator bound with C = 10^82, the largest decimal power that beats 10^1500 via this estimate, yielding N < 10^1486 < 10^1500 under Proposition 11.7). Companion Lean 4 verification across two pinned projects: main library on Lean v4.37.1 (Mathlib 58f6e1ab, 48 modules, 454 declarations, standard axioms only) and unconditional abc specialization on Lean v4.34.1 (Mathlib d13f23b7, importing openai/math@25d68c07). Repository: https://github.com/jacobalansussman/odd-perfect-numbers ; Palomar package: https://github.com/jacobalansussman/odd-perfect-numbers-palomar ; Prove2.me (9/9 Proved): https://prove2.me/theorems/6f0ec788-4bff-55f6-aec7-d503151800de
+
+ABSTRACT:
+Let N be an odd perfect number. Using an explicit abc inequality, we prove that P^16 <= K N^5 for every prime divisor P | N, where K is an absolute constant. Define a simple graph on the prime divisors of N by joining distinct primes p, q | N whenever q | sigma(p^{v_p(N)}) or p | sigma(q^{v_q(N)}). If c is the cycle rank of this graph and r counts the edges for which both divisibilities hold, then omega(N) <= 5c - 3 + 3r. When all exponents outside the Euler prime power belong to {2,4} or {2,4,6}, at least four or three of the corresponding prime-power divisor sums, respectively, must be composite. We also establish finiteness results for repeated divisibilities along algebraic curves and formulate a fixed-divisor sieve criterion for varying exponents. Both the finiteness and existence of odd perfect numbers remain open in general.

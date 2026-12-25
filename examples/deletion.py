@@ -36,7 +36,7 @@ def inspect(m):
     D, H = I.denominator, m//prod(f)
     data = dict(m=m, factorization=f, I=str(I), D=D, H=H)
     if I < 2 and sm % 4:
-        data['denominator_conjecture_holds_here'] = H <= 10**45 * D**3
+        data['denominator_conjecture_holds_here'] = H <= 10**82 * D**3
     odd = [p for p, a in f.items() if a % 2]
     if (len(odd) != 1 or len(f) < 3 or odd[0] % 4 != 1 or
             f[odd[0]] % 4 != 1 or not Fraction(4,3) < I < 2):

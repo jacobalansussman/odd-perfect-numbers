@@ -1,6 +1,6 @@
 \section{Local restrictions on paths}\label{sec:recip-pade}
 
-For a regular vertex $p$ write $n_p=a_p+1$, so $S_p=G_{n_p}(p)$ with $G_n(X)=1+X+\cdots+X^{n-1}$. The next two facts concern actual paths. The subsequent congruences give tests for more specific configurations.
+For each regular vertex $p$, write $n_p=a_p+1$, so that $S_p=G_{n_p}(p)$ where $G_n(X)=1+X+\cdots+X^{n-1}$. We first establish two global restrictions on directed paths in $G(N)$, and then record local congruences that obstruct specific configurations.
 
 \subsection{Squares and orientations}
 \begin{lemma}[Exclusion of Pure Even-Power Rows]
@@ -33,7 +33,7 @@ Let $v_0, v_1, \dots, v_{m+1}$ be a path in $G_{\mathrm{undir}}(N)$ whose interi
 \end{proof}
 
 \subsection{A first-order test at a prime square}
-The equation $G_v(z)=vt$ occurs when a row contains one factor of the prime $t$ and the remaining factor is its length. The multiplicity of the next neighbor does not enter the conclusion.
+The relation $G_v(z)=vt$ arises when a row of length $v$ factors as $vt$ for a prime $t$, so that the cofactor remaining after removing $t$ equals the row length itself. Notice that the multiplicity of the outgoing neighbor does not enter the conclusion.
 
 \begin{theorem}[The single-factor case]
 \label{thm:j1-patch}
@@ -114,7 +114,7 @@ For $d\ge1$ set
 For $i=1,2$ one has $X^{2i+1}\mid P_i^d-(1-X)^2Q_i^d$ in $\ZZ[X]$.
 \end{lemma}
 \begin{proof}
-For $P=P_i,Q=Q_i$ consider $F=(P/Q)^d/(1-X)^2$ as a formal series over $\QQ$. Both constant terms are equal and nonzero. Direct multiplication gives
+For $P=P_i$ and $Q=Q_i$, consider the formal power series $F=(P/Q)^d/(1-X)^2$ over $\QQ$. Both $P$ and $Q$ have nonzero equal constant terms, so $F(0)=1$. Direct differentiation gives
 \[
  (1-X)PQ\, F'/F=d(1-X)(P'Q-PQ')+2PQ
  =\begin{cases}
@@ -122,6 +122,6 @@ For $P=P_i,Q=Q_i$ consider $F=(P/Q)^d/(1-X)^2$ as a formal series over $\QQ$. Bo
  2(d^2-4)(d^2-1) X^4 &i=2 .
  \end{cases}
 \]
-Thus $F(0)=1$ and $F'$ vanishes to order at least $2i$. Clearing denominators gives the stated coefficient vanishings over $\QQ$, hence over $\ZZ$. The cleared identities can therefore be evaluated in any commutative ring.
+Consequently $F'$ vanishes to order at least $2i$ at $X=0$, whence $F(X)-1$ vanishes to order at least $2i+1$. Clearing denominators yields the stated divisibility over $\QQ$, and hence over $\ZZ$ since $P_i,Q_i\in\ZZ[X]$. Because this is a polynomial identity in $\ZZ[X]$, it specializes to any commutative ring.
 \end{proof}
-For instance $X=t$ gives a modulus $t^5$ for $i=2$. Recovering a statement about a quotient modulo $t^5$ requires checking that its denominator is a unit. The polynomial statement itself has no such restriction.
+For example, setting $X=t$ yields a congruence modulo $t^5$ in the case $i=2$. Passing from this polynomial identity to a statement about fractions modulo $t^5$ requires verifying that the denominator is a unit modulo $t$, whereas the polynomial divisibility itself needs no such hypothesis.

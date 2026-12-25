@@ -1,22 +1,21 @@
 \section{A sieve using only fixed divisors}\label{sec:fourier-tk}
-The preceding estimates involve ordinary integers in intervals and subgroups. To use them on primes one can first count multiples of a fixed divisor. We give a sufficient condition which requires only one-sided estimates for products of at most two distinct small primes.
+The preceding estimates control ordinary integers in intervals and multiplicative subgroups. Passing from integers to primes requires only one-sided distribution estimates on multiples of squarefree products of at most two small primes, as we now formalize.
 
 \subsection{An exact second moment}
 
-Let $a_n\ge0$ for $1\le n\le Y$, and put $A_d=\sum_{n\le Y,\,d\mid n}a_n$. For a finite set $\mathcal S$ of primes let
+Let $a_n\ge0$ for $1\le n\le Y$, and set $A_d=\sum_{n\le Y,\,d\mid n}a_n$. For any finite set $\mathcal S$ of primes, define
 \[
  L=\sum_{p\in\mathcal S}\frac1p,\qquad T(n)=\sum_{p\in\mathcal S}\mathbf{1}_{p\mid n}.
 \]
-Then
+Expanding the square and separating diagonal terms (since $\mathbf{1}_{p\mid n}^2=\mathbf{1}_{p\mid n}$) yields the identity
 \begin{equation}\label{eq:second}
  \sum_{n\le Y}a_n(T(n)-L)^2
  =L^2 A_1+(1-2L)\sum_{p\in\mathcal S}A_p+
  2\sum_{\substack{p,r\in\mathcal S\\p<r}}A_{pr}.
 \end{equation}
-This follows by squaring and separating the diagonal, since a prime-divisibility indicator is idempotent.
 
 \begin{theorem}[One-sided fixed-divisor criterion]\label{thm:tk}
-Consider a sequence of such weights with $Y\to\infty$ and normalization $B>0$. Suppose $A_1\ll B$, $a_p=o(B)$ for each fixed prime $p$, and for each fixed pair of distinct primes $p,r$,
+Consider a family of such weights $a_n$ with $Y\to\infty$ and normalization $B>0$. Suppose that $A_1\ll B$, that $a_p=o(B)$ for each fixed prime $p$, and that for each fixed pair of distinct primes $p,r$,
 \begin{equation}\label{eq:fixed}
              A_p\ge A_1/p-o(B),\qquad
              A_{pr}\le A_1/(pr)+o(B).
@@ -24,25 +23,25 @@ Consider a sequence of such weights with $Y\to\infty$ and normalization $B>0$. S
 Then $\sum_{p\le Y,\ p\ {\rm prime}}a_p=o(B)$.
 \end{theorem}
 \begin{proof}
-Fix $z$ sufficiently large that $\mathcal S=\{p\le z:p\text{ prime}\}$ has $L>1/2$. The coefficient of each $A_p$ in \eqref{eq:second} is negative, so inserting \eqref{eq:fixed} gives the upper bound
+Fix $z$ large enough that $\mathcal S=\{p\le z:p\text{ prime}\}$ satisfies $L>1/2$. Because $1-2L<0$, inserting \eqref{eq:fixed} into \eqref{eq:second} bounds the right-hand side above by
 \[
- A_1\left(L-\sum_{p\le z}\frac1{p^2}\right)+o_z(B).
+ A_1\left(L-\sum_{p\le z}\frac1{p^2}\right)+o_z(B)
 \]
-Here and below the sums indexed by $p$ are over primes. Every prime above $z$ contributes its weight times $L^2$ to the left side. The smaller primes contribute $o_z(B)$ to the desired sum by hypothesis. Divide by $BL^2$ and take the upper limit in the sequence. The bound is $O(1/L)$ with an absolute implied constant for the chosen sequence. Now let $z$ tend to infinity and use divergence of the prime reciprocal sum.
+(where all sums over $p$ run over primes). Meanwhile, every prime $p\in(z,Y]$ has $T(p)=0$ and thus contributes $a_p L^2$ to the left-hand side, while primes $p\le z$ contribute $o_z(B)$ by hypothesis. Dividing by $BL^2$ and taking the $\limsup$ along the family bounds $\limsup_{Y\to\infty} B^{-1}\sum_{p\le Y}a_p$ by $O(1/L)$ with an absolute implied constant. Letting $z\to\infty$ and using the divergence of $\sum_p 1/p$ completes the proof.
 \end{proof}
 
-\subsection{A precise application to subgroups}
+\subsection{An application to subgroups}
 
-Let $\mathcal Q$ be primes in $[Q,2Q]$, $Q\to\infty$, and let $\ell$ be a positive integer which may vary with $Q$. Set
+Let $\mathcal Q$ be the set of primes in $[Q,2Q]$ as $Q\to\infty$, and let $\ell$ be a positive integer possibly depending on $Q$. Define
 \[
  a_n=\mathbf{1}_{n>1}\sum_{q\in\mathcal Q}\mathbf{1}_{n\bmod q\in H_\ell(q)},\qquad
  B=Y/\log Q .
 \]
-For a fixed prime $p$, each counted $q$ divides $p^\ell-1$, hence $a_p\log Q\le\ell\log p$. Thus $\ell=o(Y)$ implies the small-prime hypothesis of Theorem~\ref{thm:tk}. What remains is $A_1\ll B$ and the two estimates in \eqref{eq:fixed}. For a fixed positive integer $d$ and $q>d$ the count contributing to $A_d$ is exactly
+For any fixed prime $p$, every counted $q$ divides $p^\ell-1$, so $a_p\log Q\le\ell\log p$; thus $\ell=o(Y)$ guarantees the small-prime hypothesis $a_p=o(B)$ of Theorem~\ref{thm:tk}. What remains is to establish $A_1\ll B$ and the two distribution estimates in \eqref{eq:fixed}. For a fixed integer $d\ge1$ and $q>d$, the contribution of $q$ to $A_d$ is precisely
 \[
- \#\{j\le Y/d: dj>1,\ j\bmod q\in d^{-1} H_\ell(q)\}.
+ \#\{j\le Y/d: dj>1,\ j\bmod q\in d^{-1} H_\ell(q)\},
 \]
-One can therefore seek distribution for integers in cosets before introducing prime weights.
+so one can study equidistribution of integers in cosets before introducing prime weights.
 
 \paragraph{A test range.}
-Take $Y=X^{21/2}$, $Q=X^{25/2}$ and $\ell\asymp X$ as $X\to\infty$. Here $\ell\asymp Y^{2/21}$ and $Y<Q$. For $q\equiv1\bmod\ell$ the expected uniform contribution per modulus to $A_1$ is $Y\ell/q\asymp X^{-1}$. This tends to zero, so useful information must come from an average over the moduli. A pointwise discrepancy larger than one cannot by itself justify this average. Appendix~\ref{app:counterexamples} gives two additional checks on the quantifiers in this criterion.
+Consider the regime $Y=X^{21/2}$, $Q=X^{25/2}$, and $\ell\asymp X$ as $X\to\infty$, where $\ell\asymp Y^{2/21}$ and $Y<Q$. For primes $q\equiv1\pmod\ell$, the expected uniform contribution per modulus to $A_1$ is $Y\ell/q\asymp X^{-1}$. Because this tends to zero for each individual modulus, any nontrivial bound must average over moduli $q\in\mathcal Q$; a pointwise discrepancy exceeding~$1$ cannot by itself establish such an average. Appendix~\ref{app:counterexamples} records two further checks on the quantifiers in Theorem~\ref{thm:tk}.

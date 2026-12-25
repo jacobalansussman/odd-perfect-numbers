@@ -1,6 +1,6 @@
 \section{Repeated divisibility on algebraic curves}\label{sec:algebraic-loci}
 
-The relation $q^2\mid G_{a+1}(p)$ records an extra unit in the column at $q$. A return arrow adds $p\mid G_{b+1}(q)$. On an algebraic curve the first divisibility forces a differential to vanish at certain points, and the second determines its residues at the remaining poles.
+The divisibility $q^2\mid G_{a+1}(p)$ records a repeated factor in the column at $q$, while a reciprocal arrow contributes the companion condition $p\mid G_{b+1}(q)$. On an algebraic curve, the first divisibility forces a meromorphic $1$-form to be holomorphic at the zeros of $q$, while the second fixes its residues at the remaining poles.
 
 \subsection{A residue obstruction on a fixed curve}
 \begin{lemma}[Universal Separability B\'ezout Identity]
@@ -71,44 +71,44 @@ Fix an odd prime $\ell\ge5$. Assume the truncated Vojta inequality for the log s
 \begin{proof}
 We give the uniformity argument in three steps.
 \paragraph{Repeated factors.}
-For each ordered pair of permitted exponents $a,b$, let $X=\PP^1\times\PP^1$. Take as boundary $D$ the vertical fibers over $0,\infty$ and the roots of $G_{a+1}$, and the corresponding horizontal fibers for $G_{b+1}$. This is a reduced normal crossings divisor with $K_X+D$ of bidegree $(a,b)$. The precise input is that, outside a proper closed subset,
+For each ordered pair $(a,b)$ of permitted exponents, set $X=\PP^1\times\PP^1$ and let $D$ be the reduced boundary divisor consisting of the vertical fibers over $0,\infty$ and the roots of $G_{a+1}$, together with the corresponding horizontal fibers for $0,\infty$ and the roots of $G_{b+1}$. This is a simple normal crossings divisor whose log canonical bundle $K_X+D$ has bidegree $(a,b)$. The conditional input is that, outside a proper Zariski-closed subset of $X$,
 \[
  a\log p+b\log q\le
  \log\rad\bigl(pqG_{a+1}(p)G_{b+1}(q)\bigr)
  +\frac{\log p+\log q}{2\ell}+O_\ell(1)
 \]
-for distinct rational primes $p,q$. Indeed at primes of good reduction the truncated counting function counts each prime meeting the boundary once.
+for all distinct rational primes $p,q$: indeed, at primes of good reduction the truncated counting function counts each prime meeting $D$ with multiplicity at most~$1$.
 
-If $q^2\mid G_{a+1}(p)$ and $p\mid G_{b+1}(q)$, the radical is at most $G_{a+1}(p)G_{b+1}(q)/q$. Also $p<2q^b$. Thus the alleged inequality gives $\log q\le\frac12\log q+O_\ell(1)$. The remaining points lie on finitely many curves and points. Theorem~\ref{thm:A19} applies to every curve since $b+1\in\{3,\ell\}$. Write $\mathcal E$ for the resulting finite union of repeated pairs over the four choices.
+Whenever $q^2\mid G_{a+1}(p)$ and $p\mid G_{b+1}(q)$, the radical on the right is at most $G_{a+1}(p)G_{b+1}(q)/q$ (since $p\mid G_{b+1}(q)$ and $q^2\mid G_{a+1}(p)$). Combining this with $p<2q^b$ in the assumed inequality yields $\log q\le\frac12\log q+O_\ell(1)$, so $q$ is bounded outside the exceptional closed subset. The remaining points lie on finitely many curves and isolated points; Theorem~\ref{thm:A19} applies to every such curve because $b+1\in\{3,\ell\}$. Let $\mathcal E$ denote the resulting finite set of repeated pairs across the four choices of $(a,b)$.
 
 \paragraph{Neighbors of the Euler prime.}
-Write $\alpha+1=2k$ with $k$ odd. Call an odd target $x$ of $Q$ good if it returns to $Q$ and all its other outputs return to $x$. Each failed target uses a distinct one-way arrow, so there are at most $s$ failures. For a good target put $m=\ord_x Q$ and $b_x=v_Q(S_x)$. Modulo $x$, every factor of $S_x$ other than $Q$ has order dividing $3$ or $\ell$ by the return condition. Hence $m\mid 3\ell b_x$.
+Write $\alpha+1=2k$ with $k$ odd. Call an odd prime target $x$ of $Q$ \emph{good} if $x\to Q$ and all remaining outgoing arrows from $x$ are reciprocal. Each failed target of $Q$ uses a distinct one-way arrow, so there are at most $s$ failures. For a good target $x$, put $m=\ord_x(Q)$ and $b_x=v_Q(S_x)$. Modulo $x$, every prime factor of $S_x$ other than $Q$ has order dividing $3$ or $\ell$ by the return condition, forcing $m\mid 3\ell b_x$.
 
-We show that $\tau(k)\le2s+2$. For $d>1$ dividing $k$ take $m=2d$, $T=d/\rad(d)$ and $F=\Phi_m(Q)$. The identity $\Phi_m(X)=\Phi_{\rad(m)}(X^T)$ and the linear coefficient $-\mu(\rad(m))$ give $v_Q(F^{Q-1}-1)=T$. For a good prime factor $x$ of order $m$, the order of $Q^{b_x}$ modulo $x$ is odd and squarefree. Therefore $2T\mid b_x$. If $n_x=Q$, the valuation of $G_Q(x)$ at $Q$ would be one by lifting, which is impossible. Since $n_x$ is prime we have $Q\nmid n_x$, and lifting at the order of $x$ modulo $Q$ gives
+We show that $\tau(k)\le2s+2$. For each divisor $d>1$ of $k$, set $m=2d$, $T=d/\rad(d)$, and $F=\Phi_m(Q)$. Because $\Phi_m(X)=\Phi_{\rad(m)}(X^T)$ has constant term~$1$ and linear coefficient $-\mu(\rad(m))=\pm1$, we have $v_Q(F^{Q-1}-1)=T$. For any good prime factor $x\mid F$ of order $m$, the order of $Q^{b_x}$ modulo $x$ is odd and squarefree, whence $2T\mid b_x$. If $n_x=Q$, then $v_Q(G_Q(x))=1$ by lifting, contradicting $b_x\ge 2T\ge2$; thus $Q\nmid n_x$, and lifting at $\ord_Q(x)\mid n_x$ gives
 \[
                     x^{Q-1}\equiv1\pmod {Q^{2T}} .
 \]
-The integer $F$ is odd because $m$ has at least two prime factors. An odd prime $z\mid F$ of smaller order $f$ must satisfy $m=fz^j$ for some $j\ge1$ and $v_z(F)=1$. To see this, factor $Q^{fu}-1$ into cyclotomic factors. The factors divisible by $z$ have indices divisible by $f$, and lifting gives $v_z(Q^{fu}-1)=v_z(Q^f-1)+v_z(u)$. Subtracting the contributions at proper divisors of $u$ proves the assertion by induction. As $f\mid z-1$, $z$ is the largest prime factor of $m$ and hence unique.
+Because $m=2d$ has at least two distinct prime factors, $F$ is odd. Any odd prime $z\mid F$ of strictly smaller order $f=\ord_z(Q)<m$ must satisfy $m=fz^j$ for some $j\ge1$ and $v_z(F)=1$. To see this, factor $Q^{fu}-1$ into cyclotomic polynomials: the factors divisible by $z$ have indices divisible by $f$, and lifting gives $v_z(Q^{fu}-1)=v_z(Q^f-1)+v_z(u)$; subtracting the contributions of proper divisors of $u$ proves the claim by induction. Since $f\mid z-1$, every prime factor of $f$ is strictly less than $z$, making $z$ the unique largest prime factor of $m$.
 
-If every factor of order $m$ is good, this extra prime must exist and satisfy $v_Q(z^{Q-1}-1)=T$. For a fixed $z$ the possible $T$ increase strictly with $j$, so this accounts for at most $\omega(k)$ choices of $d$. Every other $d$ uses a distinct failed target. Thus $\tau(k)-1\le s+\omega(k)$, giving the bound by $2\omega(k)\le\tau(k)$.
+If every prime factor of $F$ of order $m$ is good, this exceptional prime $z$ must exist and satisfy $v_Q(z^{Q-1}-1)=T$ (since all good factors of order $m$ satisfy $x^{Q-1}\equiv1\pmod{Q^{2T}}$ whereas $v_Q(F^{Q-1}-1)=T$). For a fixed prime $z$, the possible values of $T$ increase strictly with $j$, so this case accounts for at most $\omega(k)$ divisors $d>1$ of $k$. Every remaining divisor $d>1$ must produce at least one failed target of order $2d$, which are distinct for distinct $d$. Hence $\tau(k)-1\le s+\omega(k)$, and $2\omega(k)\le\tau(k)$ gives $\tau(k)\le 2s+2$.
 
-There are now at most $2\tau(k)$ possible orders. For the good targets $X_m$ of one order, their product divides $(Q^m-1)/2$. Consequently
+Since each order divides $2k$, there are at most $\tau(2k)=2\tau(k)$ possible orders. For the set $X_m$ of good targets of a single order $m$, their product divides $(Q^m-1)/2$. Consequently
 \[
  Q^{\sum_{x\in X_m} b_x}\le\prod_{x\in X_m}S_x
  \le2\left(\frac{Q^m-1}{2}\right)^{\ell-1}<Q^{m(\ell-1)} .
 \]
-Since $b_x\ge m/(3\ell)$, this bounds $|X_m|<3\ell(\ell-1)$. Including failed targets and incoming one-way neighbors gives $O_\ell(s+1)$ neighbors of $Q$.
+Since $b_x\ge m/(3\ell)$, this yields $|X_m|<3\ell(\ell-1)$. Counting failed targets and incoming one-way neighbors as well leaves $O_\ell(s+1)$ neighbors of $Q$ in total.
 
 \paragraph{Counting the remaining vertices.}
-Mark $Q$ and its neighbors, one-way endpoints, coordinates of pairs in $\mathcal E$, and the vertices $3,\ell$ together with their regular suppliers when they occur. For $3$ or $\ell$ distinct from $Q$, the column budget bounds the number of suppliers by $\ell-1$. If $\ell=Q$, the preceding Euler estimate applies. The number of marks is $O_\ell(s+1)$.
+Mark $Q$ and all its neighbors, all endpoints of one-way arrows, both coordinates of every pair in $\mathcal E$, and the primes $3$ and $\ell$ together with their regular suppliers whenever they occur. When $3$ or $\ell$ differs from $Q$, its column budget limits its number of suppliers to at most $\ell-1$; when $\ell=Q$, the preceding neighbor bound applies. Thus at most $O_\ell(s+1)$ vertices are marked.
 
-Let $A,B$ be the sets of regular vertices of exponents $2,\ell-1$, respectively, and let a subscript $0$ denote unmarked vertices. Each unmarked vertex has only regular reciprocal neighbors, with multiplicity one in each direction. No $p\in A_0$ can have a neighbor in $A$. Otherwise $p\mid\Phi_3(y)$ gives $p\equiv1\bmod3$, hence $3\mid S_p$, making $p$ marked. Similarly $q\in B_0$ has no neighbor in $B$. Thus $p\in A_0$ has $p\equiv2\bmod3$ and $S_p=q_1q_2$ with $q_1<q_2$ in $B$. Since $q_2>p$, the larger target determines $p$. Indeed the two roots of $X^2+X+1$ in $[1,q_2-1]$ sum to $q_2-1\equiv0\bmod3$, so at most one is $2\bmod3$. Therefore $|A_0|\le |B|$.
+Let $A$ and $B$ be the sets of regular vertices with exponents $2$ and $\ell-1$, respectively, and let $A_0,B_0$ denote their unmarked subsets. Every unmarked vertex has only regular reciprocal neighbors, each with multiplicity one in both directions. No $p\in A_0$ can be adjacent to another vertex in $A$: otherwise $p\mid\Phi_3(y)$ implies $p\equiv1\pmod3$, forcing $3\mid S_p$ and making $p$ marked. Similarly, no $q\in B_0$ can be adjacent to a vertex in $B$. Hence each $p\in A_0$ satisfies $p\equiv2\pmod3$ and $S_p=q_1 q_2$ with $q_1<q_2$ in $B$. Since $q_2>\sqrt{p^2+p+1}>p$, the larger factor $q_2$ uniquely determines $p$: the two roots of $X^2+X+1\equiv 0\pmod{q_2}$ in $[1,q_2-1]$ sum to $q_2-1\equiv0\pmod3$ (as $q_2\equiv1\pmod3$), so at most one root is congruent to $2\pmod3$. Therefore $|A_0|\le|B|$.
 
-Each $q\in B_0$ has $\ell-1$ neighbors in $A$. Each $p\in A$ can have at most two such neighbors by its incoming budget. Thus $(\ell-1)|B_0|\le2|A|$, giving
+On the other hand, each $q\in B_0$ has $\ell-1$ neighbors in $A$, while each $p\in A$ can receive at most two incoming arrows by its column budget. Thus $(\ell-1)|B_0|\le 2|A|$, which rearranges to
 \[
  (\ell-3)|B_0|\le2|A\setminus A_0|+2|B\setminus B_0| .
 \]
-This bounds the support as claimed. Finiteness for bounded support follows from Nielsen's bound~\cite{NielsenBound}.
+Because $\ell\ge5$, this bounds $|B_0|$, hence $|B|$, $|A_0|$, and the entire support $\omega(N)$ in terms of $s$ and $\ell$. Finiteness for bounded support then follows from Nielsen's upper bound~\cite{NielsenBound}.
 \end{proof}
 
 \subsection{A surface that reduces to a curve}
@@ -146,7 +146,8 @@ The decomposition can first be made over a finite Galois extension $K/\QQ$. Inde
 
 Write $\psi=\sum_i b_i f_i$ in a $\QQ$-basis of $K$ with $f_i\in\QQ(w_1,w_2)$. By the trace-dual basis each $f_i$ is a linear combination of conjugates of $\psi$, so is algebraic over $\QQ(R)$. Some $f_i$ lies outside $\QQ(R)$, for otherwise $\psi\in K(R)$ would give a rational right inverse to $g$, contrary to multiplicativity of degrees. The field $\QQ(R,f_i)$ defines a curve dominated by the rational plane. Restriction of the rational map to a general rational line on which $R$ is nonconstant gives a dominant map from that line. By L\"uroth's theorem the field is $\QQ(T)$ for some $T\in\QQ(w_1,w_2)$, and $R=G(T)$ for $G\in\QQ(t)$ of degree $d\ge2$.
 
-Work on the domain where $R$ has a finite value. There $T$ is defined as a map to $\PP^1$, including possible poles. Indeed, write $T=A/B$ in coprime polynomials and represent $G$ by coprime homogeneous forms of the same degree. Substitution gives coprime polynomials since a common irreducible factor would force both $A$ and $B$ to vanish modulo that factor. A base point of $T$ would therefore be a base point of $R$. The image lies on the curve $Y$ given by $\Phi_\ell(q)=G(t)$. It is irreducible over $\QQ$, since a factorization over $\QQ(t)$ would persist on substituting $t=T$.
+Work on the Zariski-open domain where $R$ takes finite values. There $T$ defines a morphism to $\PP^1$ (including possible poles): writing $T=A/B$ in coprime polynomials and representing $G$ by coprime homogeneous forms of the same degree, substitution yields coprime polynomials since a common irreducible factor would force both $A$ and $B$ to vanish modulo that factor. Hence any base point of $T$ would already be a base point of $R$. The image therefore lies on the curve $Y$ given by $\Phi_\ell(q)=G(t)$, which is $\QQ$-irreducible because any factorization over $\QQ(t)$ would pull back via $t=T$.
+
 \emph{Step 3 (Immediate elimination of geometric reducibility).}
 Suppose $Y$ is geometrically reducible over $\overline{\QQ}$, so $Y_{\overline{\QQ}} = Y_1 \cup \dots \cup Y_r$ ($r \ge 2$). Because $Y$ is $\QQ$-irreducible, $\Gal(\overline{\QQ}/\QQ)$ acts transitively on $\{Y_1, \dots, Y_r\}$. Every $\QQ$-rational point $P \in Y(\QQ)$ is fixed by $\Gal(\overline{\QQ}/\QQ)$, so $P \in Y_i$ implies $P \in Y_j$ for all $1 \le j \le r$. Hence $Y(\QQ) \subseteq Y_1 \cap Y_2$, which is finite by B\'ezout's theorem.
 
@@ -173,10 +174,7 @@ Thus in every geometrically irreducible case, $2 g(\widetilde{Y}) - 2 + |q^{-1}(
 
 \subsection{A local degree test under a boundary condition}
 
-A distinct local question concerns two polynomials $G,W$ over $\QQ_p$.
-We give the precise condition on disk data under which their root counts
-must be proportional. Throughout this paragraph $G$ denotes a polynomial,
-not a geometric sum.
+We conclude this section with a local $p$-adic criterion for two polynomials $G,W\in\QQ_p[X]$ whose roots lie in disjoint disks; throughout this subsection, $G$ denotes an arbitrary polynomial rather than a geometric sum.
 
 \begin{proposition}\label{thm:A55-1}
 Let $G,W$ have positive degrees $d_G,d_1$. Suppose disjoint closed disks $D_1,\ldots,D_r$ over $\overline{\QQ}_p$ contain all roots of both polynomials. Let $m_a,d_a$ be their respective root counts on $D_a$, with multiplicity, and assume $m_a>0$. Write $M_{aa}$ for the valuation defining the radius of $D_a$ and $M_{ab}$ for the valuation of the difference of the centers of $D_a,D_b$ when $a\ne b$. Assume the boundary valuations of each polynomial are constant across disks, that is, $Mm$ and $Md$ are each constant vectors. Then
@@ -186,14 +184,14 @@ Let $G,W$ have positive degrees $d_G,d_1$. Suppose disjoint closed disks $D_1,\l
 If $d_1=2u$, $d_G=2v$ and $\gcd(u,v)=1$, then $r\le2$.
 \end{proposition}
 \begin{proof}
-The ultrametric inequality gives nested partitions by valuation. Starting at a common level $t_{\min}$ below all entries of $M$, record every increase in level by $\Delta_S$ on the cluster $S$ that persists to the next level. The diagonal levels are terminal. Disjointness gives a positive last interval for every singleton. Thus
+By the ultrametric inequality, the valuation distances between disks induce a nested hierarchy of clusters. Starting at a common level $t_{\min}$ strictly below every entry of $M$, record each jump $\Delta_S>0$ on the cluster $S$ that persists to the next threshold. Since the disks are disjoint, every singleton $\{a\}$ has a strictly positive terminal jump $\Delta_{\{a\}}>0$ up to $M_{aa}$, and
 \[
              M_{ab}=t_{\min}+\sum_{S\ni a,b}\Delta_S .
 \]
-Put $x=d_Gd-d_1m$. Its coordinates sum to zero and $Mx$ is constant, whence
+Set $x=d_Gd-d_1m$. Its coordinates sum to zero and $Mx$ is a constant vector, so
 \[
  0=x^\top Mx=\sum_S\Delta_S\left(\sum_{a\in S}x_a\right)^2 .
 \]
-The singleton terms imply $x=0$. In the last case $v\mid m_a$ and $\sum m_a=2v$, proving the assertion.
+Since every $\Delta_S>0$, the singleton terms force $x=0$. In the final assertion, $v\mid m_a$ for every $a$ and $\sum_{a=1}^r m_a=2v$ (with $m_a>0$), forcing $r\le2$.
 \end{proof}
-In applications such as $G\mid\Phi_3(W)$ and $W\mid\Phi_5(G)$, one must justify the disk and boundary hypotheses separately. Evaluating a polynomial only at roots of the other does not by itself calculate a boundary norm.
+In applications such as $G\mid\Phi_3(W)$ and $W\mid\Phi_5(G)$, the disk decomposition and constant-boundary hypotheses must be verified independently: evaluating one polynomial solely at the roots of the other does not by itself determine its boundary norm on each disk.

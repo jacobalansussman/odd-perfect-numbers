@@ -1,16 +1,10 @@
 \section{Checks on the hypotheses}\label{app:counterexamples}
 
-\subsection{An absent edge changes the second iterate}
-On two vertices let $h=(3,4)$, $d=(4,2)$ and let $e(1,2)=2$ be the only positive multiplicity. Take $q_{\rm out}=(4,8)$, $q_{\rm in}=(12,0)$ and $s_{\rm in}=\varepsilon=0$. These data satisfy both balances in \eqref{eq:open-subcore-balance}. The recurrence starts with $E_0=(-3,-4)$ and gives $E_1=(-3,1)$. With the restriction to positive multiplicities one gets $E_2=(-3,1)$ again. Including all ordered pairs instead gives $E_2=(-2,2)$, since the second vertex now contributes its positive excess even along missing edges. For $\eta=1/4$ this changes whether the cap holds.
+\subsection{An absent edge alters the second iterate}
+On two vertices, take $h=(3,4)$, $d=(4,2)$, and let $e(1,2)=2$ be the only nonzero edge multiplicity, with $q_{\rm out}=(4,8)$, $q_{\rm in}=(12,0)$, and $s_{\rm in}=\varepsilon=0$. These data satisfy both balance identities in \eqref{eq:open-subcore-balance}. Starting from $E_0=(-3,-4)$, the first iterate is $E_1=(-3,1)$. Restricting the sum in \eqref{eq:edge-restricted-rec} to active edges ($e(u,v)>0$) gives $E_2=(-3,1)$ again, whereas summing over all ordered pairs produces $E_2=(-2,2)$ because the second vertex contributes its positive excess even across the missing edge $e(2,1)=0$. For $\eta=1/4$, this changes whether the vertex cap $E_j(u)\le\eta h(u)$ holds.
 
 \subsection{A distinguished integer can dominate the count}
-Every subgroup contains $1$. Including $n=1$ in Section~\ref{sec:fourier-tk}
-would give $A_1\ge|\mathcal Q|$ regardless of the other residues.
-We omit $1$ since it is never a prime source. Small primes require
-separate control, since a single prime below the sieve cutoff could
-carry the entire weight.
+Every multiplicative subgroup contains $1$, so including $n=1$ in Section~\ref{sec:fourier-tk} would force $A_1\ge|\mathcal Q|$ regardless of all other residues; we exclude $1$ because it never arises from a prime source. Small primes likewise require separate control, since a single prime below the sieve cutoff could otherwise carry the entire subgroup weight.
 
 \subsection{Summing nonuniform errors}
-An error $B_j/j$ in each of $j$ length classes is uniformly $o(B_j)$
-per class but sums to $B_j$. This is why Theorem~\ref{thm:tk} allows
-the weights to be pooled before estimating the error.
+An error term of size $B_j/j$ in each of $j$ length classes is uniformly $o(B_j)$ within any single class yet sums to $B_j$ overall. For this reason, Theorem~\ref{thm:tk} allows the subgroup weights to be pooled before estimating the error.

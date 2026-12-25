@@ -1,0 +1,2069 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[textwidth=6.05in,textheight=8.8in,centering,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{amssymb,mathtools,booktabs,array,enumitem}
+\usepackage{microtype}
+\usepackage{needspace,etoolbox}
+% Keep major headings and the first lines of statements on the same page.
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\newcommand{\keepstatement}[1]{%
+  \BeforeBeginEnvironment{#1}{\par
+  \needspace{4.2\baselineskip}}}
+\forcsvlist{\keepstatement}{theorem,proposition,lemma,corollary,conjecture,openproblem}
+
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=0,
+  pdftitle={Prime Divisors and Reciprocal Divisibility in Odd Perfect Numbers},
+  pdfauthor={Jacob Sussman}]{hyperref}
+\usepackage{bookmark}
+\setcounter{tocdepth}{2}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlist[enumerate]{itemsep=3pt,topsep=4pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+
+% Display subsection headings even when a theorem follows immediately.
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {.85\linespacing \@plus .25\linespacing}{.3\linespacing}%
+  {\normalfont\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+  {.5\linespacing \@plus .2\linespacing}{-.5em}{\normalfont\itshape}}
+\makeatother
+
+% Theorem environments numbered by section
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Standard number-theoretic macros
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Qtwo}{\mathbb{Q}_2}
+\newcommand{\Ztwo}{\mathbb{Z}_2}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calI}{\mathcal{I}}
+\newcommand{\calK}{\mathcal{K}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calN}{\mathcal{N}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\calV}{\mathcal{V}}
+\newcommand{\calW}{\mathcal{W}}
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\calY}{\mathcal{Y}}
+\newcommand{\calZ}{\mathcal{Z}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Done}{D_{\mathrm{one}}}
+\newcommand{\rrec}{r_{\mathrm{rec}}}
+\newcommand{\Pmax}{P_{\max}}
+\newcommand{\Ppure}{P_{\mathrm{pure}}}
+\newcommand{\Poneway}{P_{\mathrm{oneway}}}
+\DeclareRobustCommand{\_}{\ifmmode\text{\textunderscore}\else\textunderscore\allowbreak\fi}
+\pdfstringdefDisableCommands{\def\_{\string_}}
+\DeclareRobustCommand{\leancode}[1]{\ifmmode\text{\small\ttfamily #1}\else{\small\ttfamily #1}\fi}
+
+\title[Prime divisors of odd perfect numbers]{\large Prime divisors and reciprocal\\
+  divisibility in odd perfect numbers}
+\author[Jacob Sussman]{Jacob Sussman}
+\date{December 24, 2026}
+\keywords{Odd perfect numbers, divisor sums, prime divisors, reciprocal divisibility}
+
+\begin{document}
+
+\begin{abstract}
+Let $N$ be an odd perfect number. Using an explicit $abc$ inequality, we
+prove that $P^{16}\le K N^5$ for every prime divisor $P\mid N$, where
+$K$ is an absolute constant. Define a simple graph on the prime divisors
+of $N$ by joining distinct primes $p,q\mid N$ whenever
+$q\mid\sigma(p^{v_p(N)})$ or $p\mid\sigma(q^{v_q(N)})$. If $c$ is the
+cycle rank of this graph and $r$ counts the edges for which both
+divisibilities hold, then $\omega(N)\le 5c-3+3r$. When all exponents
+outside the Euler prime power belong to $\{2,4\}$ or $\{2,4,6\}$, at
+least four or three of the corresponding prime-power divisor sums,
+respectively, must be composite. We also establish finiteness results
+for repeated divisibilities along algebraic curves and formulate a
+fixed-divisor sieve criterion for varying exponents. Both the finiteness
+and existence of odd perfect numbers remain open in general.
+\end{abstract}
+
+\maketitle
+
+% --- BEGIN sections/sec01_intro.tex ---
+\section{Introduction}\label{sec:intro}
+
+A positive integer is \emph{perfect} if it equals the sum of its proper
+positive divisors. Euclid's construction and Euler's converse classify
+all even perfect numbers, whereas the existence of any odd perfect
+number remains open. Euler showed that any odd perfect number must be
+a square multiplied by a single odd prime power~\cite{Euler1849}; more
+precisely,
+\[
+          N=Q^\alpha M,\qquad Q\equiv\alpha\equiv1\pmod4,
+          \qquad (Q,M)=1,\qquad M\ \text{a square}.
+\]
+Ochem and Rao~\cite{OchemRao} proved that $N>10^{1500}$, and
+Nielsen~\cite{NielsenOmega} proved that $N$ has at least ten distinct
+prime factors. In this paper we study how the sizes, multiplicities,
+and mutual divisibilities of those prime factors constrain one another.
+
+Write $\sigma(n)$ for the sum of all positive divisors of $n$. By
+multiplicativity, an odd perfect number satisfies
+\[
+            2N=\prod_{p^a\parallel N}\sigma(p^a)
+               =\prod_{p^a\parallel N}(1+p+\cdots+p^a).
+\]
+We refer to the factor $\sigma(p^a)$ as the \emph{row} at $p$. Every
+odd prime dividing a row must divide $N$; conversely, each prime
+$q\mid N$ appears in this product with total multiplicity $v_q(N)$,
+always in rows other than its own. For example, if $3^4\parallel N$ and
+$11^2\parallel N$, then $\sigma(3^4)=11^2$ already accounts for both
+copies of $11$, so no other row can be divisible by $11$.
+
+\subsection{Three consequences of the divisor-sum identity}
+
+\paragraph{A single large prime.}
+Any prime divisor $P\mid N$ of multiplicity at least two satisfies
+$P^4\le N$. When $P$ occurs to the first power, we have $N=Pm$ with
+$m$ a square and
+\[
+          2mP=(P+1)\sigma(m).
+\]
+In Section~\ref{sec:five-sixteenths} we generalize this identity by
+replacing $2$ with a rational multiplier $U/D$. Because the cofactor in
+the row supplying $P$ enters the radical estimate quadratically, we
+can still obtain a nontrivial bound even when the supplier exponent is
+large.
+
+Theorem~\ref{thm:five-sixteenths} yields $P\ll N^{5/16}$ by
+specializing the explicit $abc$ inequality in
+Proposition~\ref{prop:oai-abc-specialization}. This asymptotically
+improves both the cube-root bound of Acquaah and
+Konyagin~\cite{AcquaahKonyagin2012} and the exponent $9/28$ in Huang's
+explicit bound~\cite{Huang2026}, since $9/28-5/16=1/112$, though the
+implied constants here are large.
+
+\paragraph{The shape of the support.}
+For primes $p,q\mid N$, write $p\to q$ when $q$ divides the row at $p$.
+Merging opposite arrows produces a simple undirected graph; let $c$ be
+its cycle rank and let $\rrec$ count the edges formed by merging a
+reciprocal pair of arrows. Section~\ref{sec:cycle-rank} proves that
+\[
+ \omega(N)\le 5c-3+3\rrec .
+\]
+Moreover, two regular vertices of degree two with no incident
+reciprocal edge cannot be adjacent. Under additional hypotheses on path
+lengths and edge counts, Proposition~\ref{thm:cycle-rank-34c} yields the
+stronger bound $\omega(N)\le 34c-20$.
+
+\paragraph{Composite rows.}
+Call the prime divisors of $N$ other than $Q$ \emph{regular}, and let
+$b(N)$ count the regular primes whose row $\sigma(p^a)$ is composite.
+Theorem~\ref{thm:bsplit} establishes the following lower bounds, valid
+for every Euler exponent $\alpha$:
+\[
+\begin{array}{@{}lcc@{}}\toprule
+\text{allowed regular exponents} &\{2,4\}&\{2,4,6\}\\ \midrule
+\text{lower bound on } b(N)&4&3\\ \bottomrule
+\end{array}
+\]
+Note that a proper prime power such as $\sigma(3^4)=11^2$ counts as
+composite even though it has only one prime target, so $b(N)$ captures
+different information from graph branching.
+
+\subsection{Two questions about uniformity}
+
+For fixed exponents, repeated occurrences of $q$ in the row at $p$
+lead to a Diophantine divisibility problem on algebraic surfaces. In
+Section~\ref{sec:algebraic-loci}, we rule out infinitely many prime pairs
+on any single algebraic curve under a squarefreeness condition. Extending
+this to all pairs requires placing them on finitely many curves via a
+uniform height estimate, which we state explicitly as a conditional
+input.
+
+For growing exponents, a different obstruction appears. A divisibility
+$q\mid 1+p+\cdots+p^{n-1}$ places $p$ inside a multiplicative subgroup
+modulo $q$ whose order depends on the source length $n$ at $p$, so
+fixing $q$ may still leave many distinct subgroups.
+Sections~\ref{sec:bgk-bridge}--\ref{sec:fourier-tk} track this
+multiplicity cost, separate pure incidence counts from logarithmic
+weights, and isolate the fixed-divisor distribution estimates needed for
+a sieve.
+
+Finally, Section~\ref{sec:open-problems} formulates three conjectures on
+deficient integers---two of which would rule out odd perfect numbers and
+one of which would imply finiteness---along with four targeted open
+problems.
+
+\paragraph{Formal proofs.}
+Appendix~\ref{app:lean} summarizes the Lean~4 formalizations of the
+$5/16$ multiplier bound and the two finite branching certificates. It
+also maps out the supporting graph-theoretic and analytic lemmas,
+identifying where passing from the arithmetic of $N$ to the hypotheses
+of a counting lemma remains the main step left in the prose.
+% --- END sections/sec01_intro.tex ---
+% --- BEGIN sections/sec02_supply_graph.tex ---
+\section{Valuation identities and the graph of prime divisors}
+\label{sec:supply-graph}
+
+For $N$ perfect, every odd prime power supplied by one row of $\sigma(N)$ has a destination in $N$. Tracking those destinations retains information that the single equation $I(N)=2$ conceals. We first give the exact local identity, then sum it over a cut.
+
+\subsection{Euler's factorization and the abundancy index}
+\label{subsec:euler-form}
+
+We write $\sigma(n) = \sum_{d \mid n} d$ for the sum-of-divisors function, $I(n) := \sigma(n)/n$ for the abundancy index, and $\calP(n)$ for the set of distinct prime divisors of a positive integer $n$. For a prime $p$ and $a \in \ZZ_{\ge 0}$, we denote the geometric row sum by
+\[
+S_p(a) \;:=\; \sigma(p^a) \,=\, \sum_{j=0}^{a} p^j \,=\, \frac{p^{a+1} - 1}{p - 1},
+\]
+abbreviating $S_p := \sigma(p^{v_p(N)})$ when an odd perfect number $N$ is fixed.
+
+\begin{lemma}[Prime-Power Divisor Sums]
+\label{lem:prime-power-basics}
+Let $p$ be an odd prime and $a \in \ZZ_{\ge 0}$.
+\begin{enumerate}[label=(\alph*)]
+\item $\gcd(p^a, \sigma(p^a)) = 1$.
+\item If $a \ge 1$, then $p^a < \sigma(p^a) < \frac{3}{2} p^a$, and moreover
+\begin{equation}
+\label{eq:log-abundancy}
+0 \;<\; \log\frac{\sigma(p^a)}{p^a} \;<\; \frac{1}{p - 1}.
+\end{equation}
+\item $\sigma(p^a) \equiv a + 1 \pmod{2}$.
+\item If $a$ is odd and $4 \nmid \sigma(p^a)$, then $p \equiv a \equiv 1 \pmod{4}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Reducing $\sigma(p^a) = 1 + p + \dots + p^a$ modulo $p$ gives $\sigma(p^a) \equiv 1 \pmod{p}$, so $p \nmid \sigma(p^a)$, whence $\gcd(p^a, \sigma(p^a)) = 1$.
+
+(b) For $a \ge 1$, $\sigma(p^a) = p^a + \sum_{j=0}^{a-1} p^j > p^a$. From $(p-1)\sigma(p^a) = p^{a+1} - 1 < p \cdot p^a$, we obtain
+\[
+\frac{\sigma(p^a)}{p^a} \;<\; \frac{p}{p-1} \,=\, 1 + \frac{1}{p-1}.
+\]
+Since $p \ge 3$, $p/(p-1) \le 3/2$, giving $2\sigma(p^a) < 3p^a$. Taking logarithms and using $\log(1 + x) \le x$ for $x > 0$ yields \eqref{eq:log-abundancy}.
+
+(c) Since $p$ is odd, $p^j \equiv 1 \pmod{2}$ for every $j \ge 0$, so $\sigma(p^a) = \sum_{j=0}^a p^j \equiv a + 1 \pmod{2}$.
+
+(d) Write $a = 2k + 1$ with $k \ge 0$. Grouping terms in pairs gives the exact factorization
+\[
+\sigma(p^{2k+1}) \,=\, (p + 1)\sum_{j=0}^{k} p^{2j}.
+\]
+Since $p$ is odd, $2 \mid (p+1)$, and $p^{2j} \equiv 1 \pmod{2}$ implies $\sum_{j=0}^k p^{2j} \equiv k + 1 \pmod{2}$. Because $4 \nmid \sigma(p^a)$, we cannot have $4 \mid (p+1)$ (forcing $p \equiv 1 \pmod{4}$) and we cannot have $2 \mid \sum_{j=0}^k p^{2j}$ (forcing $k$ even, hence $a = 2k+1 \equiv 1 \pmod{4}$).
+\end{proof}
+
+\begin{theorem}[Euler's Parity Characterization~\cite{Euler1849}]
+\label{thm:euler-parity}
+Let $N > 0$ be an odd integer satisfying $\sigma(N) \equiv 2 \pmod{4}$ (in particular, any odd perfect number). Then there exists a unique prime $Q \in \calP(N)$ with odd exponent $\alpha = v_Q(N)$. Moreover, $Q \equiv \alpha \equiv 1 \pmod{4}$, and $a_p := v_p(N)$ is even for every $p \in \calP(N) \setminus \{Q\}$.
+\end{theorem}
+\begin{proof}
+By multiplicativity of $\sigma$,
+\[
+\sigma(N) \,=\, \prod_{p \in \calP(N)} \sigma(p^{v_p(N)}).
+\]
+Let $\calO := \{p \in \calP(N) : v_p(N) \equiv 1 \pmod{2}\}$. By Lemma~\ref{lem:prime-power-basics}(c), a factor $\sigma(p^{v_p(N)})$ is even if and only if $p \in \calO$. If $|\calO| = 0$, then $\sigma(N)$ would be odd, contradicting $\sigma(N) \equiv 2 \pmod{4}$. If $|\calO| \ge 2$, then at least two factors in the product are even, forcing $4 \mid \sigma(N)$, again a contradiction. Hence $|\calO| = 1$; let $Q$ be its unique element and $\alpha = v_Q(N)$. Since $\sigma(Q^\alpha) \mid \sigma(N)$ and $4 \nmid \sigma(N)$, we have $4 \nmid \sigma(Q^\alpha)$, so Lemma~\ref{lem:prime-power-basics}(d) yields $Q \equiv \alpha \equiv 1 \pmod{4}$. Every $p \in \calP(N) \setminus \{Q\}$ lies outside $\calO$, so $v_p(N)$ is even.
+\end{proof}
+
+We call $Q$ the \emph{Euler prime} of $N$, $\alpha = v_Q(N)$ the \emph{Euler exponent}, and every $p \in \calP(N) \setminus \{Q\}$ a \emph{regular prime} with even exponent $a_p = v_p(N) \in 2\ZZ_{>0}$. Writing $N = Q^\alpha m^2$ with $m = \prod_{p \neq Q} p^{a_p/2}$ odd and $\gcd(Q, m) = 1$, the perfection equation $\sigma(N) = 2N$ becomes
+\begin{equation}
+\label{eq:sec2-balance}
+\frac{\sigma(Q^\alpha)}{2} \prod_{p \in \calP(N) \setminus \{Q\}} \sigma(p^{a_p}) \,=\, Q^\alpha \prod_{p \in \calP(N) \setminus \{Q\}} p^{a_p}.
+\end{equation}
+
+\subsection{Deleting the smallest component}
+\label{subsec:smallest-deletion}
+
+For any positive integer $m$, write the abundancy index $I(m) = \sigma(m)/m$ in lowest terms as
+\[
+I(m) \,=\, \frac{U(m)}{D(m)}, \qquad U(m) \;:=\; \frac{\sigma(m)}{\gcd(m, \sigma(m))}, \qquad D(m) \;:=\; \frac{m}{\gcd(m, \sigma(m))},
+\]
+so that $\gcd(U(m), D(m)) = 1$ and $\sigma(m) D(m) = U(m) m$. Denote by $\mathrm{oddPart}(n) := n / 2^{v_2(n)}$ the largest odd divisor of $n$. The following deletion identity isolates the smallest prime-power component of an odd perfect number and links global perfection to the multiplier equations analyzed in \S\ref{sec:five-sixteenths} and Appendix~\ref{app:square-num}.
+
+\begin{proposition}[Smallest-Component Deletion]
+\label{prop:smallest-deletion}
+Let $N$ be an odd perfect number, let $x = t^j := \min_{p \in \calP(N)} p^{v_p(N)}$ be its smallest full prime-power component, and set $m := N / x$. Then the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item $m > 1$ is odd, $\gcd(m, t^j) = 1$, $v_p(m) = v_p(N)$ for all $p \in \calP(m)$, and $t^j < p^{v_p(m)}$ for every $p \in \calP(m)$;
+\item $\frac{4}{3} < I(m) < 2$, i.e., $4 D(m) < 3 U(m)$ and $U(m) < 2 D(m)$;
+\item $\mathrm{oddPart}(U(m)) = t^j$, so $U(m) \in \{t^j, 2 t^j\}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since $N > 1$ (as $\sigma(1) = 1 \neq 2$), $\calP(N)$ is nonempty and the minimum $x = t^j$ is attained at a unique prime $t \in \calP(N)$ (distinct prime powers cannot be equal). Thus $\gcd(m, x) = 1$, $m$ is odd, $v_p(m) = v_p(N)$ for all $p \in \calP(m)$, and $x < p^{v_p(m)}$ for every $p \in \calP(m)$.
+
+By multiplicativity of $\sigma$, $\sigma(m)\sigma(x) = \sigma(N) = 2 m x$. Multiplying by $D(m)$ and using $\sigma(m)D(m) = U(m)m$ gives
+\begin{equation}
+\label{eq:del-balance}
+U(m)\,\sigma(x) \,=\, 2 x\, D(m).
+\end{equation}
+By Lemma~\ref{lem:prime-power-basics}(b), $x < \sigma(x) < \frac{3}{2} x$, so \eqref{eq:del-balance} immediately gives
+\[
+\frac{4}{3} \;<\; \frac{2x}{\sigma(x)} \,=\, \frac{U(m)}{D(m)} \;<\; 2.
+\]
+In particular $I(m) > 4/3 > 1$, forcing $m > 1$. Finally, $\gcd(U(m), D(m)) = 1$ in \eqref{eq:del-balance} implies $U(m) \mid 2x$, while Lemma~\ref{lem:prime-power-basics}(a) gives $\gcd(x, \sigma(x)) = 1$, forcing $x \mid U(m)$. Since $x$ is odd, $U(m) \in \{x, 2x\}$, hence $\mathrm{oddPart}(U(m)) = x = t^j$.
+\end{proof}
+
+\subsection{The directed graph and the valuation equations}
+\label{subsec:supply-graph-def}
+
+
+
+\begin{definition}[Prime-Supply Graph and Edge Weights]
+\label{def:supply-graph}
+Let $N = Q^\alpha \prod_{p \neq Q} p^{a_p}$ be an odd perfect number with vertex set $V := \calP(N)$ (setting $a_Q := \alpha$ for uniform notation).
+\begin{enumerate}[label=(\alph*)]
+\item The \emph{directed prime-supply graph} $G(N) = (V, E)$ has a directed arrow $p \to q$ whenever $q \mid S_p$, equipped with integer multiplicity
+\[
+e_{p \to q} \;:=\; v_q(S_p) \;\in\; \ZZ_{\ge 0}
+\]
+and logarithmic weight
+\[
+w_{p \to q} \;:=\; e_{p \to q} \log q \,\ge\, 0.
+\]
+By Lemma~\ref{lem:prime-power-basics}(a), $e_{p \to p} = 0$, so $G(N)$ is loopless.
+\item Define vertex heights $h_p := \log p > 0$ and logarithmic row excesses
+\[
+\varepsilon_p \;:=\; \log\frac{S_p}{p^{a_p}} \;>\; 0 \quad (p \neq Q), \qquad
+\varepsilon_Q \;:=\; \log\frac{S_Q}{2 Q^\alpha} \,=\, \log\frac{S_Q}{Q^\alpha} - \log 2 \;<\; 0.
+\]
+(Note that $\varepsilon_Q < 0$ because $S_Q/Q^\alpha < 3/2 < 2$ by Lemma~\ref{lem:prime-power-basics}(b).)
+\item Let $G_{\mathrm{undir}}(N)$ be the simple undirected graph on $V$ obtained by placing an undirected edge $\{p,q\}$ whenever $e_{p \to q} + e_{q \to p} > 0$. An unordered pair $\{p,q\} \subset V$ is called a \emph{reciprocal pair} if both $e_{p \to q} > 0$ and $e_{q \to p} > 0$; otherwise an edge of $G_{\mathrm{undir}}(N)$ is a \emph{one-way arrow}. We write $\rrec = \rrec(N)$ for the number of reciprocal pairs, $s = s(N) = |E(G_{\mathrm{undir}}(N))| - \rrec(N)$ for the number of one-way arrows, and $c = c(N) := |E(G_{\mathrm{undir}}(N))| - |V| + 1$ for the cycle rank of $G_{\mathrm{undir}}(N)$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Exact Valuation and Logarithmic Flux Conservation]
+\label{prop:valuation-conservation}
+For every odd perfect number $N$ and every prime $q \in V = \calP(N)$:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Incoming valuation conservation)} $\displaystyle \sum_{p \in V} e_{p \to q} \,=\, a_q$, and therefore
+\begin{equation}
+\label{eq:log-inflow}
+\sum_{p \in V} w_{p \to q} \,=\, a_q h_q.
+\end{equation}
+\item \emph{(Outgoing logarithmic flux)} For every $p \in V$,
+\begin{equation}
+\label{eq:log-outflow}
+\sum_{q \in V} w_{p \to q} \,=\, a_p h_p + \varepsilon_p.
+\end{equation}
+\item \emph{(Global logarithmic balance)}
+\begin{equation}
+\label{eq:global-log-balance}
+\sum_{p \in V \setminus \{Q\}} \varepsilon_p + \log\frac{S_Q}{Q^\alpha} \,=\, \log 2, \qquad\text{equivalently}\qquad \sum_{p \in V} \varepsilon_p \,=\, 0.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\frac{S_Q}{2} \prod_{p \neq Q} S_p = N$, every odd prime divisor of $S_p$ lies in $V$. Taking the $q$-adic valuation of \eqref{eq:sec2-balance} for any $q \in V$ (noting $q \neq 2$) gives
+\[
+a_q \,=\, v_q(N) \,=\, v_q(S_Q/2) + \sum_{p \neq Q} v_q(S_p) \,=\, \sum_{p \in V} e_{p \to q},
+\]
+and multiplying by $h_q = \log q$ yields \eqref{eq:log-inflow}. For \eqref{eq:log-outflow}, since $S_p$ is odd for $p \neq Q$ and $2 \parallel S_Q$, prime factorization gives $S_p = \prod_{q \in V} q^{e_{p \to q}}$ for $p \neq Q$ and $S_Q/2 = \prod_{q \in V} q^{e_{Q \to q}}$; taking logarithms produces \eqref{eq:log-outflow}. Summing \eqref{eq:log-outflow} over all $p \in V$ and comparing with the sum of \eqref{eq:log-inflow} over all $q \in V$ gives $\sum_{p \in V} \varepsilon_p = 0$, which is \eqref{eq:global-log-balance}.
+\end{proof}
+
+\subsection{Strong connectivity and cut bounds}
+\label{subsec:bscc}
+
+For any subset $W \subseteq V$, define the outgoing and incoming logarithmic cut fluxes across $W$ by
+\[
+E_{\mathrm{out}}(W) \;:=\; \sum_{u \in W} \sum_{v \in W^c} w_{u \to v}, \qquad
+E_{\mathrm{in}}(W) \;:=\; \sum_{u \in W^c} \sum_{v \in W} w_{u \to v},
+\]
+where $W^c := V \setminus W$.
+
+\begin{theorem}[Universal Strong Connectivity and Exact Odd-Integer Cut Bounds]
+\label{thm:bscc}
+Let $N$ be an odd perfect number with prime-supply graph $G(N) = (V, E)$, and let $\emptyset \neq W \subsetneq V$ be any proper nonempty subset of vertices.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Exact cut-flux excess)} If $Q \notin W$, then
+\begin{equation}
+\label{eq:cut-flux-excess}
+E_{\mathrm{out}}(W) - E_{\mathrm{in}}(W) \,=\, \sum_{u \in W} \varepsilon_u \;>\; 0.
+\end{equation}
+\item \emph{(Exact odd-integer cut factorization and two-sided lower bounds)} Let $M := \prod_{u \in W} u^{a_u}$ when $Q \notin W$, and write $\sigma(M)/M = A/B$ in lowest terms ($\gcd(A, B) = 1$). Then $A$ and $B$ are coprime positive odd integers satisfying $1 < A/B < 2$ and
+\begin{equation}
+\label{eq:exact-AB-cut}
+A \,=\, \exp\bigl(E_{\mathrm{out}}(W)\bigr) \,\ge\, 5, \qquad B \,=\, \exp\bigl(E_{\mathrm{in}}(W)\bigr) \,\ge\, 3.
+\end{equation}
+Consequently, for \emph{every} proper nonempty cut $W \subsetneq V$ (whether $Q \in W$ or $Q \notin W$),
+\begin{equation}
+\label{eq:two-sided-cut}
+E_{\mathrm{out}}(W) \,\ge\, \log 3 \qquad\text{and}\qquad E_{\mathrm{in}}(W) \,\ge\, \log 3,
+\end{equation}
+with the sharper bound $\log 5$ on $E_{\mathrm{out}}(W)$ if $Q \notin W$ and on $E_{\mathrm{in}}(W)$ if $Q \in W$.
+\item \emph{(Strong connectivity)} The directed prime-supply graph $G(N)$ is strongly connected. In particular, $G_{\mathrm{undir}}(N)$ is connected and its cycle rank satisfies $c(N) = |E(G_{\mathrm{undir}}(N))| - \omega(N) + 1 \ge 0$.
+\end{enumerate}
+\end{theorem}
+\begin{remark}
+\label{rem:bscc-careful}
+Note carefully that positivity of the cut difference $E_{\mathrm{out}}(W) - E_{\mathrm{in}}(W) > 0$ alone only guarantees $E_{\mathrm{out}}(W) > 0$ and does \emph{not} by itself preclude $E_{\mathrm{in}}(W) = 0$. The lower bound $E_{\mathrm{in}}(W) \ge \log 3$ (and hence strong connectivity) requires the integrality and strict bound $1 < \sigma(M)/M < 2$ proved in part~(b) below.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bscc}]
+(a) Assume $Q \notin W$. Splitting the sum over $v \in V$ into $v \in W$ and $v \in W^c$ in \eqref{eq:log-outflow} and summing over $u \in W$ gives
+\[
+\sum_{u \in W} \sum_{v \in W} w_{u \to v} + E_{\mathrm{out}}(W) \,=\, \sum_{u \in W} a_u h_u + \sum_{u \in W} \varepsilon_u.
+\]
+Similarly, splitting the sum over $u \in V$ into $u \in W$ and $u \in W^c$ in \eqref{eq:log-inflow} and summing over $v \in W$ gives
+\[
+\sum_{u \in W} \sum_{v \in W} w_{u \to v} + E_{\mathrm{in}}(W) \,=\, \sum_{v \in W} a_v h_v.
+\]
+Subtracting the two identities cancels the internal sum $\sum_{u,v \in W} w_{u \to v}$ and the vertex sum $\sum_{u \in W} a_u h_u$, yielding $E_{\mathrm{out}}(W) - E_{\mathrm{in}}(W) = \sum_{u \in W} \varepsilon_u$. Since $W$ is nonempty and $\varepsilon_u > 0$ for every $u \neq Q$, this sum is strictly positive.
+
+(b) Still assuming $Q \notin W$, set $M = \prod_{u \in W} u^{a_u}$. Since $W \neq \emptyset$ and $Q \notin W$, $M$ is an odd integer $> 1$, and $\sigma(M) = \prod_{u \in W} S_u$ is odd (by Lemma~\ref{lem:prime-power-basics}(c), since every $a_u$ is even) and divides $\sigma(N) = 2N$. Because every prime divisor $q \mid \sigma(M)$ is odd and divides $2N$, we have $q \in V$, with
+\[
+v_q(\sigma(M)) \,=\, \sum_{u \in W} e_{u \to q}.
+\]
+On the other hand, $v_q(M) = a_q$ for $q \in W$ and $v_q(M) = 0$ for $q \in W^c$. By Proposition~\ref{prop:valuation-conservation}(a), for every $q \in W$ we have
+\[
+v_q(\sigma(M)) \,=\, \sum_{u \in W} e_{u \to q} \,\le\, \sum_{u \in V} e_{u \to q} \,=\, a_q \,=\, v_q(M).
+\]
+Consequently, letting $g := \gcd(\sigma(M), M)$, $A := \sigma(M)/g$, and $B := M/g$, we read off the exact $q$-adic valuations of $A$ and $B$:
+\begin{itemize}
+\item For $q \in W^c$: $v_q(g) = 0$, so $v_q(A) = \sum_{u \in W} e_{u \to q}$ and $v_q(B) = 0$.
+\item For $q \in W$: $v_q(g) = v_q(\sigma(M))$, so $v_q(A) = 0$ and $v_q(B) = a_q - \sum_{u \in W} e_{u \to q} = \sum_{u \in W^c} e_{u \to q}$.
+\end{itemize}
+Thus $A = \prod_{u \in W} \prod_{v \in W^c} v^{e_{u \to v}} = \exp(E_{\mathrm{out}}(W))$ and $B = \prod_{u \in W^c} \prod_{v \in W} v^{e_{u \to v}} = \exp(E_{\mathrm{in}}(W))$ exactly.
+
+Now both $A \mid \sigma(M)$ and $B \mid M$ are odd positive integers with $\gcd(A, B) = 1$, and
+\[
+1 \;<\; \frac{A}{B} \,=\, \frac{\sigma(M)}{M} \,=\, \prod_{u \in W} \frac{S_u}{u^{a_u}} \;<\; \prod_{u \in V} \frac{S_u}{u^{a_u}} \,=\, \frac{\sigma(N)}{N} \,=\, 2,
+\]
+where the first inequality holds because $W \neq \emptyset$ and the strict upper bound holds because $Q \in W^c$ contributes $S_Q/Q^\alpha > 1$. Since $A/B$ is strictly between $1$ and $2$, $B$ cannot equal $1$; being an odd integer $> 1$, we must have $B \ge 3$. Since $A > B$ and $A$ is also odd, we must have $A \ge B + 2 \ge 5$. Taking logarithms yields $E_{\mathrm{out}}(W) = \log A \ge \log 5$ and $E_{\mathrm{in}}(W) = \log B \ge \log 3$, proving \eqref{eq:exact-AB-cut}.
+
+If instead $Q \in W$, then $W^c$ is a proper nonempty subset of $V$ avoiding $Q$. Applying \eqref{eq:exact-AB-cut} to $W^c$ gives $E_{\mathrm{out}}(W) = E_{\mathrm{in}}(W^c) \ge \log 3$ and $E_{\mathrm{in}}(W) = E_{\mathrm{out}}(W^c) \ge \log 5$. This proves \eqref{eq:two-sided-cut}.
+
+(c) By \eqref{eq:two-sided-cut}, every proper nonempty subset $W \subsetneq V$ has at least one directed arrow leaving $W$ and at least one directed arrow entering $W$. A finite directed graph with this property is strongly connected: for any $u \in V$, the set $R(u)$ of vertices reachable from $u$ has no outgoing arrows, hence $R(u) = V$. Strong connectivity implies that $G_{\mathrm{undir}}(N)$ is connected. In particular $c\ge0$. Excluding trees requires the additional leaf argument in Section~\ref{sec:cycle-rank}.
+\end{proof}
+
+\subsection{Level sets and directed conductance}
+\label{subsec:universal-digraph-lemmas}
+
+We record two purely algebraic graph-theoretic inequalities on weighted digraphs satisfying the conservation laws of Proposition~\ref{prop:valuation-conservation}. Their hypotheses are stated separately because a stationary density on a restricted graph needs justification. Rational versions appear in the formal development.
+
+\begin{theorem}[Projection by level sets]
+\label{thm:tree-collapse}
+Let $V$ be a finite vertex set with nonnegative edge weights $w : V \times V \to \RR_{\ge 0}$, positive vertex heights $h : V \to \RR_{>0}$, and nonnegative auxiliary vertex weights $q_{\mathrm{out}} : V \to \RR_{\ge 0}$. For any subset $S \subseteq V$, define the subgraph surplus
+\[
+F^+(S) \;:=\; \sum_{u \in S} \sum_{v \in S} w(u, v) + \sum_{v \in S} q_{\mathrm{out}}(v) - \sum_{v \in S} h(v).
+\]
+Suppose $m_v : V \to \ZZ_{\ge 0}$ and $m_e : V \times V \to \ZZ_{\ge 0}$ are vertex and edge multiplicities (for instance, the projection of a finite subtree $T$ in the universal cover of $G(N)$) satisfying $m_e(u, v) \le \min(m_v(u), m_v(v))$ for all $u, v \in V$, and define
+\[
+F_{\mathrm{tree}}^+ \;:=\; \sum_{u, v \in V} m_e(u, v)\, w(u, v) + \sum_{v \in V} m_v(v)\, q_{\mathrm{out}}(v) - \sum_{v \in V} m_v(v)\, h(v).
+\]
+If $F_{\mathrm{tree}}^+ > 0$, then there exists a nonempty simple vertex subset $S \subseteq V$ with $|S| \le \sum_{v \in V} m_v(v)$ and
+\begin{equation}
+\label{eq:tree-collapse}
+\frac{F^+(S)}{\sum_{v \in S} h(v)} \,\ge\, \frac{F_{\mathrm{tree}}^+}{\sum_{v \in V} m_v(v)\, h(v)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $M := \max_{v \in V} m_v(v)$. Since $F_{\mathrm{tree}}^+ > 0$, we have $M \ge 1$ and $H_T := \sum_{v \in V} m_v(v) h(v) > 0$. Define the upper level sets
+\[
+S_j \;:=\; \{v \in V : m_v(v) > j\} \qquad (0 \le j < M).
+\]
+For every function $g : V \to \RR$, layer-cake summation gives $\sum_{j=0}^{M-1} \sum_{v \in S_j} g(v) = \sum_{v \in V} m_v(v) g(v)$. Likewise, a pair $(u, v)$ belongs to $S_j \times S_j$ if and only if $j < \min(m_v(u), m_v(v))$, so
+\[
+\sum_{j=0}^{M-1} \sum_{u, v \in S_j} w(u, v) \,=\, \sum_{u, v \in V} \min(m_v(u), m_v(v))\, w(u, v) \,\ge\, \sum_{u, v \in V} m_e(u, v)\, w(u, v),
+\]
+using $m_e(u, v) \le \min(m_v(u), m_v(v))$ and $w(u, v) \ge 0$. Combining these identities gives
+\[
+\sum_{j=0}^{M-1} F^+(S_j) \,\ge\, F_{\mathrm{tree}}^+.
+\]
+Therefore
+\[
+\sum_{j=0}^{M-1} \left( F^+(S_j)\, H_T - F_{\mathrm{tree}}^+ \sum_{v \in S_j} h(v) \right)
+\,=\, H_T \left( \sum_{j=0}^{M-1} F^+(S_j) - F_{\mathrm{tree}}^+ \right) \,\ge\, 0.
+\]
+Hence at least one index $j \in \{0, \dots, M-1\}$ satisfies $F^+(S_j) H_T \ge F_{\mathrm{tree}}^+ \sum_{v \in S_j} h(v)$. Since $j < M$, any maximizer $v_M$ of $m_v$ lies in $S_j$, so $S_j$ is nonempty, $\sum_{v \in S_j} h(v) > 0$, and $|S_j| = \sum_{v \in S_j} 1 \le \sum_{v \in S_j} m_v(v) \le \sum_{v \in V} m_v(v)$. Dividing by $H_T \sum_{v \in S_j} h(v)$ gives \eqref{eq:tree-collapse}.
+\end{proof}
+
+\begin{theorem}[Conductance with boundary loss]
+\label{thm:directed-cheeger}
+Let $V_{\mathrm{reg}}$ be a finite vertex set with nonnegative internal edge weights $w : V_{\mathrm{reg}} \times V_{\mathrm{reg}} \to \RR_{\ge 0}$ and nonnegative boundary weight $q_{\mathrm{out}} : V_{\mathrm{reg}} \to \RR_{\ge 0}$ satisfying the cut-flux bound
+\[
+\sum_{u \in W^c}\sum_{v \in W} w(u, v) - \sum_{u \in W}\sum_{v \in W^c} w(u, v) \,\le\, \sum_{u \in W} q_{\mathrm{out}}(u) \qquad (\forall W \subseteq V_{\mathrm{reg}}).
+\]
+Suppose $f : V_{\mathrm{reg}} \to \RR_{>0}$ is a positive stationary density for the internal weights, meaning
+\[
+\sum_{u \in V_{\mathrm{reg}}} w(u, v) f(u) \,=\, \Bigl(\sum_{x \in V_{\mathrm{reg}}} w(v, x)\Bigr) f(v) \qquad (\forall v \in V_{\mathrm{reg}}).
+\]
+Let $\tilde{\pi}(u) := \sum_{x \in V_{\mathrm{reg}}} w(u, x) + q_{\mathrm{out}}(u)$, assume $P_F := \sum_{u \in V_{\mathrm{reg}}} \tilde{\pi}(u) f(u) > 0$, and let $\Phi_\star \in [0, 1]$ satisfy the directed conductance bound
+\[
+\Phi_\star \sum_{u \in W} \tilde{\pi}(u) \,\le\, \sum_{u \in W}\sum_{v \in W^c} w(u, v) + \sum_{u \in W} q_{\mathrm{out}}(u) \qquad (\forall \emptyset \neq W \subseteq V_{\mathrm{reg}}).
+\]
+Setting $Q_F := \sum_{u \in V_{\mathrm{reg}}} q_{\mathrm{out}}(u) f(u)$ and $R_\nu := Q_F / P_F$, we have
+\begin{equation}
+\label{eq:directed-cheeger}
+\sum_{\substack{u, v \in V_{\mathrm{reg}} \\ f(v) < f(u)}} w(u, v)\,\frac{(f(u) - f(v))^2}{2 f(u)} \,\le\, Q_F
+\qquad\text{and}\qquad
+\frac{1}{4}\Phi_\star^2 \,\le\, R_\nu.
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{Step 1 (Cut-level inequality).} For any $t \ge 0$, set $W_t := \{u \in V_{\mathrm{reg}} : f(u) > t\}$. Summing the stationarity identity over $v \in W_t$ and canceling the internal sum over $W_t \times W_t$ yields the exact boundary balance
+\[
+\sum_{u \in W_t}\sum_{v \in W_t^c} w(u, v) f(u) \,=\, \sum_{u \in W_t^c}\sum_{v \in W_t} w(u, v) f(u).
+\]
+Since $f(u) \le t$ for every $u \in W_t^c$ and $w(u, v) \ge 0$, the right-hand side is at most $t \sum_{u \in W_t^c}\sum_{v \in W_t} w(u, v)$. Subtracting $t \sum_{u \in W_t}\sum_{v \in W_t^c} w(u, v)$ and applying the cut-flux hypothesis to $W_t$ yields
+\begin{equation}
+\label{eq:cut-level-bound}
+\sum_{u \in W_t}\sum_{v \in W_t^c} w(u, v)\bigl(f(u) - t\bigr) \,\le\, t \sum_{u \in W_t} q_{\mathrm{out}}(u).
+\end{equation}
+
+\emph{Step 2 (Discrete level-set integration).} Order the distinct values of $f$ on $V_{\mathrm{reg}}$ as $0 < c_0 < c_1 < \dots < c_r$. For any threshold $a > 0$, define
+\begin{align*}
+\mathcal{Q}(a) &\;:=\; \sum_{\substack{u, v \\ f(u) > a,\, f(v) < f(u)}} w(u, v)\,\frac{(f(u) - \max(a, f(v)))^2}{2 f(u)}, \\
+\mathcal{L}(a) &\;:=\; \sum_{\substack{u, v \\ f(u) > a,\, f(v) < f(u)}} w(u, v)\bigl(f(u) - \max(a, f(v))\bigr).
+\end{align*}
+Consider any consecutive interval $(a, b) = (c_k, c_{k+1})$ containing no values of $f$, and set $t := (a + b)/2$. Then $W_t = \{u : f(u) \ge b\}$ and $W_t^c = \{v : f(v) \le a\}$. For any $(u, v)$ with $f(u) \ge b$ and $f(v) \le a$, we have $f(u) \ge b > t$ and $\max(a, f(v)) = a$, $\max(b, f(v)) = b$, so
+\[
+\frac{(f(u) - a)^2 - (f(u) - b)^2}{2 f(u)} \,=\, (b - a)\,\frac{f(u) - t}{f(u)} \,\le\, \frac{b - a}{t}\bigl(f(u) - t\bigr),
+\]
+while for all other pairs the $(a)$- and $(b)$-terms coincide (or both vanish when $f(u) = b$, where the left-hand side equals $(b - a)^2/(2b) = (b-a)(b-t)/b \le \frac{b-a}{t}(b-t)$). Summing over $(u, v)$ and applying \eqref{eq:cut-level-bound} at $t = (a+b)/2$ cancels $t$ and gives
+\[
+\mathcal{Q}(a) - \mathcal{Q}(b) \,\le\, \frac{b - a}{t} \sum_{u \in W_t}\sum_{v \in W_t^c} w(u, v)(f(u) - t) \,\le\, (b - a)\sum_{u \in W_t} q_{\mathrm{out}}(u).
+\]
+Telescoping from $a = c_0 = \min f$ up to $c_r = \max f$ (where $\mathcal{Q}(c_r) = 0$) and noting that $\sum_{k=0}^{r-1} (c_{k+1} - c_k)\sum_{f(u) \ge c_{k+1}} q_{\mathrm{out}}(u) = \sum_{u} q_{\mathrm{out}}(u)(f(u) - c_0) \le Q_F$ proves the first inequality in \eqref{eq:directed-cheeger}.
+
+For the linear functional $\mathcal{L}$, the same consecutive gap $(a, b)$ gives the exact identity
+\[
+\mathcal{L}(a) - \mathcal{L}(b) \,=\, (b - a)\sum_{u \in W_t}\sum_{v \in W_t^c} w(u, v).
+\]
+Multiplying the conductance bound for $W_t$ by $(b - a)$ and telescoping from $c_0$ to $c_r$ gives
+\[
+\Phi_\star \sum_{u \in V_{\mathrm{reg}}} \tilde{\pi}(u)(f(u) - c_0) \,\le\, E_{\mathrm{var}} + \sum_{u \in V_{\mathrm{reg}}} q_{\mathrm{out}}(u)(f(u) - c_0),
+\]
+where $E_{\mathrm{var}} := \mathcal{L}(c_0) = \sum_{f(v) < f(u)} w(u, v)(f(u) - f(v))$. Adding the conductance inequality for $W = V_{\mathrm{reg}}$ multiplied by $c_0$, namely $\Phi_\star c_0 \sum_u \tilde{\pi}(u) \le c_0 \sum_u q_{\mathrm{out}}(u)$, yields
+\begin{equation}
+\label{eq:cheeger-cond-int}
+\Phi_\star P_F \,\le\, E_{\mathrm{var}} + Q_F.
+\end{equation}
+
+\emph{Step 3 (Cauchy--Schwarz completion).} Applying the Cauchy--Schwarz inequality to $E_{\mathrm{var}} = \sum_{f(v) < f(u)} \sqrt{w(u, v) f(u)} \cdot \sqrt{w(u, v)(f(u) - f(v))^2 / f(u)}$ gives
+\[
+E_{\mathrm{var}}^2 \,\le\, \Bigl(\sum_{u, v} w(u, v) f(u)\Bigr)\Bigl(\sum_{f(v) < f(u)} w(u, v)\frac{(f(u) - f(v))^2}{f(u)}\Bigr) \,\le\, P_F \cdot (2 Q_F),
+\]
+using $\sum_v w(u, v) \le \tilde{\pi}(u)$ and the first inequality of \eqref{eq:directed-cheeger}. Suppose for contradiction that $R_\nu = Q_F/P_F < \frac{1}{4}\Phi_\star^2$. Since $\Phi_\star \in [0, 1]$, we have $Q_F < \frac{1}{4}\Phi_\star^2 P_F \le \frac{1}{4}\Phi_\star P_F$, so \eqref{eq:cheeger-cond-int} forces $E_{\mathrm{var}} > \frac{3}{4}\Phi_\star P_F$. Squaring gives
+\[
+E_{\mathrm{var}}^2 \;>\; \frac{9}{16}\Phi_\star^2 P_F^2 \;>\; \frac{1}{2}\Phi_\star^2 P_F^2 \;>\; 2 P_F Q_F \,\ge\, E_{\mathrm{var}}^2,
+\]
+a contradiction. Thus $\frac{1}{4}\Phi_\star^2 \le R_\nu$.
+\end{proof}
+% --- END sections/sec02_supply_graph.tex ---
+% --- BEGIN sections/sec03_five_sixteenths.tex ---
+\section{The \texorpdfstring{$5/16$}{5/16} bound for prime divisors}
+\label{sec:five-sixteenths}
+
+A prime divisor occurring with exponent one is the only difficult case: deleting it leaves a square, and its incoming multiplicity singles out a divisor sum of that square. Below we motivate the choice of weights, prove the elementary and large-exponent estimates, and describe the finite case analysis handled by the accompanying formal proof for exponent four.
+
+\subsection{The Diophantine input and the two bounds}
+Write $\rad(n)$ for the product of the distinct prime divisors of $n$.
+
+\begin{definition}
+\label{def:abc1001}
+We say that \leancode{ABC1001} holds at a positive integer constant $C \ge 1$ if for all coprime positive integers $a, b$ with $c = a + b$,
+\begin{equation}
+\label{eq:abc1001}
+c^{1000} \,\le\, C \cdot \rad(abc)^{1001}.
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Specialization of \texttt{openai/math} \leancode{explicit\_abc\_bound}]
+\label{prop:oai-abc-specialization}
+Let $\mathrm{cutoff} : \RR \to \NN$ be a function with $\mathrm{cutoff}(\delta) > 0$ for all $\delta > 0$ such that for every $\delta > 0$ and all coprime positive integers $a, b$ with $c = a + b$,
+\begin{equation}
+\label{eq:oai-explicit-abc}
+c \,\le\, \mathrm{cutoff}(\delta) \cdot \rad(abc)^{1+\delta}.
+\end{equation}
+(In \texttt{openai/math}~\cite{OpenAIMathABC2026}, \leancode{OAI.NumberTheory.ABC.Effective.explicit\_abc\_bound} establishes \eqref{eq:oai-explicit-abc} with its positive integer cutoff.)
+Then \leancode{ABC1001} holds at the explicit positive integer constant $C = \mathrm{cutoff}(1/1000)^{1000}$.
+\end{proposition}
+\begin{proof}
+Set $\delta = 1/1000 > 0$ in \eqref{eq:oai-explicit-abc}. Raising both sides of the nonnegative real inequality $c \le \mathrm{cutoff}(1/1000) \cdot \rad(abc)^{1001/1000}$ to the $1000$-th power gives
+\[
+c^{1000} \,\le\, \mathrm{cutoff}(1/1000)^{1000} \cdot \bigl(\rad(abc)^{1001/1000}\bigr)^{1000} \,=\, \mathrm{cutoff}(1/1000)^{1000} \cdot \rad(abc)^{1001}.
+\]
+Since both sides are natural numbers, the inequality holds in $\NN$.
+\end{proof}
+
+\begin{theorem}[Prime-multiplier transfer]
+\label{thm:prime-multiplier-transfer}
+Assume \leancode{ABC1001} holds at $C \ge 1$. Let $m$ be a positive odd square, $P$ an odd prime, and $U, D \in \ZZ_{>0}$ with $U < P$ satisfying the prime-multiplier balance
+\begin{equation}
+\label{eq:multiplier-balance}
+U m P \,=\, D (P + 1)\,\sigma(m).
+\end{equation}
+Then
+\begin{equation}
+\label{eq:prime-multiplier-transfer}
+P^{16} \,\le\, K_{\mathrm{tr}}(C) \cdot (m P U^2)^5,
+\end{equation}
+where $K_{\mathrm{tr}}(C) := 64\,K_{\mathrm{sup}}(C)$ is an explicit positive integer polynomial in $C$ given in \eqref{eq:prime-supplier-const} below.
+\end{theorem}
+\begin{theorem}[The $5/16$ Prime-Divisor Bound for Odd Perfect Numbers]
+\label{thm:five-sixteenths}
+Assume \leancode{ABC1001} holds at $C \ge 1$ (in particular, under \leancode{OAI.NumberTheory.ABC.Effective.explicit\_abc\_bound}~\cite{OpenAIMathABC2026} with $C = \mathrm{cutoff}(1/1000)^{1000}$). Set
+\[
+K(C) \;:=\; 256 + 4^5 \cdot K_{\mathrm{tr}}(C) \,=\, 256 + 65{,}536\, K_{\mathrm{sup}}(C).
+\]
+Then every odd perfect number $N$ and every prime divisor $P \mid N$ satisfy
+\begin{equation}
+\label{eq:five-sixteenths-sec3}
+P^{16} \,\le\, K(C) \cdot N^5, \qquad\text{hence}\qquad P \,\le\, K(C)^{1/16} N^{5/16}.
+\end{equation}
+\end{theorem}
+\subsection{Reduction to the multiplier inequality}
+\label{subsec:opn-to-transfer}
+
+We first show how Theorem~\ref{thm:five-sixteenths} follows immediately from Theorem~\ref{thm:prime-multiplier-transfer} together with an elementary unconditional bound for primes dividing $N$ to a higher power.
+
+\begin{lemma}[Unconditional Fourth-Power Bound for Higher-Multiplicity Primes]
+\label{lem:internal-fourth}
+Let $N$ be an odd perfect number and $P \mid N$ a prime with $v_P(N) \ge 2$. Then $P^4 \le N$, and in particular $P^{16} \le N^4 \le 256 N^5$.
+\end{lemma}
+\begin{proof}
+Let $j := v_P(N) \ge 2$. By Euler's theorem (Theorem~\ref{thm:euler-parity}), either $j$ is even or $j \equiv 1 \pmod{4}$; in particular $j \neq 3$, so either $j = 2$ or $j \ge 4$.
+\begin{itemize}
+\item If $j \ge 4$, then $P^4 \mid P^j \mid N$, so $P^4 \le N$.
+\item If $j = 2$, then $P$ is a regular prime with $P^2 \parallel N$ and $S_P = \sigma(P^2) = P^2 + P + 1$ is odd. By Lemma~\ref{lem:prime-power-basics}(a), $\gcd(P^2, S_P) = 1$. Since $S_P \mid \sigma(N) = 2N$ and $S_P$ is odd, we have $S_P \mid N$, whence $P^2(P^2 + P + 1) \mid N$. Thus $P^4 < P^2(P^2 + P + 1) \le N$.
+\end{itemize}
+In both cases $P^4 \le N$, so $P^{16} \le N^4 \le 256 N^5$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:five-sixteenths} assuming Theorem~\ref{thm:prime-multiplier-transfer}]
+Let $N$ be an odd perfect number and $P \mid N$ a prime. If $v_P(N) \ge 2$, Lemma~\ref{lem:internal-fourth} gives $P^{16} \le 256 N^5 \le K(C) N^5$. Suppose therefore that $v_P(N) = 1$. By Theorem~\ref{thm:euler-parity}, $P = Q$ must be the Euler prime of $N$ with $\alpha = 1$, so $P \equiv 1 \pmod{4}$ (hence $P \ge 5 > 2$) and $N = P m$, where $m$ is a positive odd square coprime to $P$. By multiplicativity of $\sigma$,
+\[
+2 m P \,=\, 2N \,=\, \sigma(N) \,=\, \sigma(P)\,\sigma(m) \,=\, (P + 1)\,\sigma(m).
+\]
+This is precisely \eqref{eq:multiplier-balance} with $U = 2$, $D = 1$, and $U = 2 < 5 \le P$. Applying Theorem~\ref{thm:prime-multiplier-transfer} yields
+\[
+P^{16} \,\le\, K_{\mathrm{tr}}(C) \cdot (m P \cdot 2^2)^5 \,=\, 4^5 K_{\mathrm{tr}}(C) \cdot N^5 \,\le\, K(C) \cdot N^5. \qedhere
+\]
+\end{proof}
+
+\subsection{The row supplying the prime and the power identity}
+\label{subsec:canonical-supplier}
+
+We now turn to the proof of Theorem~\ref{thm:prime-multiplier-transfer}. Assume $m > 0$ is an odd square, $P$ is an odd prime, $U, D > 0$, $U < P$, and $U m P = D (P + 1)\sigma(m)$.
+
+\begin{lemma}[Existence of a Regular Supplier and Canonical Reduction]
+\label{lem:canonical-supplier}
+Under the hypotheses of Theorem~\ref{thm:prime-multiplier-transfer}:
+\begin{enumerate}[label=(\alph*)]
+\item There exist an odd prime $p \mid m$, an even integer $a = v_p(m) \ge 2$, an odd square $A$ with $\gcd(p, A) = 1$ and $m = p^a A$, and a positive integer $d$ such that $\sigma(p^a) = d P$.
+\item Let $t := v_p(P + 1)$ and write $P + 1 = p^t L$ with $p \nmid L$. Then $t \le a$, the integer
+\[
+e \;:=\; \frac{D\,\sigma(A)}{p^{a - t}}
+\]
+is a positive integer (i.e., $p^{a-t} \mid D \sigma(A)$), and we have the exact canonical balance
+\begin{equation}
+\label{eq:canonical-balance}
+U A \,=\, e d L.
+\end{equation}
+\item Defining the reduced weight $Y := U e d^2$ and global weight $W := m P U^2$, we have
+\begin{equation}
+\label{eq:reduced-weight-comp}
+Y P^3 \,\le\, 2 W p^t.
+\end{equation}
+Consequently, if $p^a (p^t)^5 \le K_{\mathrm{sup}} Y^5$ for some positive integer $K_{\mathrm{sup}}$, then $P^{16} \le 64 K_{\mathrm{sup}} W^5$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $\sigma(m) \ge m$ and $P + 1 > P$, the balance $U m P = D (P + 1) \sigma(m) > D P m$ implies $D < U < P$, so $P \nmid D$. Since also $\gcd(P, P+1) = 1$, divisibility $P \mid U m P = D(P+1)\sigma(m)$ forces $P \mid \sigma(m)$. Because $\sigma(m) = \prod_{q \in \calP(m)} \sigma(q^{v_q(m)})$ and $P$ is prime, $P$ divides $\sigma(p^a)$ for some $p \in \calP(m)$ with $a = v_p(m)$. Since $m$ is an odd square, $p \ge 3$ and $a \ge 2$ is even, and writing $m = p^a A$ gives $\gcd(p, A) = 1$ with $A$ an odd square and $\sigma(p^a) = d P$ for some $d \ge 1$.
+
+(b) Substituting $m = p^a A$ and $\sigma(m) = \sigma(p^a)\sigma(A) = d P \sigma(A)$ into \eqref{eq:multiplier-balance} and canceling $P$ gives
+\begin{equation}
+\label{eq:canceled-P}
+U p^a A \,=\, D (P + 1)\, d\,\sigma(A).
+\end{equation}
+First, we prove $t \le a$. Suppose for contradiction that $t \ge a + 1$, so $p^{a+1} \mid (P + 1)$. Since $(p - 1) d P + 1 = p^{a+1}$, reducing modulo $p^{a+1}$ gives $(p - 1) d \equiv 1 \pmod{p^{a+1}}$. Because $p \ge 3$ is odd, $(p - 1)d$ is even whereas $p^{a+1}$ is odd, so $(p - 1)d \neq 1$; hence $(p - 1)d \ge p^{a+1} + 1$. On the other hand, $(p - 1) d P = p^{a+1} - 1$ with $P \ge 2$ implies $(p - 1)d < p^{a+1}$, a contradiction. Therefore $t \le a$.
+
+Now substituting $P + 1 = p^t L$ into \eqref{eq:canceled-P} and canceling $p^t$ gives $U p^{a-t} A = D L d \sigma(A)$. Since $p \nmid L$ (by definition of $t$) and $p \nmid d$ (as $d \mid \sigma(p^a)$ and $\gcd(p, \sigma(p^a)) = 1$ by Lemma~\ref{lem:prime-power-basics}(a)), we have $\gcd(p^{a-t}, d L) = 1$, forcing $p^{a-t} \mid D \sigma(A)$. Setting $e := D \sigma(A) / p^{a-t} \ge 1$ yields $U A = e d L$.
+
+(c) By Lemma~\ref{lem:prime-power-basics}(b), $d P = \sigma(p^a) < \frac{3}{2} p^a \le 2 p^a$. Using $m = p^a A$, $U A = e d L$, and $p^t L = P + 1$, we compute
+\begin{align*}
+Y P^3 \,=\, (U e d^2) P^3 \,=\, (d P)(U e d P^2)
+&\,\le\, 2 p^a \cdot U e d P^2 \,\le\, 2 p^a P U e d (P + 1) \\
+&\,=\, 2 p^a P U (e d L) p^t
+\,=\, 2 p^a P U (U A) p^t
+\,=\, 2 W p^t,
+\end{align*}
+which is \eqref{eq:reduced-weight-comp}. Finally, suppose $p^a (p^t)^5 \le K_{\mathrm{sup}} Y^5$. Since $P \le d P \le 2 p^a$, we have $P (p^t)^5 \le 2 K_{\mathrm{sup}} Y^5$. Multiplying by $P^{15}$ and applying \eqref{eq:reduced-weight-comp} yields
+\[
+(p^t)^5 P^{16} \,=\, P^{15}\bigl(P (p^t)^5\bigr) \,\le\, 2 K_{\mathrm{sup}} (Y P^3)^5 \,\le\, 2 K_{\mathrm{sup}} (2 W p^t)^5 \,=\, 64 K_{\mathrm{sup}} W^5 (p^t)^5.
+\]
+Canceling $(p^t)^5 > 0$ gives $P^{16} \le 64 K_{\mathrm{sup}} W^5$.
+\end{proof}
+
+\subsection{Five cases for the local bound}
+\label{subsec:five-branches}
+
+By Lemma~\ref{lem:canonical-supplier}(c), Theorem~\ref{thm:prime-multiplier-transfer} reduces entirely to proving the local supplier inequality
+\begin{equation}
+\label{eq:supplier-power-target}
+p^a (p^t)^5 \,\le\, K_{\mathrm{sup}}(C) \cdot Y^5, \qquad Y \,=\, U e d^2,
+\end{equation}
+with the explicit constant
+\begin{equation}
+\label{eq:prime-supplier-const}
+K_{\mathrm{sup}}(C) \;:=\; \bigl(C^2 \cdot 3^{1001}\bigr)^5 + 1024 + K_{\mathrm{quad}} + K_{\mathrm{quart}}(C) + 1,
+\end{equation}
+where $K_{\mathrm{quad}} := 36 + 72^2 + (3^5 \cdot 36 \cdot 2^{10})^5$ is unconditional and $K_{\mathrm{quart}}(C)$ is explicit in $C$. We partition all admissible tuples $(p, a, t, d, e, A, P, U, D)$ into five exhaustive branches.
+
+\subsubsection*{Large exponents}
+
+\begin{proposition}\label{prop:v79-branch1}
+For $a\ge6$, the inequality \eqref{eq:supplier-power-target} holds with the first summand of \eqref{eq:prime-supplier-const} alone.
+\end{proposition}
+\begin{proof}
+Set $b=((p-1)d-1)/p^t$ and $T=(p-1)dL$. Expanding $(p-1)dP=p^{a+1}-1$ using $P+1=p^t L$ gives
+\[
+                 p^{a+1-t}+b=T .
+\]
+Because $p^t\mid P+1$, $(p-1)d\equiv 1\pmod{p^t}$, so $b$ is an integer; since $p\ge3$ and $d\ge1$, $b$ is positive. Moreover, $T$ is coprime to $p$ and $a+1-t\ge1$, so the two summands $p^{a+1-t}$ and $b$ are coprime.
+
+The key observation is to group $dL$ together. For each prime $q$, write $i=v_q(dL)$, $j=v_q(e)$, and $k=v_q(U)$. Since $edL=UA$ and $A$ is a square, $i+j+k$ is even; hence whenever $i>0$, we have $i+j+k\ge2$. Consequently $\rad(dL)^2\mid UedL$. Together with $b\le pd/p^t$, this yields
+\begin{align*}
+ \rad(p^{a+1-t}bT)^2
+ &\le p^2 b^2(p-1)^2 UedL\\
+ &= p^2b^2(p-1)UeT
+ \le p^5 YT/p^{2t}.
+\end{align*}
+Squaring \eqref{eq:abc1001} and dividing by $T^{1001}$ gives
+\[
+ p^{999(a+1-t)+2002t}\le T^{999}p^{2002t}
+ \le C^2p^{5005}Y^{1001}.
+\]
+After canceling $p^{5005}$, the exponent of $p$ on the left is $999a+1003t-4006$. Comparing its fifth power with $(p^{a+5t})^{1001}$ leaves the margin
+\[
+ 5(999a+1003t-4006)-1001(a+5t)
+       =3994a+10t-20030>0 ,
+\]
+since $a\ge6$. Thus $(p^{a+5t})^{1001}\le C^{10}(Y^5)^{1001}$, and taking $1001$-st roots and enlarging the constant completes the proof.
+\end{proof}
+
+\subsubsection*{Positive valuation at small exponents}
+
+\begin{proposition}[Positive-Valuation Branch]
+\label{prop:v79-branch2}
+If $a \in \{2, 4\}$ and $t = v_p(P + 1) \ge 1$, then unconditionally
+\[
+p^t \,\le\, 2d \qquad\text{and}\qquad p^a (p^t)^5 \,\le\, 1024 Y^5.
+\]
+\end{proposition}
+\begin{proof}
+Set $S := \sum_{i=0}^{t-1} p^i$, so $(p-1)S + 1 = p^t$. From $(p-1)d P + 1 = p^{a+1}$ and $P + 1 = p^t L$ (with $t \le a$), we compute in $\ZZ$:
+\[
+(p - 1)(d + S) \,=\, (p - 1)d(P + 1) - \bigl((p - 1)d P + 1\bigr) + \bigl((p - 1)S + 1\bigr)
+\,=\, p^t\bigl((p - 1)d L - p^{a+1-t} + 1\bigr).
+\]
+Hence $p^t \mid (p - 1)(d + S)$. Since $\gcd(p, p-1) = 1$, we get $p^t \mid (d + S)$, and because $d + S > 0$, this forces $p^t \le d + S$. Since $p \ge 3$, we have $2S \le (p-1)S = p^t - 1 < p^t$, so $S < p^t/2$, which yields $p^t \le d + S \implies p^t < 2d$ (hence $p^t \le 2d$).
+
+Now since $a \le 4$ and $t \ge 1$, we have $a + 5t \le 4t + 5t = 9t < 10t$, so
+\[
+p^a (p^t)^5 \,=\, p^{a + 5t} \,\le\, p^{10t} \,=\, (p^t)^{10} \,\le\, (2d)^{10} \,=\, 1024 (d^2)^5 \,\le\, 1024 (U e d^2)^5 \,=\, 1024 Y^5. \qedhere
+\]
+\end{proof}
+
+\subsubsection*{Two elementary exceptions}
+
+\begin{proposition}[Small-Exception Branch]
+\label{prop:v79-branch3}
+If $a \in \{2, 4\}$, $t = 0$, and either $p \mid U D$ or $P < p$, then unconditionally $p^a \le Y^5$.
+\end{proposition}
+\begin{proof}
+As noted in the proof of Lemma~\ref{lem:canonical-supplier}(a), $\sigma(m) \ge m$ and $P + 1 > P$ in $U m P = D (P+1)\sigma(m)$ force $D < U$.
+\begin{itemize}
+\item If $p \mid UD$, then $p \mid U$ or $p \mid D$, so in either case $p \le \max(U, D) = U \le U e d^2 = Y$. Hence $p^a \le p^4 \le Y^4 \le Y^5$.
+\item If $P < p$, then $p^2 \le p^a \le \sigma(p^a) = d P < d p$ forces $p \le d$. Hence $p^a \le p^4 \le d^4 = (d^2)^2 \le Y^2 \le Y^5$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsubsection*{The remaining two cases}
+
+Suppose $t=0$, $p\nmid UD$ and $P\ge p$. Let $\mathcal T$ consist of those $r\mid A$ prime for which $p\mid \sigma(r^{v_r(A)})$. Write
+\[
+ R=\prod_{\substack{r\mid A,\ r\notin\mathcal T\\r\ {\rm prime}}}r^{v_r(A)},\quad
+ \sigma(r^{v_r(A)})=h_r p^{k_r}\ (r\in\mathcal T),\quad
+ M=\prod_{r\in\mathcal T}h_r .
+\]
+By \eqref{eq:canceled-P}, $\sum k_r=a$, $e=D\sigma(R)M$. Set $W_0=UD\sigma(R)$, so $Ue=W_0M$.
+
+\begin{lemma}[A small supplier or a small base]\label{lem:small-supplier}
+Either $p\le6W_0$ or some $r\in\mathcal T$ satisfies $r\le6W_0$.
+\end{lemma}
+\begin{proof}
+The balance $U m P = D(P+1)\sigma(m)$ rearranges to
+\[
+ \frac{D\sigma(R)}{UR}=\frac{P}{P+1}\cdot\frac{1}{I(p^a)}
+                   \prod_{r\in\mathcal T}\frac{1}{I(r^{v_r(A)})}<1.
+\]
+By integrality, the gap $1 - D\sigma(R)/(UR)$ is at least $1/(UR)$. On the other hand, using $I(q^c) < q/(q-1)$ and the inequality $1-\prod(1-x_i)\le\sum x_i$ for $0\le x_i\le1$, the same gap is at most $1/P+1/p+\sum_{r\in\mathcal T}1/r$. Since $|\mathcal T|\le a\le4$ (so at most six reciprocals appear) and $UR\le W_0$, at least one of $p$ or some $r\in\mathcal T$ must be at most $6W_0$.
+\end{proof}
+
+\begin{proposition}[Quadratic supplier]\label{prop:v79-branch4}
+If $a=2$ in the remaining cases, then $p^2\le K_{\rm quad}Y^5$.
+\end{proposition}
+\begin{proof}
+In the first alternative of Lemma~\ref{lem:small-supplier}, $p^2\le36W_0^2\le36Y^2$. Otherwise choose the indicated $r\in\mathcal T$ and abbreviate $v=v_r(A)$, $h=h_r$, and $k=k_r$. If $v=2$, then $p\le\sigma(r^2)<2r^2\le72W_0^2\le72Y^2$. Suppose now that $v\ge4$. Since $rh\le6W_0M=6Ue$, we have
+\[
+             r^5\le rhp^k\le6Uep^k .
+\]
+We claim that $p^k\le3er^2(1+d)^k$. Set $F=1+d$, $H=(1-r)h$, and $E=e/h$. The geometric sum identity $\sigma(r^v)=(r^{v+1}-1)/(r-1)=h p^k$ gives $Hp^k\equiv1\pmod{r^v}$. Moreover, $r^v\mid E(p^2+p+F)$, because $UA=ed(P+1)$ and $r\nmid h$. For $k=1$, multiply this divisibility by $H^2$; for $k=2$, multiply first by $p^2-p+F$ and then by $H^2$. Using $Hp^k\equiv 1\pmod{r^v}$, we deduce that $r^v$ divides $E$ times
+\[
+             1+H+FH^2 \quad\text{or}\quad (1+FH)^2-H,
+\]
+respectively. Since $H\le-2$, both integers are positive and bounded above by $2F^k r^2h^2$. Hence $hp^k=\sigma(r^v)<3r^v/2\le3EF^k r^2h^2$, establishing the claim. Raising this inequality to the fifth power and applying $r^5\le6Uep^k$ twice yields
+\[
+ p^3\le p^{3k}\le3^5\cdot36\,U^2 e^7 (1+d)^{5k}
+        \le (3^5\cdot36\cdot2^{10})Y^7 .
+\]
+Raising both sides to the fifth power, using $p^{14}\le p^{15}$, and taking seventh roots gives the stated bound with room to spare in the constant.
+\end{proof}
+
+\begin{proposition}[Quartic supplier, computer-assisted]\label{prop:v79-branch5}
+In the remaining case $a=4$, \eqref{eq:abc1001} implies
+$p^4\le K_{\rm quart}(C)Y^5$, where $K_{\rm quart}$ is the function
+\code{quarticSupplierConstant} in the multiplier module.
+\end{proposition}
+\begin{proof}
+We invoke the formal proof of \code{original\_quartic\_supplier\_bound} in the namespace \code{MultiplierTransferGlobal}. Its integer arguments, in order, are $C,m,P,U,D,p,A,d$. Its hypotheses---namely \eqref{eq:abc1001}, primality of $p$, $p\ge3$, $P\ne0$, positivity and squareness of $A$, positivity of $U,D,d$, coprimality of $p$ and $A$, $m=p^4A$, $\sigma(p^4)=dP$, \eqref{eq:multiplier-balance}, $t=0$, $p\nmid UD$, oddness of $A$, and $p\le P$---have all been established above. The quotient appearing in its conclusion is the integer $D\sigma(A)/p^4=e$.
+
+The formal proof proceeds via the following case split, which locates the larger polynomial and radical bounds in the source. Write $J=\sum_{r\in\mathcal T,\,v_r(A)>2} k_r$.
+\begin{enumerate}[label=\arabic*.]
+\item If $J\ge2$, apply \code{original\_multiple\_higher\_bound}; otherwise $J\le1$.
+\item If no $q\in\mathcal T$ of exponent two divides $e$, apply \code{original\_no\_square\_divisor\_bound} (using $p^4\le16Y^5$ when $p\le2e$).
+\item Otherwise there is a unique such prime $q$, and it satisfies $k_q=1$ by \code{unique\_square\_divisor\_data}: indeed, $p\mid q^2+q+1<2q^2$ implies $q>\sqrt{p/2}$, so two such primes dividing $e$ (or $p^2\mid q^2+q+1$) would contradict $2e<p$.
+\item Finally, distinguish $q\mid M$ from $q\nmid M$. In the first subcase, the proof combines \code{original\_product\_square\_weight}, the supplier gap, and \code{product\_case\_fifths}; in the second, it invokes \code{original\_residual\_square\_bound}. This distinction is needed because $q$ may divide the cofactor of a different supplier.
+\end{enumerate}
+The machine proof establishes the bounds in every subcase and sums the nonnegative constants defining $K_{\rm quart}$. Appendix~\ref{app:lean} describes the verification procedure.
+\end{proof}
+
+\begin{proof}[Completion of the transfer theorem]
+Together, the five cases establish \eqref{eq:supplier-power-target} for the constant $K_{\mathrm{sup}}(C)$ defined in \eqref{eq:prime-supplier-const}. Lemma~\ref{lem:canonical-supplier}(c) then yields \eqref{eq:prime-multiplier-transfer}, and the specialization proved earlier completes the proof of Theorem~\ref{thm:five-sixteenths}.
+\end{proof}
+% --- END sections/sec03_five_sixteenths.tex ---
+% --- BEGIN sections/sec04_recip_pade.tex ---
+\section{Local restrictions on paths}\label{sec:recip-pade}
+
+For each regular vertex $p$, write $n_p=a_p+1$, so that $S_p=G_{n_p}(p)$ where $G_n(X)=1+X+\cdots+X^{n-1}$. We first establish two global restrictions on directed paths in $G(N)$, and then record local congruences that obstruct specific configurations.
+
+\subsection{Squares and orientations}
+\begin{lemma}[Exclusion of Pure Even-Power Rows]
+\label{lem:ljunggren-exclusion}
+Let $p$ and $y$ be odd primes and $a_p, a_y \in 2\ZZ_{>0}$ be positive even integers. The equation $\sigma(p^{a_p}) = y^{a_y}$ has the unique solution $(p, a_p, y, a_y) = (3, 4, 11, 2)$, namely $\sigma(3^4) = 121 = 11^2$. Moreover, in any odd perfect number $N$, if $3^4 \parallel N$ and $11^2 \parallel N$, then $S_{11} = \sigma(11^2) = 133 = 7 \cdot 19$ has at least two distinct prime factors, so $11$ has out-degree at least~$2$ in $G(N)$.
+\end{lemma}
+
+\begin{proof}
+Put $n=a_p+1$ and $z=y^{a_y/2}$. Then $(p^n-1)/(p-1)=z^2$.
+By Ljunggren's theorem~\cite{Ljunggren1943}, also stated in
+\cite[Theorem NL(i)]{NL}, the only solutions to
+$(x^n-1)/(x-1)=z^2$ with $x,z>1$ and $n\ge3$ are
+$(x,n,z)=(3,5,11)$ and $(7,4,20)$. Since $n = a_p + 1$ is odd, only $(p, a_p, y^{a_y/2}) = (3, 4, 11)$ occurs, forcing $y = 11$ and $a_y = 2$. Finally, $\sigma(11^2) = 1 + 11 + 121 = 133 = 7 \cdot 19$, so $7, 19 \mid N$ and $11$ has outgoing arrows to both $7$ and $19$.
+\end{proof}
+\begin{lemma}[Strong-Connectivity Monotonicity on Degree-$2$ Paths]
+\label{lem:oneway-monotone}
+Let $v_0, v_1, \dots, v_{m+1}$ be a path in $G_{\mathrm{undir}}(N)$ whose interior vertices $v_1, \dots, v_m$ all have degree~$2$ in $G_{\mathrm{undir}}(N)$. Classify each edge $\{v_i, v_{i+1}\}$ ($0 \le i \le m$) as \emph{forward} ($v_i \to v_{i+1}$ only), \emph{backward} ($v_{i+1} \to v_i$ only), or \emph{reciprocal} (both arrows present).
+\begin{enumerate}[label=(\alph*)]
+\item The path cannot contain both a forward-only edge and a backward-only edge. Thus all one-way arrows along the path share a common orientation.
+\item If the endpoint $v_0$ has degree~$1$ in $G_{\mathrm{undir}}(N)$, then every edge $\{v_i, v_{i+1}\}$ ($0 \le i \le m$) must be reciprocal.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Suppose for contradiction that $\{v_i, v_{i+1}\}$ is forward-only and $\{v_j, v_{j+1}\}$ is backward-only ($0 \le i, j \le m$, $i \neq j$).
+\begin{itemize}
+\item If $i < j$, consider the interior block $W := \{v_{i+1}, \dots, v_j\} \subsetneq V$. Because every vertex in $W$ has degree~$2$ in $G_{\mathrm{undir}}(N)$, the only edges crossing between $W$ and $W^c$ are $\{v_i, v_{i+1}\}$ (which enters $W$ only) and $\{v_j, v_{j+1}\}$ (which also enters $W$ only). Hence $E_{\mathrm{out}}(W) = 0$, contradicting Theorem~\ref{thm:bscc}.
+\item If $j < i$, consider $W := \{v_{j+1}, \dots, v_i\} \subsetneq V$. The only crossing edges are $\{v_j, v_{j+1}\}$ and $\{v_i, v_{i+1}\}$, both leaving $W$ only, giving $E_{\mathrm{in}}(W) = 0$, again contradicting Theorem~\ref{thm:bscc}.
+\end{itemize}
+(b) If $\deg(v_0) = 1$, then for any $0 \le b \le m$, the prefix $W_b := \{v_0, v_1, \dots, v_b\} \subsetneq V$ is connected to $W_b^c$ solely by the single edge $\{v_b, v_{b+1}\}$. By Theorem~\ref{thm:bscc}, both $E_{\mathrm{out}}(W_b) > 0$ and $E_{\mathrm{in}}(W_b) > 0$, forcing $\{v_b, v_{b+1}\}$ to be reciprocal.
+\end{proof}
+
+\subsection{A first-order test at a prime square}
+The relation $G_v(z)=vt$ arises when a row of length $v$ factors as $vt$ for a prime $t$, so that the cofactor remaining after removing $t$ equals the row length itself. Notice that the multiplicity of the outgoing neighbor does not enter the conclusion.
+
+\begin{theorem}[The single-factor case]
+\label{thm:j1-patch}
+Let $v, z, t, b, n_b, r \in \ZZ_{\ge 0}$ satisfy $v \ge 5$, $z \ge 3$, $t$ prime, and
+\begin{enumerate}[label=(\roman*)]
+\item $\displaystyle \sum_{i=0}^{v-1} z^i \,=\, v t$,
+\item $z b^r \;\equiv\; 1 + t \pmod{t^2}$,
+\item $v \mid n_b$, \quad $b^{n_b} \equiv 1 \pmod{t^2}$, \quad and \quad $t \nmid n_b$.
+\end{enumerate}
+Then no such tuple exists.
+\end{theorem}
+\begin{proof}
+First we verify $z < t$. Since $v \ge 5$ and $z \ge 3$, induction on $v - 5$ gives $v z < z^{v-1}$ (base $v = 5$: $5 z < 27 z \le z^4$ since $z^3 \ge 27$; step: $(v+1)z = v z + z < z^{v-1} + z < 3 z^{v-1} \le z^v$). Hence
+\[
+v z \;<\; z^{v-1} \;<\; \sum_{i=0}^{v-1} z^i \,=\, v t,
+\]
+so $z < t$.
+
+Write $n_b = v m$ with $m \in \ZZ_{\ge 1}$ (by (iii)). Multiplying (i) by $z - 1$ gives
+\[
+z^v \,=\, 1 + v(z - 1) t.
+\]
+Using the binomial congruence $(1 + c t)^k \equiv 1 + k c t \pmod{t^2}$ for all $c \in \ZZ$ and $k \in \ZZ_{\ge 0}$, we raise $z^v$ to the $m$-th power:
+\[
+z^{v m} \,=\, (z^v)^m \;\equiv\; 1 + v m (z - 1) t \pmod{t^2}.
+\]
+By (iii), $b^{v m} = b^{n_b} \equiv 1 \pmod{t^2}$, so $(b^{v m})^r \equiv 1 \pmod{t^2}$. Raising (ii) to the $v m$-th power therefore gives
+\[
+1 + v m (z - 1) t \;\equiv\; z^{v m} (b^{v m})^r \,=\, (z b^r)^{v m} \;\equiv\; (1 + t)^{v m} \;\equiv\; 1 + v m t \pmod{t^2}.
+\]
+Subtracting yields
+\[
+t^2 \;\big|\; v m (z - 2) t \,=\, n_b (z - 2) t,
+\]
+and dividing by $t > 0$ gives $t \mid n_b (z - 2)$. Since $t$ is prime and $t \nmid n_b$, we must have $t \mid (z - 2)$. However, $z \ge 3$ and $z < t$ imply $0 < z - 2 < t$, a contradiction.
+\end{proof}
+
+\subsection{A second congruence at the preceding prime}
+\label{subsec:lr-predecessor}
+
+A closely related first-order congruence modulo the square of a neighboring prime $w^2$ obstructs a change of orientation whenever the residual linear combination $D = b C - L$ lies strictly between $0$ and $w$.
+
+\begin{theorem}[A size test]
+\label{thm:lr-predecessor}
+Let $w$ be a prime, let $n, L, b, D \in \ZZ_{\ge 0}$, and let $Z, x, C \in \ZZ$ satisfy
+\begin{enumerate}[label=(\roman*)]
+\item $w \nmid n$ and $Z^n \equiv 1 \pmod{w^2}$;
+\item $x^L = 1 + C w$;
+\item $Z x^b \equiv 1 + w \pmod{w^2}$;
+\item $D = b C - L$ with $0 < D < w$.
+\end{enumerate}
+Then no such tuple exists.
+\end{theorem}
+\begin{proof}
+Raise (iii) to the $(n L)$-th power modulo $w^2$. On the right-hand side,
+\[
+(1 + w)^{n L} \;\equiv\; 1 + n L w \pmod{w^2}.
+\]
+On the left-hand side, writing $(Z x^b)^{n L} = (Z^n)^L (x^L)^{b n}$, we have $(Z^n)^L \equiv 1 \pmod{w^2}$ by (i) and
+\[
+(x^L)^{b n} \,=\, (1 + C w)^{b n} \;\equiv\; 1 + b n C w \pmod{w^2}
+\]
+by (ii). Equating both sides modulo $w^2$ yields
+\[
+w^2 \;\big|\; n(b C - L) w \,=\, n D w,
+\]
+whence $w \mid n D$. Since $w$ is prime and $w \nmid n$, this forces $w \mid D$, contradicting $0 < D < w$.
+\end{proof}
+
+\subsection{Polynomial identities for lifting}
+For $d\ge1$ set
+\begin{align*}
+ P_1&=(d+2)X-2d,&Q_1&=(d-2)X-2d,\\
+ P_2&=(d+1)(d+2)X^2-6d(d+1)X+6d^2,\\
+ Q_2&=(d-1)(d-2)X^2-6d(d-1)X+6d^2.
+\end{align*}
+\begin{lemma}\label{thm:pade-identities}
+For $i=1,2$ one has $X^{2i+1}\mid P_i^d-(1-X)^2Q_i^d$ in $\ZZ[X]$.
+\end{lemma}
+\begin{proof}
+For $P=P_i$ and $Q=Q_i$, consider the formal power series $F=(P/Q)^d/(1-X)^2$ over $\QQ$. Both $P$ and $Q$ have nonzero equal constant terms, so $F(0)=1$. Direct differentiation gives
+\[
+ (1-X)PQ\, F'/F=d(1-X)(P'Q-PQ')+2PQ
+ =\begin{cases}
+ 2(d^2-4) X^2 &i=1,\\
+ 2(d^2-4)(d^2-1) X^4 &i=2 .
+ \end{cases}
+\]
+Consequently $F'$ vanishes to order at least $2i$ at $X=0$, whence $F(X)-1$ vanishes to order at least $2i+1$. Clearing denominators yields the stated divisibility over $\QQ$, and hence over $\ZZ$ since $P_i,Q_i\in\ZZ[X]$. Because this is a polynomial identity in $\ZZ[X]$, it specializes to any commutative ring.
+\end{proof}
+For example, setting $X=t$ yields a congruence modulo $t^5$ in the case $i=2$. Passing from this polynomial identity to a statement about fractions modulo $t^5$ requires verifying that the denominator is a unit modulo $t$, whereas the polynomial divisibility itself needs no such hypothesis.
+% --- END sections/sec04_recip_pade.tex ---
+% --- BEGIN sections/sec05_cycle_rank.tex ---
+\section{Cycle rank and the number of reciprocal pairs}\label{sec:cycle-rank}
+
+Write $k=\omega(N)$, let $s$ denote the number of one-way arrows, and let $\rrec$ count the unordered reciprocal pairs. The underlying simple graph $G_{\mathrm{undir}}(N)$ has $s+\rrec$ edges and cycle rank
+\[
+                 c=s+\rrec-k+1 .
+\]
+We derive two structural counts. The first bounds the number of regular degree-two vertices incident to no reciprocal edge. The second bounds the number of paths remaining after suppressing degree-two vertices, and only this second bound requires an upper estimate on path lengths.
+
+\subsection{Where a leaf can attach}
+
+Let $d_y$ denote the undirected degree of $y$ in $G_{\mathrm{undir}}(N)$, set $n_y=a_y+1$, and let $t_y$ count the regular leaves adjacent to $y$. By the primitive divisor theorem of Bang and Zsigmondy~\cite{Zsigmondy1892}, each divisor $j>2$ of $n_y$ yields an odd prime dividing $S_y$ in which $y$ has multiplicative order $j$ (the exceptional base-two case does not arise since $y$ is odd). If $2\mid n_y$, then $y=Q\equiv1\pmod4$, and any odd prime divisor of $(Q+1)/2>1$ gives order two. Because distinct orders produce distinct neighbors, we have
+\begin{equation}\label{eq:tau-branch}
+                d_y\ge\tau(n_y)-1 ,
+\end{equation}
+where $\tau$ is the divisor-counting function.
+
+\begin{lemma}\label{lem:regular-leaf}
+Every regular leaf has a neighbor of degree at least three. More precisely,
+$(d_y-2)_+\ge t_y$ for every vertex $y$.
+\end{lemma}
+\begin{proof}
+Let $x$ be a regular leaf adjacent to $y$. Then $S_x=y^h$ for some $h\ge1$ and $v_x(S_y)=a_x\ge2$. Put $f=\ord_x(y)$. Because $y^h-1=S_x-1=x(1+x+\cdots+x^{a_x-1})$, we have $v_x(y^h-1)=1$; since $f\mid h$, it follows that $v_x(y^f-1)=1$. Also $x\mid S_y\mid y^{n_y}-1$, so $f\mid n_y$. If $f=1$, lifting the exponent in $S_y=(y^{n_y}-1)/(y-1)$ gives $v_x(n_y)=a_x\ge2$. If $f>1$, then $x\nmid y-1$ and $f\mid x-1$ (so $x\nmid f$), and the same calculation yields $a_x=1+v_x(n_y)$. Hence $x\mid n_y$ in both cases.
+
+When $f>1$, the coprime factors $x,f>1$ of $n_y$ give $\tau(n_y)\ge4$, so $d_y\ge3$ by \eqref{eq:tau-branch}. When $f=1$, $S_y$ has primitive prime divisors of orders $x$ and $x^2$, and $y$ is also adjacent to $x$ itself (which has order~$1$), again giving $d_y\ge3$. For $t_y\ge2$, if some leaf has $f=1$, then $x^2\mid n_y$ together with the other $t_y-1$ coprime leaf divisors gives $\tau(n_y)\ge3\cdot 2^{t_y-1}$; otherwise, taking the smallest leaf $x$, its order $f>1$ divides $x-1$ and thus has a prime factor strictly smaller than every leaf, yielding $\tau(n_y)\ge2^{t_y+1}$. In either case, \eqref{eq:tau-branch} implies $d_y\ge t_y+2$ for all $t_y\ge2$.
+\end{proof}
+
+\begin{corollary}\label{cor:no-tree-supply}
+The underlying graph satisfies $c\ge1$.
+\end{corollary}
+\begin{proof}
+Let $L$ count the regular leaves, set $e=\mathbf{1}_{d_Q=1}$, and define $H=\sum_y(d_y-2)_+$. Summing degrees gives $H=2c-2+L+e$. By Lemma~\ref{lem:regular-leaf}, $H\ge\sum_y t_y=L$, whence $2c\ge2-e\ge1$ and thus $c\ge1$.
+\end{proof}
+
+\subsection{An independent set and an incidence count}
+
+\begin{theorem}\label{thm:pure-oneway}
+Every odd perfect number satisfies
+\begin{equation}\label{eq:oneway-main}
+        k\le 5c-3+3\rrec,\qquad 6k\le5s+8\rrec+2 .
+\end{equation}
+In particular, if there are no reciprocal pairs, then $k\le5c-3$.
+\end{theorem}
+\begin{proof}
+Let $U$ be the set of regular vertices of degree two with no incident reciprocal edge. By strong connectivity (Theorem~\ref{thm:bscc}), each vertex in $U$ has one incoming and one outgoing arrow. If $p,y\in U$ and $p\to y$, then $S_p=y^{a_y}$, since the sole outgoing arrow of $p$ must supply all $a_y$ copies of $y$ via the sole incoming arrow of $y$. Lemma~\ref{lem:ljunggren-exclusion} forces $p=3$, $y=11$, and $a_y=2$, which is impossible because $S_{11}=7\cdot19$ gives $11$ out-degree at least~$2$. Thus $U$ is an independent set, and in particular $2|U|\le s$ (each vertex in $U$ accounts for two distinct one-way incidences).
+
+Let $B$ count the vertices of degree at least three, set $x=\mathbf{1}_{d_Q=2}$, and let $T$ count the regular degree-two vertices incident to at least one reciprocal edge. Then
+\[
+        |V\setminus U|=B+L+e+x+T,\qquad B\le H=2c-2+L+e.
+\]
+Every leaf is incident to a reciprocal edge (Lemma~\ref{lem:oneway-monotone}(b)). Counting incidences along reciprocal edges yields
+\[
+                 L+e+T+\underbrace{L}_{\text{branch endpoints}}\le2\rrec ;
+\]
+here the final $L$ incidences are counted separately even when multiple leaves attach to the same branch vertex, and Lemma~\ref{lem:regular-leaf} guarantees that none of these branch endpoints was counted among $L,e,T$. Using $e+x\le1$, we obtain
+\[
+ |V\setminus U|\le2c-1+2\rrec,\qquad
+ 2k=2|V\setminus U|+2|U|\le4c-2+4\rrec+s .
+\]
+Substituting $s=k+c-1-\rrec$ establishes the first inequality in \eqref{eq:oneway-main}, and substituting $c=s+\rrec+1-k$ gives the second.
+\end{proof}
+
+Notice that this bound counts distinct edges rather than multiplicities: replacing a one-way arrow of valuation one by an arrow of valuation ten leaves the count unchanged. This explains why bounds on repeated valuations and bounds on reciprocal pairs play fundamentally different roles.
+
+\subsection{Additional hypotheses for a bound in terms of cycle rank alone}
+
+Retain all vertices of degree other than two, together with the Euler prime $Q$ and the prime $3$ when $3\mid N$. Writing $z=\mathbf{1}_{3\mid N,\,d_3=2}$, the number of retained vertices is $V_0=B+L+e+x+z$. Suppress all remaining vertices (replacing each maximal degree-two path between retained endpoints by a single edge, allowing parallel edges and self-loops). Let $D$ count the edges between retained vertices that were already present in $G_{\mathrm{undir}}(N)$ before suppression, and let $M$ count the newly formed edges arising from suppressed paths. Since suppression preserves connectivity and cycle rank, we have
+\[
+                         M+D+1=V_0+c .
+\]
+Moreover, every regular leaf provides a direct edge to its neighbor of degree at least three, so $D\ge L$ by Lemma~\ref{lem:regular-leaf}.
+
+\begin{proposition}[Contraction with explicit hypotheses]\label{thm:cycle-rank-34c}
+Assume that
+\begin{equation}\label{eq:direct-conditions}
+ B\le2c-2+e,\qquad L\le2c-2+e,\qquad D\ge L+e+z .
+\end{equation}
+If every suppressed path contains at most $m$ internal vertices, then
+\[
+ k\le (3m+4)c-2m-2+2e .
+\]
+In particular, an upper bound of $m=10$ internal vertices yields $k\le34c-20$, improving to $k\le34c-22$ whenever $d_Q\ne1$.
+\end{proposition}
+\begin{proof}
+Since $e+x\le1$ and $z\le1$, the first two inequalities in \eqref{eq:direct-conditions} give $V_0\le4c-2+2e$. Using $D\ge L+e+z$ in $M+D+1=V_0+c$ gives
+$M\le B+x+c-1\le3c-2$. Combining these with $k\le V_0+mM$ yields the claimed bound.
+\end{proof}
+
+\paragraph{Precisely what remains to be shown.}
+The first two inequalities in \eqref{eq:direct-conditions} demand $H\ge B+L$ and $H\ge2L$, whereas the elementary argument above gives only $H\ge\max(B,L)$; the third requires additional direct edges whenever $e$ or $z$ is positive. Furthermore, one needs an arithmetic classification covering all suppressed paths, including the endpoints of paths that visit a retained vertex twice. The local congruences of Section~\ref{sec:recip-pade} apply once their divisibility and size hypotheses are met, whereas enumerating formal words subject to prescribed local rules does not by itself prove that every prime path obeys those rules. For these reasons, we use \eqref{eq:oneway-main} unconditionally and keep the contraction proposition separate.
+% --- END sections/sec05_cycle_rank.tex ---
+% --- BEGIN sections/sec06_bounded_branching.tex ---
+\section{Composite rows and growth on a subset of primes}\label{sec:bounded-branching}
+
+\subsection{What the finite certificates prove}
+A regular row is \emph{pure} if $S_p$ is prime and \emph{split} if $S_p$ is composite. Set
+\[
+ b(N)=\#\{p\mid N:p\ \text{prime},\ p\ne Q,\ S_p\ \text{composite}\}.
+\]
+\begin{theorem}[Composite regular rows]\label{thm:bsplit}
+Let $N$ be odd and perfect. If every regular exponent belongs to $\{2,4\}$, then $b(N)\ge4$. If every regular exponent belongs to $\{2,4,6\}$, then $b(N)\ge3$.
+\end{theorem}
+
+\begin{proof}[Computer-assisted proof]
+We first describe the reduction to a finite search and then specify the checked computation. Set $V=\mathcal P(N)$. The input consists of $V$, the Euler prime $Q$, the exponents $a_p$, the perfection identity $\prod_{p\in V} I(p^{a_p})=2$, and two structural constraints: every prime factor of a regular row belongs to $V$ (as does every odd prime factor of $Q+1$), and for each $q\in V$,
+\[
+          \sum_{p\in V\setminus\{Q\}}v_q(S_p)+v_q(Q+1)\le a_q .
+\]
+These constraints follow from Section~\ref{sec:supply-graph} together with $Q+1\mid S_Q$; in particular, using $Q+1$ is valid for every Euler exponent $\alpha$.
+
+\paragraph{Chains of prime values.}
+Consider the directed subgraph consisting only of arrows $p\to S_p$ from pure regular rows $p$ to their prime targets $S_p$. Since $a_p\ge2$, each such arrow strictly increases the prime, and for any fixed exponent $a_p$ the target $S_p$ uniquely determines the source $p$ by monotonicity. Moreover, exponents two and four cannot produce the same target: for all $v\ge3$,
+\[
+ (2v^2+v)^2 < 4G_5(v)-3 < (2v^2+v+1)^2,
+\]
+whereas $4G_3(u)-3=(2u+1)^2$ is a square. Hence in the $\{2,4\}$ problem the pure-row subgraph decomposes into vertex-disjoint directed paths (possibly singletons) terminating at a split row or at $Q$, yielding $b(N)+1$ starting vertices.
+
+In the $\{2,4,6\}$ problem, the same square-bracketing argument rules out collisions between exponents two and six: for $v\ge6$, $64G_7(v)-48$ lies strictly between $(8v^3+4v^2+3v+2)^2$ and the next integer square, whereas $64G_3(u)-48$ is a square, and at $v=3,5$ one verifies directly that $4G_7(v)-3=4369,78121$ are nonsquares.
+
+The only remaining collision $G_7(x)=G_5(y)$ (with $G_7(x)$ prime) is constrained by
+\[
+ x\equiv4\bmod5,\quad x\ge19,\qquad y\equiv6\bmod7,\quad
+ y\not\equiv1\bmod5,\quad y\ge13,\quad y^4<2x^6 .
+\]
+These congruences and small exceptions are verified in \code{merger\_46\_locks}. Evaluating $G_3,G_5,G_7$ on the five residue classes modulo~$5$ shows that none of them takes the value $4\bmod 5$, so $x$ cannot have a pure predecessor. Deleting these extra starting vertices again leaves disjoint paths with $b(N)+1$ starts, while the deleted primes still contribute to the abundancy product and are bounded separately by the second certificate.
+
+\paragraph{Bounding a path without a length cutoff.}
+For a pure chain starting at $v$, an upper bound on its abundancy product is
+\[
+              F(v)=\frac{v}{v-1}\frac{v^2+v}{v^2+v-1}.
+\]
+Indeed, any successor $w$ of $v$ satisfies $w\ge v^2+v+1$. Setting $t=v^2+v$, cross-multiplication gives $F(t+1)\le t/(t-1)$, and since $F$ is decreasing we obtain $I(v^{a_v})F(w)\le F(v)$. Backward induction from the terminal vertex therefore yields the bound; the extra starting vertices above are handled by \code{sideLeaves\_chain\_prod\_le}.
+
+\paragraph{Exhaustion.}
+Assume for contradiction that $b(N)\le3$ (for $\{2,4\}$) or $b(N)\le2$ (for $\{2,4,6\}$). Each node of the corresponding certificate either branches on the membership of a candidate prime, branches on its possible roles, or invokes a proved pruning test. Assigned rows force additional primes and consume column capacity, while leaf tests verify column-capacity violations, lower or upper abundancy bounds, or the composite-row count. The verifiers also establish soundness of the role pruning; Appendix~\ref{app:comp} tabulates the node counts. Together, the evaluations \code{bsplit24\_cert\_valid} and \code{bsplit246\_cert\_valid}, the soundness proofs for the tables and recursive verifiers, and the extraction of valid inputs from $N$ establish Theorem~\ref{thm:bsplit}. The final Lean declarations are listed in Appendix~\ref{app:lean}.
+\end{proof}
+
+\subsection{A recurrence on a subset of vertices}
+\label{subsec:open-subcore-digraph}
+
+We now turn from bounded split-row count to bounded-exponent supply graphs of arbitrary rank. Let $B \subseteq V \setminus \{Q\}$ be an induced subcore of $G(N)$ with vertex heights $h(v) = \log v > 0$, integer edge multiplicities $e(u, v) = e_{u \to v} \in \ZZ_{\ge 0}$, regular exponents $d(u) = a_u \ge d_{\min} \ge 2$, outgoing boundary mass $q_{\mathrm{out}}(u) \ge 0$, incoming boundary mass $q_{\mathrm{in}}(v) \ge 0$, and row-abundancy slack $\varepsilon(u) \ge 0$ obeying exact balance:
+\begin{equation}
+\label{eq:open-subcore-balance}
+\sum_{v \in B} e(u, v) h(v) + q_{\mathrm{out}}(u) \,=\, d(u) h(u) + \varepsilon(u), \qquad
+\sum_{u \in B} e(u, v) h(v) + q_{\mathrm{in}}(v) \,=\, d(v) h(v).
+\end{equation}
+
+Given an auxiliary nonnegative incoming boundary supply $s_{\mathrm{in}} : B \to \RR_{\ge 0}$, define the \emph{edge-restricted recursive excess potential} $E_k : B \to \RR$ ($k \in \ZZ_{\ge 0}$) and shifted nonnegative potential $g_k(v) := h(v) + E_k(v)$ by
+\begin{equation}
+\label{eq:edge-restricted-rec}
+E_0(v) \;:=\; -h(v), \qquad
+E_{k+1}(v) \;:=\; -h(v) + s_{\mathrm{in}}(v) + \sum_{\substack{u \in B \\ e(u, v) > 0}} \max\bigl(0,\, e(u, v) h(v) + E_k(u)\bigr).
+\end{equation}
+The restriction $e(u, v) > 0$ in \eqref{eq:edge-restricted-rec} is essential: omitting it allows absent edges ($e(u, v) = 0$) to contribute $\max(0, E_k(u)) > 0$ spuriously, changing the iteration after the first step (an explicit $2$-vertex counterexample to the unrestricted recurrence is recorded in Appendix~\ref{app:counterexamples}).
+
+\begin{theorem}[A boundary identity and a growth inequality]
+\label{thm:open-subcore-growth}
+Under \eqref{eq:open-subcore-balance} and \eqref{eq:edge-restricted-rec}:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Exact co-area identity)}
+\begin{equation}
+\label{eq:coarea-bdy}
+\sum_{u, v \in B} e(u, v) h(v)\bigl(h(v) - h(u)\bigr) \,=\, \sum_{u \in B} h(u) q_{\mathrm{out}}(u) - \sum_{v \in B} h(v) q_{\mathrm{in}}(v) - \sum_{u \in B} h(u) \varepsilon(u).
+\end{equation}
+\item \emph{(Exact depth-$1$ energy identity)}
+\begin{align}
+\label{eq:depth1-bdy}
+\sum_{v \in B} h(v) g_1(v) &\,=\, \frac{1}{2}\sum_{e(u, v) > 0} h(v)\bigl|e(u, v) h(v) - h(u)\bigr| + \frac{1}{2}\sum_{e(u, v) > 0} \bigl(e(u, v) - 1\bigr) h(v) h(u) \nonumber\\
+&\quad + \sum_{v \in B} h(v) s_{\mathrm{in}}(v) + \frac{1}{2}\Bigl(\sum_{u \in B} h(u) q_{\mathrm{out}}(u) - \sum_{v \in B} h(v) q_{\mathrm{in}}(v) - \sum_{u \in B} h(u) \varepsilon(u)\Bigr).
+\end{align}
+\item \emph{(One step under a cap)} Let $\eta > 0$ and suppose $E_j(u) \le \eta h(u)$ for every $u \in B$ (equivalently $0 \le g_j(u) \le (1 + \eta) h(u)$). Then the outgoing boundary leakage $\sum_{u \in B} h(u) q_{\mathrm{out}}(u)$ cancels with nonnegative net coefficient, giving
+\begin{equation}
+\label{eq:exp-growth-bdy}
+\frac{d_{\min}}{1 + \eta} \sum_{u \in B} h(u) g_j(u) + \sum_{v \in B} h(v)\bigl(s_{\mathrm{in}}(v) - q_{\mathrm{in}}(v)\bigr) - \sum_{u \in B} h(u) \varepsilon(u)
+\,\le\, \sum_{v \in B} h(v) g_{j+1}(v).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Expanding the left-hand side of \eqref{eq:coarea-bdy} gives
+\[
+\sum_{v \in B} h(v)\Bigl(\sum_{u \in B} e(u, v) h(v)\Bigr) - \sum_{u \in B} h(u)\Bigl(\sum_{v \in B} e(u, v) h(v)\Bigr).
+\]
+Substituting \eqref{eq:open-subcore-balance} cancels $\sum_{v \in B} d(v) h(v)^2$ identically and leaves the right-hand side of \eqref{eq:coarea-bdy}.
+
+(b) Since $E_0(u) = -h(u)$, we have $g_1(v) = s_{\mathrm{in}}(v) + \sum_{e(u, v) > 0} \max(0, e(u, v) h(v) - h(u))$. Writing $\max(0, x) = \frac{1}{2}|x| + \frac{1}{2} x$ and splitting $h(v)(e(u, v) h(v) - h(u)) = e(u, v) h(v)(h(v) - h(u)) + (e(u, v) - 1) h(v) h(u)$ on every active edge $e(u, v) > 0$, then substituting \eqref{eq:coarea-bdy}, yields \eqref{eq:depth1-bdy}.
+
+(c) For every active edge $e(u, v) > 0$, we have $\max(0, e(u, v) h(v) + E_j(u)) \ge e(u, v) h(v) + g_j(u) - h(u)$. Multiplying by $h(v) > 0$, summing over active edges, and subtracting \eqref{eq:coarea-bdy} yields
+\[
+\sum_{v \in B} h(v) g_{j+1}(v) \,\ge\, \sum_{v \in B} h(v) s_{\mathrm{in}}(v) + \sum_{u \in B} h(u) q_{\mathrm{out}}(u) - \sum_{v \in B} h(v) q_{\mathrm{in}}(v) - \sum_{u \in B} h(u) \varepsilon(u) + \Sigma_{\mathrm{act}},
+\]
+where $\Sigma_{\mathrm{act}} := \sum_{e(u, v) > 0} \bigl((e(u, v) - 1) h(v) h(u) + h(v) g_j(u)\bigr)$. Since $e(u, v) \ge 1$ on every active edge and $0 \le g_j(u) \le (1 + \eta) h(u)$, we have
+\begin{align*}
+(1 + \eta)\bigl((e(u, v) - 1) h(u) + g_j(u)\bigr)
+&\,=\, (e(u, v) - 1)(1 + \eta) h(u) + (1 + \eta) g_j(u) \\
+&\,\ge\, (e(u, v) - 1) g_j(u) + g_j(u) \,=\, e(u, v) g_j(u).
+\end{align*}
+Dividing by $1 + \eta > 0$, multiplying by $h(v)$, and summing over all $(u, v)$ gives
+\[
+\Sigma_{\mathrm{act}} \,\ge\, \frac{1}{1 + \eta} \sum_{u \in B} \Bigl(\sum_{v \in B} e(u, v) h(v)\Bigr) g_j(u)
+\,=\, \frac{1}{1 + \eta} \sum_{u \in B} \bigl(d(u) h(u) + \varepsilon(u) - q_{\mathrm{out}}(u)\bigr) g_j(u).
+\]
+Using $d(u) \ge d_{\min}$, $\varepsilon(u) g_j(u) \ge 0$, and $g_j(u) q_{\mathrm{out}}(u) \le (1 + \eta) h(u) q_{\mathrm{out}}(u)$, the term $-\frac{1}{1+\eta} q_{\mathrm{out}}(u) g_j(u)$ is bounded below by $-h(u) q_{\mathrm{out}}(u)$, canceling $+\sum_u h(u) q_{\mathrm{out}}(u)$ exactly. Collecting terms produces \eqref{eq:exp-growth-bdy}.
+\end{proof}
+
+\begin{corollary}[A finite stopping test]\label{cor:anchor-exp-growth}
+Set $G_j=\sum_{u\in B}h(u)g_j(u)$, $\rho=d_{\min}/(1+\eta)>1$ and
+\[
+ \beta=\sum_{u\in B} h(u)\bigl(q_{\rm in}(u)+\varepsilon(u)-s_{\rm in}(u)\bigr),
+ \qquad C_B=(1+\eta)\sum_{u\in B} h(u)^2 .
+\]
+If $E_j(u)\le\eta h(u)$ for all vertices and $1\le j\le n+1$, then
+\[
+ \rho^n\big((\rho-1)G_1-\beta\big)\le(\rho-1)C_B-\beta .
+\]
+In particular, if $(\rho-1)G_1>\beta$, some finite iterate must exceed the cap at some vertex.
+\end{corollary}
+\begin{proof}
+Because $G_{j+1}\ge\rho G_j-\beta$ at every step $1\le j\le n$, subtracting the fixed point $\beta/(\rho-1)$ and iterating $n$ times yields the left-hand side, while $G_{n+1}\le C_B$ follows from the cap at $j=n+1$.
+\end{proof}
+This criterion delineates the exact range over which the exponential growth iteration remains valid. Applying it to rule out a family of odd perfect numbers still requires proving a positive initial margin $(\rho-1)G_1>\beta$ and showing that crossing the cap $E_j(u)\le\eta h(u)$ leads to an arithmetic contradiction; growth of the iterates alone does not suffice.
+% --- END sections/sec06_bounded_branching.tex ---
+% --- BEGIN sections/sec07_algebraic_loci.tex ---
+\section{Repeated divisibility on algebraic curves}\label{sec:algebraic-loci}
+
+The divisibility $q^2\mid G_{a+1}(p)$ records a repeated factor in the column at $q$, while a reciprocal arrow contributes the companion condition $p\mid G_{b+1}(q)$. On an algebraic curve, the first divisibility forces a meromorphic $1$-form to be holomorphic at the zeros of $q$, while the second fixes its residues at the remaining poles.
+
+\subsection{A residue obstruction on a fixed curve}
+\begin{lemma}[Universal Separability B\'ezout Identity]
+\label{lem:phiG-bezout}
+In any commutative ring $R$, for every integer $n \ge 1$ and $P \in R$,
+\begin{equation}
+\label{eq:phiG-bezout}
+\bigl(n - (n - 1) P\bigr)\, G_n(P) + (P^2 - P)\, G_n'(P) \,=\, n.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Differentiating $(P - 1) G_n(P) = P^n - 1$ gives $G_n(P) + (P - 1) G_n'(P) = n P^{n-1}$. Multiplying by $P$ and substituting $P^n = 1 + (P - 1) G_n(P)$ yields $P G_n(P) + (P^2 - P) G_n'(P) = n + n(P - 1) G_n(P)$, which rearranges immediately to \eqref{eq:phiG-bezout}.
+\end{proof}
+
+\begin{theorem}[Repeated divisibility on a fixed curve]
+\label{thm:A19}
+Let $a, b \ge 2$ be even integers such that $b + 1$ is squarefree (with no restriction on $a + 1$). Let $C \subset \PP^1 \times \PP^1$ be any irreducible algebraic curve over $\CC$. Then $C(\QQ)$ contains at most finitely many integer prime pairs $(p, q) \in \ZZ_{>0}^2$ satisfying
+\begin{equation}
+\label{eq:A19-system}
+q^2 \;\big|\; G_{a+1}(p) \qquad\text{and}\qquad p \;\big|\; G_{b+1}(q).
+\end{equation}
+
+\end{theorem}
+\begin{proof}
+Suppose for contradiction that $C(\QQ)$ contains infinitely many distinct prime pairs $(p_k, q_k) \in \ZZ_{>0}^2$ ($k = 1, 2, \dots$) satisfying \eqref{eq:A19-system}.
+
+\emph{Step 1 (Field of definition and non-constancy).} If $C$ were not defined over $\QQ$, some $\sigma \in \operatorname{Aut}(\CC/\QQ)$ would satisfy $C^\sigma \neq C$, trapping the infinite set $C(\QQ)$ inside the finite intersection $C \cap C^\sigma$ (B\'ezout's theorem), a contradiction. Thus $C$ is defined over $\QQ$ and geometrically irreducible. Let $\widetilde{C}/\QQ$ be its smooth projective normalization, with coordinate morphisms $P, Q : \widetilde{C} \to \PP^1$ defined over $\QQ$, and lift $(p_k, q_k)$ (outside the finite singular locus) to distinct points $z_k \in \widetilde{C}(\QQ)$. Neither $P$ nor $Q$ can be constant, since fixing $p_0$ leaves only finitely many primes $q \mid G_{a+1}(p_0)$ and fixing $q_0$ leaves only finitely many primes $p \mid G_{b+1}(q_0)$.
+
+\emph{Step 2 (Classification of the pole set $S$).} Set $S := P^{-1}(\infty) \cup Q^{-1}(\infty) \subset \widetilde{C}(\overline{\QQ})$ and $R := \calO(\widetilde{C} \setminus S) \supset \QQ[P, Q]$. Because $\widetilde{C} \setminus S$ is the normalization of $\operatorname{Spec}\QQ[P, Q]$, every $f \in R$ is integral over $\QQ[P, Q]$; clearing a fixed integer denominator $M_f \ge 1$ of its monic minimal relation gives $M_f f(z_k) \in \ZZ$ for all $k$ (bounded-denominator property). Thus $\{z_k\}$ is an infinite sequence of $S_0$-integral points on $\widetilde{C} \setminus S$. Applying Siegel's theorem~\cite{Siegel1929} to a finite set of ring generators with one common denominator gives $g(\widetilde{C}) = 0$ (hence $\widetilde{C} \cong_\QQ \PP^1_\QQ$ since $\widetilde{C}(\QQ) \neq \emptyset$) and $|S| \le 2$.
+
+If $|S| = 2$ with two $\QQ$-rational poles, moving $S$ to $\{0, \infty\}$ and writing $z_k = u_k/v_k$ in lowest terms forces both $u_k$ and $v_k$ to divide fixed nonzero integers (apply the bounded-denominator property to $t$ and $t^{-1}$), leaving only finitely many $z_k$. If $|S| = 2$ with imaginary quadratic conjugate poles $\{\pm \sqrt{D}\}$ ($D < 0$), then $R \cong \QQ[x, y]/(x^2 - D y^2 - 1)$ has compact real locus $x^2 + |D| y^2 = 1$, bounding $p_k = P(z_k)$, impossible. Therefore only two cases remain:
+\begin{itemize}
+\item \emph{Case A (Polynomial):} $S = \{\infty\} \subset \PP^1(\QQ)$, $R = \QQ[t]$, $R^\times = \QQ^\times$, $\operatorname{Cl}(R) = 0$.
+\item \emph{Case B (Real Pell-unit conic):} $S = \{\tau, \bar{\tau}\}$ real quadratic conjugate over $\QQ(\sqrt{D})$ ($D > 0$), $R \cong \QQ[x, y]/(x^2 - D y^2 - 1)$.
+\end{itemize}
+In both cases: (i) $\Gal(\overline{\QQ}/\QQ)$ acts transitively on $S$, so every nonconstant $f \in R$ has a pole of equal positive order $m_f \ge 1$ at every $s \in S$; (ii) $R^\times = \QQ^\times$; and (iii) $\operatorname{Cl}(R) \cong \operatorname{Pic}(\PP^1_\QQ)/\langle[S]\rangle$ is trivial in Case~A and isomorphic to $\ZZ/2\ZZ$ via $\mathfrak{a} \mapsto \deg(\mathfrak{a}) \bmod 2$ in Case~B. In particular, \emph{every ideal of $R$ of even degree is principal}.
+
+\emph{Step 3 (Irreducibility, prime-ideal principality, and ideal divisibilities).} If $P = P_1 P_2$ with $P_1, P_2 \in R \setminus \QQ^\times$, choose $M \ge 1$ so $M P_1(z_k), M P_2(z_k) \in \ZZ$. Passing to a subsequence with $p_k,q_k\to\infty$, the points $z_k$ approach $S$ in $\PP^1(\RR)$, so $|P_1(z_k)|, |P_2(z_k)| \to \infty$ simultaneously, contradicting $(M P_1(z_k))(M P_2(z_k)) = M^2 p_k$ with $p_k$ prime. Thus $P$ (and identically $Q$) is an irreducible element of $R$.
+
+Let $\mathfrak{g} := \gcd_R((P), (G_{b+1}(Q)))$ in the Dedekind domain $R$. If $\mathfrak{g} = (1)$, writing $U P + V G_{b+1}(Q) = 1$ ($U, V \in R$) and clearing a common denominator $M \ge 1$ yields $p_k \mid M$ for all $k$, impossible. Hence some prime ideal $\mathfrak{p}_1 \mid \mathfrak{g}$, and since $G_{b+1}(Q) = \prod_{n \mid (b+1),\, n > 1} \Phi_n(Q)$, we have $\mathfrak{p}_1 \mid \Phi_n(Q)$ for a single odd divisor $n > 1$ of $b + 1$. Thus $\QQ(\zeta_n)$ embeds into the residue field $K_1 := R/\mathfrak{p}_1$, so $\varphi(n) \mid [K_1 : \QQ] = \deg(\mathfrak{p}_1)$. Since $n \ge 3$ is odd, $\varphi(n)$ is even, so $\deg(\mathfrak{p}_1)$ is even; by Step~2(iii), $\mathfrak{p}_1 = (P_1)$ is principal. Because $P_1 \mid P$ and $P$ is irreducible, $(P) = \mathfrak{p}_1$ is a prime ideal with $(P) \mid \Phi_n(Q)$.
+
+By the identical argument, $(Q)$ is a prime ideal dividing $G_{a+1}(P)$. Writing $G_{a+1}(P) = Q H$ ($H \in R$), if $(Q) \nmid (H)$ then maximality of $(Q)$ gives $U Q + V H = 1$, hence $U Q^2 + V G_{a+1}(P) = Q$; clearing denominators gives $q_k^2 \mid M q_k \implies q_k \mid M$ for all $k$, impossible. Thus $(Q)^2 \mid G_{a+1}(P)$. Moreover $(P) \neq (Q)$ (otherwise $(Q) \mid G_{a+1}(0) = 1$), and because $\operatorname{char}\QQ = 0$ and $(P), (Q)$ are prime ideals of a smooth affine curve, all zeros of $P$ and $Q$ on $\widetilde{C}(\CC) \setminus S$ are simple.
+
+\emph{Step 4 (Residue theorem on $\widetilde{C}(\CC) \cong \PP^1(\CC)$).} Consider the meromorphic $1$-form $\omega := \frac{dP}{P Q}$ on $\widetilde{C}(\CC)$:
+\begin{itemize}
+\item At any $z \notin S \cup P^{-1}(0) \cup Q^{-1}(0)$: $\omega$ is holomorphic, so $\operatorname{Res}_z(\omega) = 0$.
+\item At any $s \in S$: $P$ and $Q$ have poles of orders $m_P, m_Q \ge 1$, so $\ord_s(dP/P) = -1$ and $\ord_s(1/Q) = m_Q \ge 1$, giving $\ord_s(\omega) = m_Q - 1 \ge 0$ and $\operatorname{Res}_s(\omega) = 0$.
+\item At any $\gamma \in Q^{-1}(0)$: since $(P)$ and $(Q)$ are coprime, $P(\gamma) \neq 0$. From $(Q)^2 \mid G_{a+1}(P)$ and $\ord_\gamma(Q) = 1$, we have $\ord_\gamma(G_{a+1}(P)) \ge 2$, so $d(G_{a+1}(P)) = G'_{a+1}(P)\, dP$ vanishes at $\gamma$. By Lemma~\ref{lem:phiG-bezout}, $G_{a+1}(P(\gamma)) = 0$ implies $G'_{a+1}(P(\gamma)) \neq 0$, forcing $\ord_\gamma(dP) \ge 1$. Hence $\ord_\gamma(\omega) \ge 1 - 0 - 1 = 0$ and $\operatorname{Res}_\gamma(\omega) = 0$.
+\item At any $\alpha \in P^{-1}(0)$: $\ord_\alpha(P) = 1$ and $Q(\alpha) = \zeta_\alpha$ is a primitive $n$-th root of unity (as $(P) \mid \Phi_n(Q)$), so $\omega$ has a simple pole with exact residue $\operatorname{Res}_\alpha(\omega) = \zeta_\alpha^{-1}$.
+\end{itemize}
+By the residue theorem on the compact Riemann surface $\widetilde{C}(\CC)$,
+\[
+\begin{aligned}
+0 &= \sum_{z \in \widetilde{C}(\CC)} \operatorname{Res}_z(\omega)
+   = \sum_{\alpha \in P^{-1}(0)} \zeta_\alpha^{-1}
+   = \Tr_{K_P/\QQ}(\zeta_n^{-1}) \\
+  &= \frac{\deg(P)}{\varphi(n)} \Tr_{\QQ(\zeta_n)/\QQ}(\zeta_n^{-1})
+   = \frac{\deg(P)}{\varphi(n)}\, \mu(n).
+\end{aligned}
+\]
+Since $b + 1$ is squarefree, its divisor $n > 1$ is squarefree, so $\mu(n) = (-1)^{\omega(n)} \neq 0$, a contradiction.
+\end{proof}
+\subsection{The step from one curve to all pairs}
+
+\begin{corollary}\label{cor:A19-COR}
+Fix an odd prime $\ell\ge5$. Assume the truncated Vojta inequality for the log surfaces described below~\cite{Vojta1987,Vojta1998}. For odd perfect numbers with regular exponents in $\{2,\ell-1\}$ and at most $s$ one-way arrows, one has $\omega(N)\ll_\ell s+1$. In particular, for fixed $\ell,s$ there are finitely many such numbers.
+\end{corollary}
+\begin{proof}
+We give the uniformity argument in three steps.
+\paragraph{Repeated factors.}
+For each ordered pair $(a,b)$ of permitted exponents, set $X=\PP^1\times\PP^1$ and let $D$ be the reduced boundary divisor consisting of the vertical fibers over $0,\infty$ and the roots of $G_{a+1}$, together with the corresponding horizontal fibers for $0,\infty$ and the roots of $G_{b+1}$. This is a simple normal crossings divisor whose log canonical bundle $K_X+D$ has bidegree $(a,b)$. The conditional input is that, outside a proper Zariski-closed subset of $X$,
+\[
+ a\log p+b\log q\le
+ \log\rad\bigl(pqG_{a+1}(p)G_{b+1}(q)\bigr)
+ +\frac{\log p+\log q}{2\ell}+O_\ell(1)
+\]
+for all distinct rational primes $p,q$: indeed, at primes of good reduction the truncated counting function counts each prime meeting $D$ with multiplicity at most~$1$.
+
+Whenever $q^2\mid G_{a+1}(p)$ and $p\mid G_{b+1}(q)$, the radical on the right is at most $G_{a+1}(p)G_{b+1}(q)/q$ (since $p\mid G_{b+1}(q)$ and $q^2\mid G_{a+1}(p)$). Combining this with $p<2q^b$ in the assumed inequality yields $\log q\le\frac12\log q+O_\ell(1)$, so $q$ is bounded outside the exceptional closed subset. The remaining points lie on finitely many curves and isolated points; Theorem~\ref{thm:A19} applies to every such curve because $b+1\in\{3,\ell\}$. Let $\mathcal E$ denote the resulting finite set of repeated pairs across the four choices of $(a,b)$.
+
+\paragraph{Neighbors of the Euler prime.}
+Write $\alpha+1=2k$ with $k$ odd. Call an odd prime target $x$ of $Q$ \emph{good} if $x\to Q$ and all remaining outgoing arrows from $x$ are reciprocal. Each failed target of $Q$ uses a distinct one-way arrow, so there are at most $s$ failures. For a good target $x$, put $m=\ord_x(Q)$ and $b_x=v_Q(S_x)$. Modulo $x$, every prime factor of $S_x$ other than $Q$ has order dividing $3$ or $\ell$ by the return condition, forcing $m\mid 3\ell b_x$.
+
+We show that $\tau(k)\le2s+2$. For each divisor $d>1$ of $k$, set $m=2d$, $T=d/\rad(d)$, and $F=\Phi_m(Q)$. Because $\Phi_m(X)=\Phi_{\rad(m)}(X^T)$ has constant term~$1$ and linear coefficient $-\mu(\rad(m))=\pm1$, we have $v_Q(F^{Q-1}-1)=T$. For any good prime factor $x\mid F$ of order $m$, the order of $Q^{b_x}$ modulo $x$ is odd and squarefree, whence $2T\mid b_x$. If $n_x=Q$, then $v_Q(G_Q(x))=1$ by lifting, contradicting $b_x\ge 2T\ge2$; thus $Q\nmid n_x$, and lifting at $\ord_Q(x)\mid n_x$ gives
+\[
+                    x^{Q-1}\equiv1\pmod {Q^{2T}} .
+\]
+Because $m=2d$ has at least two distinct prime factors, $F$ is odd. Any odd prime $z\mid F$ of strictly smaller order $f=\ord_z(Q)<m$ must satisfy $m=fz^j$ for some $j\ge1$ and $v_z(F)=1$. To see this, factor $Q^{fu}-1$ into cyclotomic polynomials: the factors divisible by $z$ have indices divisible by $f$, and lifting gives $v_z(Q^{fu}-1)=v_z(Q^f-1)+v_z(u)$; subtracting the contributions of proper divisors of $u$ proves the claim by induction. Since $f\mid z-1$, every prime factor of $f$ is strictly less than $z$, making $z$ the unique largest prime factor of $m$.
+
+If every prime factor of $F$ of order $m$ is good, this exceptional prime $z$ must exist and satisfy $v_Q(z^{Q-1}-1)=T$ (since all good factors of order $m$ satisfy $x^{Q-1}\equiv1\pmod{Q^{2T}}$ whereas $v_Q(F^{Q-1}-1)=T$). For a fixed prime $z$, the possible values of $T$ increase strictly with $j$, so this case accounts for at most $\omega(k)$ divisors $d>1$ of $k$. Every remaining divisor $d>1$ must produce at least one failed target of order $2d$, which are distinct for distinct $d$. Hence $\tau(k)-1\le s+\omega(k)$, and $2\omega(k)\le\tau(k)$ gives $\tau(k)\le 2s+2$.
+
+Since each order divides $2k$, there are at most $\tau(2k)=2\tau(k)$ possible orders. For the set $X_m$ of good targets of a single order $m$, their product divides $(Q^m-1)/2$. Consequently
+\[
+ Q^{\sum_{x\in X_m} b_x}\le\prod_{x\in X_m}S_x
+ \le2\left(\frac{Q^m-1}{2}\right)^{\ell-1}<Q^{m(\ell-1)} .
+\]
+Since $b_x\ge m/(3\ell)$, this yields $|X_m|<3\ell(\ell-1)$. Counting failed targets and incoming one-way neighbors as well leaves $O_\ell(s+1)$ neighbors of $Q$ in total.
+
+\paragraph{Counting the remaining vertices.}
+Mark $Q$ and all its neighbors, all endpoints of one-way arrows, both coordinates of every pair in $\mathcal E$, and the primes $3$ and $\ell$ together with their regular suppliers whenever they occur. When $3$ or $\ell$ differs from $Q$, its column budget limits its number of suppliers to at most $\ell-1$; when $\ell=Q$, the preceding neighbor bound applies. Thus at most $O_\ell(s+1)$ vertices are marked.
+
+Let $A$ and $B$ be the sets of regular vertices with exponents $2$ and $\ell-1$, respectively, and let $A_0,B_0$ denote their unmarked subsets. Every unmarked vertex has only regular reciprocal neighbors, each with multiplicity one in both directions. No $p\in A_0$ can be adjacent to another vertex in $A$: otherwise $p\mid\Phi_3(y)$ implies $p\equiv1\pmod3$, forcing $3\mid S_p$ and making $p$ marked. Similarly, no $q\in B_0$ can be adjacent to a vertex in $B$. Hence each $p\in A_0$ satisfies $p\equiv2\pmod3$ and $S_p=q_1 q_2$ with $q_1<q_2$ in $B$. Since $q_2>\sqrt{p^2+p+1}>p$, the larger factor $q_2$ uniquely determines $p$: the two roots of $X^2+X+1\equiv 0\pmod{q_2}$ in $[1,q_2-1]$ sum to $q_2-1\equiv0\pmod3$ (as $q_2\equiv1\pmod3$), so at most one root is congruent to $2\pmod3$. Therefore $|A_0|\le|B|$.
+
+On the other hand, each $q\in B_0$ has $\ell-1$ neighbors in $A$, while each $p\in A$ can receive at most two incoming arrows by its column budget. Thus $(\ell-1)|B_0|\le 2|A|$, which rearranges to
+\[
+ (\ell-3)|B_0|\le2|A\setminus A_0|+2|B\setminus B_0| .
+\]
+Because $\ell\ge5$, this bounds $|B_0|$, hence $|B|$, $|A_0|$, and the entire support $\omega(N)$ in terms of $s$ and $\ell$. Finiteness for bounded support then follows from Nielsen's upper bound~\cite{NielsenBound}.
+\end{proof}
+
+\subsection{A surface that reduces to a curve}
+\begin{theorem}[A composite rational function]
+\label{thm:A34}
+Let $\ell \ge 5$ be an odd prime, and let $S : \Phi_\ell(q) = R(w_1, w_2)$ be a $\QQ$-irreducible surface ($R \in \QQ(w_1, w_2)$ nonconstant) such that $R$ is composite over $\CC$:
+\[
+R(w_1, w_2) \,=\, g\bigl(\psi(w_1, w_2)\bigr), \qquad g \in \CC(t),\quad \deg(g) \ge 2,\quad \psi \in \CC(w_1, w_2) \text{ nonconstant}.
+\]
+Then the set of integers $q \in \ZZ$ occurring at $\QQ$-rational points $(w_1, w_2, q) \in S(\QQ)$ is finite.
+\end{theorem}
+\begin{proof}
+\emph{Step 1 (Simplicity and pairwise distinctness of all $\ell - 2$ critical values of $\Phi_\ell$).}
+Differentiating $(q - 1)\Phi_\ell(q) = q^\ell - 1$ once and twice yields
+\[
+\Phi_\ell(q) + (q - 1)\Phi'_\ell(q) \,=\, \ell q^{\ell - 1}, \qquad
+2\Phi'_\ell(q) + (q - 1)\Phi''_\ell(q) \,=\, \ell(\ell - 1) q^{\ell - 2}.
+\]
+Since $\Phi'_\ell(0) = 1 \neq 0$ and $\Phi'_\ell(1) = \ell(\ell - 1)/2 \neq 0$, every critical point $\alpha \in \CC$ ($\Phi'_\ell(\alpha) = 0$) satisfies $\alpha \notin \{0, 1\}$. Therefore:
+\begin{enumerate}[label=(\roman*)]
+\item $(\alpha - 1)\Phi''_\ell(\alpha) = \ell(\ell - 1)\alpha^{\ell - 2} \neq 0$, so all $\ell - 2$ roots $\alpha_1, \dots, \alpha_{\ell - 2}$ of $\Phi'_\ell$ are simple;
+\item setting $c := \Phi_\ell(\alpha) = \ell \alpha^{\ell - 1} \neq 0$ (and $c \neq \ell$, else $\alpha^{\ell - 1} = 1 \implies (\alpha - 1)\ell = \alpha - 1 \implies \alpha = 1$), substituting into $(\alpha - 1) c = \alpha(c/\ell) - 1$ gives the unique linear inversion
+\[
+\alpha \,=\, \frac{\ell(c - 1)}{(\ell - 1) c}.
+\]
+Hence the $\ell - 2$ critical values $c_1, \dots, c_{\ell - 2}$ are pairwise distinct, and over each $c_j$ the equation $\Phi_\ell(q) = c_j$ has exactly one double root $\alpha_j$ and $\ell - 3$ simple roots. For $\ell = 5$, eliminating $\alpha$ between $c = 5\alpha^4$ and $\alpha = \frac{5(c - 1)}{4c}$ shows that $c_1, c_2, c_3$ are the roots of the cubic
+\[
+M_5(c) \;:=\; \frac{4^4 c^5 - 5^5 (c - 1)^4}{(c - 5)^2} \,=\, 256 c^3 - 565 c^2 + 450 c - 125 \;\in\; \ZZ[c],
+\]
+which has no root modulo~$3$ (test the three residues) and is therefore irreducible over $\QQ$.
+\end{enumerate}
+
+\emph{Step 2 (Descent to a rational function over $\QQ$).}
+The decomposition can first be made over a finite Galois extension $K/\QQ$. Indeed, fix degree bounds from the given decomposition, clear denominators and impose coprimality of the outer numerator and denominator by a nonzero resultant. Nonconstancy and preservation of the outer degree are also polynomial open conditions. A nonempty constructible set defined over $\QQ$ has an algebraic point.
+
+Write $\psi=\sum_i b_i f_i$ in a $\QQ$-basis of $K$ with $f_i\in\QQ(w_1,w_2)$. By the trace-dual basis each $f_i$ is a linear combination of conjugates of $\psi$, so is algebraic over $\QQ(R)$. Some $f_i$ lies outside $\QQ(R)$, for otherwise $\psi\in K(R)$ would give a rational right inverse to $g$, contrary to multiplicativity of degrees. The field $\QQ(R,f_i)$ defines a curve dominated by the rational plane. Restriction of the rational map to a general rational line on which $R$ is nonconstant gives a dominant map from that line. By L\"uroth's theorem the field is $\QQ(T)$ for some $T\in\QQ(w_1,w_2)$, and $R=G(T)$ for $G\in\QQ(t)$ of degree $d\ge2$.
+
+Work on the Zariski-open domain where $R$ takes finite values. There $T$ defines a morphism to $\PP^1$ (including possible poles): writing $T=A/B$ in coprime polynomials and representing $G$ by coprime homogeneous forms of the same degree, substitution yields coprime polynomials since a common irreducible factor would force both $A$ and $B$ to vanish modulo that factor. Hence any base point of $T$ would already be a base point of $R$. The image therefore lies on the curve $Y$ given by $\Phi_\ell(q)=G(t)$, which is $\QQ$-irreducible because any factorization over $\QQ(t)$ would pull back via $t=T$.
+
+\emph{Step 3 (Immediate elimination of geometric reducibility).}
+Suppose $Y$ is geometrically reducible over $\overline{\QQ}$, so $Y_{\overline{\QQ}} = Y_1 \cup \dots \cup Y_r$ ($r \ge 2$). Because $Y$ is $\QQ$-irreducible, $\Gal(\overline{\QQ}/\QQ)$ acts transitively on $\{Y_1, \dots, Y_r\}$. Every $\QQ$-rational point $P \in Y(\QQ)$ is fixed by $\Gal(\overline{\QQ}/\QQ)$, so $P \in Y_i$ implies $P \in Y_j$ for all $1 \le j \le r$. Hence $Y(\QQ) \subseteq Y_1 \cap Y_2$, which is finite by B\'ezout's theorem.
+
+\emph{Step 4 (Riemann--Hurwitz and $1$-dimensional Siegel's theorem for geometrically irreducible $Y$).}
+Assume now that $Y$ is geometrically irreducible, and let $\pi_t : \widetilde{Y} \to \PP^1_t$ be the degree-$n$ cover ($n := \ell - 1$) of its smooth projective normalization. Let $s := |G^{-1}(\infty)| \ge 1$ with pole orders $m_1, \dots, m_s$ ($\sum m_i = d$).
+\begin{itemize}
+\item Over any $p \in \PP^1_t$ with $G(p) \notin \{c_1, \dots, c_{\ell - 2}, \infty\}$, $\pi_t$ is unramified.
+\item Over $p \in G^{-1}(c_j)$ of ramification order $e_p$, Step~1 shows that the $\ell - 3$ simple roots of $\Phi_\ell(q) = c_j$ are unramified while the unique double root $(q - \alpha_j)^2 = \text{unit} \cdot z^{e_p}$ contributes $1$ to the ramification divisor $R_{\pi_t}$ if $e_p$ is odd and $0$ if $e_p$ is even. Letting $o_j := \#\{p \in G^{-1}(c_j) : e_p \text{ odd}\}$, we have $R_{\mathrm{fin}}(\pi_t) = \sum_{j=1}^{\ell - 2} o_j$, and since $R_G(c_j) = d - |G^{-1}(c_j)| \ge d - \bigl(o_j + \frac{d - o_j}{2}\bigr) = \frac{d - o_j}{2}$, we get $o_j \ge d - 2 R_G(c_j)$.
+\item Over each pole $p_i \in G^{-1}(\infty)$ of order $m_i$, $q^{-n} = \text{unit} \cdot z^{m_i}$ produces $\gcd(m_i, n)$ points in $q^{-1}(\infty)$ and contributes $n - \gcd(m_i, n)$ to $R_\infty(\pi_t)$, so $R_\infty(\pi_t) = n s - |q^{-1}(\infty)|$.
+\end{itemize}
+By the Riemann--Hurwitz formula for $\pi_t$, the $|q^{-1}(\infty)|$ term cancels cleanly:
+\[
+2 g(\widetilde{Y}) - 2 + |q^{-1}(\infty)| \,=\, n(s - 2) + \sum_{j=1}^{\ell - 2} o_j.
+\]
+By Riemann--Hurwitz for $G : \PP^1_t \to \PP^1_u$, $\sum_{j=1}^{\ell - 2} R_G(c_j) \le (2d - 2) - R_G(\infty) = d + s - 2$, giving
+\begin{equation}
+\label{eq:A34-rh}
+2g(\widetilde Y)-2+|q^{-1}(\infty)|\ge(\ell-3)s+(\ell-4)d-2\ell+6\ge(\ell-4)(d-1)-1.
+\end{equation}
+For every $(\ell, d) \neq (5, 2)$, the right-hand side of \eqref{eq:A34-rh} is at least $+1$. At $(\ell, d) = (5, 2)$: if $s = 2$, \eqref{eq:A34-rh} gives $2(2) + 1(2) - 4 = +2 > 0$; if $s = 1$, move the unique rational pole to infinity. Then $G \in \QQ[t]$ is a quadratic polynomial whose unique finite critical value $v_1$ lies in $\QQ$, whereas $c_1, c_2, c_3$ are roots of the $\QQ$-irreducible cubic $M_5(c)$ (Step~1), so $v_1 \notin \{c_1, c_2, c_3\}$. Hence $R_G(c_j) = 0$ and $o_j = 2$ for all $j \in \{1, 2, 3\}$, giving $2 g(\widetilde{Y}) - 2 + |q^{-1}(\infty)| = 4(1 - 2) + 6 = +2 > 0$.
+
+Thus in every geometrically irreducible case, $2 g(\widetilde{Y}) - 2 + |q^{-1}(\infty)| \ge 1$ (either $g(\widetilde{Y}) \ge 1$, or $g(\widetilde{Y}) = 0$ with $|q^{-1}(\infty)| \ge 3$), so $1$-dimensional Siegel's theorem over $\QQ$ implies that $q \in \ZZ$ takes only finitely many values.
+\end{proof}
+
+\subsection{A local degree test under a boundary condition}
+
+We conclude this section with a local $p$-adic criterion for two polynomials $G,W\in\QQ_p[X]$ whose roots lie in disjoint disks; throughout this subsection, $G$ denotes an arbitrary polynomial rather than a geometric sum.
+
+\begin{proposition}\label{thm:A55-1}
+Let $G,W$ have positive degrees $d_G,d_1$. Suppose disjoint closed disks $D_1,\ldots,D_r$ over $\overline{\QQ}_p$ contain all roots of both polynomials. Let $m_a,d_a$ be their respective root counts on $D_a$, with multiplicity, and assume $m_a>0$. Write $M_{aa}$ for the valuation defining the radius of $D_a$ and $M_{ab}$ for the valuation of the difference of the centers of $D_a,D_b$ when $a\ne b$. Assume the boundary valuations of each polynomial are constant across disks, that is, $Mm$ and $Md$ are each constant vectors. Then
+\[
+                    d_Gd_a=d_1m_a\qquad(1\le a\le r).
+\]
+If $d_1=2u$, $d_G=2v$ and $\gcd(u,v)=1$, then $r\le2$.
+\end{proposition}
+\begin{proof}
+By the ultrametric inequality, the valuation distances between disks induce a nested hierarchy of clusters. Starting at a common level $t_{\min}$ strictly below every entry of $M$, record each jump $\Delta_S>0$ on the cluster $S$ that persists to the next threshold. Since the disks are disjoint, every singleton $\{a\}$ has a strictly positive terminal jump $\Delta_{\{a\}}>0$ up to $M_{aa}$, and
+\[
+             M_{ab}=t_{\min}+\sum_{S\ni a,b}\Delta_S .
+\]
+Set $x=d_Gd-d_1m$. Its coordinates sum to zero and $Mx$ is a constant vector, so
+\[
+ 0=x^\top Mx=\sum_S\Delta_S\left(\sum_{a\in S}x_a\right)^2 .
+\]
+Since every $\Delta_S>0$, the singleton terms force $x=0$. In the final assertion, $v\mid m_a$ for every $a$ and $\sum_{a=1}^r m_a=2v$ (with $m_a>0$), forcing $r\le2$.
+\end{proof}
+In applications such as $G\mid\Phi_3(W)$ and $W\mid\Phi_5(G)$, the disk decomposition and constant-boundary hypotheses must be verified independently: evaluating one polynomial solely at the roots of the other does not by itself determine its boundary norm on each disk.
+% --- END sections/sec07_algebraic_loci.tex ---
+% --- BEGIN sections/sec08_bgk_bridge.tex ---
+\section{Subgroup estimates for reciprocal arrows}\label{sec:bgk-bridge}
+
+Consider a source prime $p$ and a target prime $q$. The divisibility $q\mid G_{n_p}(p)$ places $p$ in the $n_p$-th root subgroup modulo $q$, whereas a return arrow contributes the reverse condition $q^{n_q}\equiv 1\pmod p$. Keeping the two source lengths attached to their respective primes is essential when summing over sources.
+
+\subsection{Order and subgroup size}
+\begin{lemma}[Composite-Length Order and $n$-th Root Subgroup Bound]
+\label{lem:composite-order-subgroup}
+Let $p$ be a prime, $n \ge 1$ an arbitrary positive integer (prime or composite), and $q \in \ZZ_{\ge 1}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $p \mid G_n(q) = \sum_{i=0}^{n-1} q^i$, then $q^n \equiv 1 \pmod{p}$ and $\ord_p(q) \mid n$.
+\item The $n$-th root subgroup $H_n(p) := \{x \in \FF_p^\times : x^n = 1\}$ is a multiplicative subgroup of $\FF_p^\times$ of order $|H_n(p)| = \gcd(n, p - 1) \le n$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) In $\FF_p$, $(q - 1) G_n(q) = q^n - 1$. Since $p \mid G_n(q)$, we have $G_n(q) = 0$ in $\FF_p$, hence $q^n = 1$ in $\FF_p$, so $\ord_p(q) \mid n$.
+
+(b) Multiplicative closure holds because $x^n = y^n = 1 \implies (xy)^n = x^n y^n = 1$. Since $\FF_p$ is a field, the polynomial $X^n - 1 \in \FF_p[X]$ of degree $n$ has at most $n$ roots in $\FF_p$ (in fact, since $\FF_p^\times$ is cyclic of order $p - 1$, exactly $\gcd(n, p - 1) \le n$ roots).
+\end{proof}
+
+\begin{lemma}[Digraph Edge Partition and Reciprocal Parity]
+\label{lem:edge-partition-parity}
+For any finite loopless directed graph $E \subseteq V \times V$, partition $E$ into reciprocal arrows $E_{\mathrm{rec}} := \{(u, v) \in E : (v, u) \in E\}$ and one-way arrows $E_{\mathrm{one}} := \{(u, v) \in E : (v, u) \notin E\}$. Then $|E| = |E_{\mathrm{rec}}| + |E_{\mathrm{one}}|$, and $|E_{\mathrm{rec}}| = 2 \rrec$ is even.
+\end{lemma}
+\begin{proof}
+Disjointness of $E_{\mathrm{rec}}$ and $E_{\mathrm{one}}$ is immediate. Because $E$ is loopless, the reversal map $(u, v) \mapsto (v, u)$ is a fixed-point-free involution on $E_{\mathrm{rec}}$, pairing its elements into $\rrec$ unordered reciprocal pairs.
+\end{proof}
+We recall the fundamental exponential-sum estimate of Bourgain, Glibichuk, and Konyagin~\cite{BGK2006} for multiplicative subgroups of prime fields.
+
+\begin{theorem}[Bourgain--Glibichuk--Konyagin~\cite{BGK2006}]
+\label{thm:bgk-input}
+For every $\delta > 0$, there exists $\eta = \eta(\delta) > 0$ such that for every prime $p$ and every multiplicative subgroup $H \le \FF_p^\times$ with $|H| \ge p^\delta$,
+\begin{equation}
+\label{eq:bgk-exp-sum}
+\max_{a \in \FF_p^\times} \left|\sum_{x \in H} e\!\left(\frac{a x}{p}\right)\right| \;\ll_\delta\; |H|\, p^{-\eta},
+\end{equation}
+where $e(z) := e^{2\pi i z}$.
+\end{theorem}
+
+\subsection{A bound that keeps track of source lengths}
+
+\begin{proposition}\label{thm:bgk-reciprocal-scarcity}
+Let $\mathcal P$ be a set of source primes in an interval $I$ of $Y$ consecutive integers and let $\mathcal Q$ be a set of prime targets $q\ge Y$. Each $p\in\mathcal P$ has an assigned length $n_p$. For $q\in\mathcal Q$ let $\mathcal L_q$ be a finite list of distinct lengths containing $n_p$ for every reciprocal pair under consideration at $q$. Put $h_{q,n}=\gcd(n,q-1)$. Given $0<\delta<1$, let $\eta>0$ be as in Theorem~\ref{thm:bgk-input}. The number $R$ of such ordered pairs $(p,q)$ satisfies
+\begin{align}\label{eq:cost}
+ R&\le\sum_{q\in\mathcal Q}\sum_{n\in\mathcal L_q} B(q,n),\\
+ B(q,n)&=
+ \begin{cases}
+ \min(Y,h_{q,n})& h_{q,n}<q^\delta,\\
+ \min\{Y,h_{q,n}, Yh_{q,n}/q+C_\delta h_{q,n}q^{-\eta}\log q\}
+             & h_{q,n}\ge q^\delta .
+ \end{cases}\notag
+\end{align}
+Here $C_\delta$ is a constant depending only on $\delta$.
+\end{proposition}
+\begin{proof}
+Fix $q$ and $n$. By Lemma~\ref{lem:composite-order-subgroup}, each counted source prime $p$ of length $n$ reduces into $H_n(q)$ modulo $q$. Since $I$ has length $Y\le q$, the interval injects modulo $q$, yielding the two trivial upper bounds $Y$ and $h_{q,n}$. Writing $e_q(x)=\exp(2\pi i x/q)$, orthogonality gives
+\[
+ \#\{u\in I:u\bmod q\in H_n(q)\}
+ =\frac{1}{q}\sum_{a\bmod q}
+       \left(\sum_{u\in I}e_q(-au)\right)
+       \left(\sum_{z\in H_n(q)}e_q(az)\right).
+\]
+The zero frequency $a=0$ contributes $Yh_{q,n}/q$. For $1\le a<q$, the linear exponential sum over $I$ is bounded in modulus by $\min\{Y,q/(2\min(a,q-a))\}$, whose sum over nonzero $a$ is $O(q\log q)$. Applying Theorem~\ref{thm:bgk-input} to the subgroup sum when $h_{q,n}\ge q^\delta$ yields the third bound in \eqref{eq:cost}. Because the reverse divisibility condition can only reduce the count, summing over $q\in\mathcal Q$ and $n\in\mathcal L_q$ gives \eqref{eq:cost}.
+\end{proof}
+
+For a single length with $Y\le q^{1-\epsilon}$ and $h_{q,n}\ge q^\delta$, this saves a power of $q$ over $h_{q,n}$, though the bound can still exceed $Y$. Moreover, a large length $n$ need not produce a large subgroup, because $\gcd(n,q-1)$ may still be small.
+
+\begin{corollary}[A sufficient condition for scarcity]\label{cor:scarcity}
+Suppose that each target $q\in\mathcal Q$ has at most $L$ relevant lengths, each producing a subgroup of order at most $H$, and assume $q\asymp Q$ and $Y\le Q^{1-\epsilon}$ for some fixed $\epsilon>0$. Then
+\[
+ R\ll_\delta |\mathcal Q|L\bigl(Q^\delta+
+                 H(Q^{-\epsilon}+Q^{-\eta}\log Q)\bigr).
+\]
+Whenever the right-hand side is $o(A)$ for a positive reference count $A$, the counted reciprocal pairs are $o(A)$; if this bound is applied across multiple dyadic intervals, the sum of the resulting error bounds must also be $o(A)$.
+\end{corollary}
+\begin{proof}
+Apply the $q^\delta$ bound to the small-subgroup terms and the Fourier bound from Proposition~\ref{thm:bgk-reciprocal-scarcity} to the large-subgroup terms.
+\end{proof}
+
+\subsection{From counts to valuation weights}
+
+For an arrow $p\to q$, write $w_{pq}=v_q(S_p)\log q$. If there are $R$ reciprocal arrows and $w_{pq}\le W$ on each of them, their total logarithmic weight is at most $WR$. Both the weight cap $W$ and the total reference mass must be specified explicitly before passing to a limit: for instance, a single arrow of weight $n$ among $n$ arrows of weight one accounts for half of the total mass even though its proportion of the edge count tends to zero.
+
+\begin{proposition}\label{thm:four-cut-sharpening}
+Let $F$ be the total nonnegative weight on a finite set of arrows. Suppose that an already-estimated subset of arrows carries weight $B$ and the reciprocal arrows carry weight $R_w$. Then the total weight $\Done$ of the remaining one-way arrows satisfies
+\[
+                   \Done\ge F-B-R_w .
+\]
+In particular, if $B+R_w=o(F)$, then $\Done/F\to1$.
+\end{proposition}
+\begin{proof}
+The union of the estimated subset and the reciprocal arrows has weight at most $B+R_w$, and its complement consists precisely of the arrows counted by $\Done$.
+\end{proof}
+In particular, bounding $B$ requires a separate argument; no general conclusion for growing-exponent families follows from the subgroup exponential-sum bound alone.
+% --- END sections/sec08_bgk_bridge.tex ---
+% --- BEGIN sections/sec09_sieve_barriers.tex ---
+\section{Product collisions and repeated valuations}\label{sec:sieve-barriers}
+
+Products of residues in a multiplicative subgroup remain in that subgroup, while products of ordinary primes also enjoy unique factorization. The inequality below plays these two properties off against each other while keeping track of the size of the resulting products.
+\subsection{A finite collision inequality}
+\begin{theorem}[Global $k$-Fold Product-Collision Inequality]
+\label{thm:kfold-collision}
+Let $U_{\mathrm{tot}}$ be a finite set, let $\calQ$ be a finite set of primes $q \ge Q \ge 2$, and for each $q \in \calQ$ let $U_q \subseteq U_{\mathrm{tot}}$ be a subset equipped with a map $f_q : U_q \to H_q$ into a finite set $H_q$ of cardinality $|H_q| \le d$ ($d \ge 1$). Suppose $\mathrm{prodVal} : U_{\mathrm{tot}} \to \NN$ is injective on $U_{\mathrm{tot}}$ with values in an interval $[\mathrm{lo}, \mathrm{hi}]$ satisfying $\mathrm{hi} - \mathrm{lo} < Q^{D + 1}$ for an integer $D \ge 0$, and suppose that whenever $q \in \calQ$ and $u, v \in U_q$ satisfy $f_q(u) = f_q(v)$, we have $q \mid |\mathrm{prodVal}(u) - \mathrm{prodVal}(v)|$. Then
+\begin{equation}
+\label{eq:kfold-collision}
+\sum_{q \in \calQ} \left(\frac{|U_q|^2}{d} - |U_q|\right) \,\le\, D \cdot |U_{\mathrm{tot}}| \bigl(|U_{\mathrm{tot}}| - 1\bigr).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For each $q \in \calQ$, let $C_q := |\{(u, v) \in U_q \times U_q : u \neq v,\; f_q(u) = f_q(v)\}|$ be the number of ordered nontrivial collisions of $f_q$ on $U_q$. Partitioning $U_q$ into fibers $F_b := f_q^{-1}(b)$ ($b \in H_q$) gives $\sum_{b \in H_q} |F_b| = |U_q|$ and $\sum_{b \in H_q} |F_b|^2 = |U_q| + C_q$. By Cauchy--Schwarz,
+\[
+|U_q|^2 \,=\, \Bigl(\sum_{b \in H_q} |F_b|\Bigr)^2 \,\le\, |H_q| \sum_{b \in H_q} |F_b|^2 \,\le\, d\bigl(|U_q| + C_q\bigr).
+\]
+Summing over $q \in \calQ$ gives
+\begin{equation}
+\label{eq:kfold-step1}
+\sum_{q \in \calQ} |U_q|^2 \,\le\, d\left(\sum_{q \in \calQ} |U_q| + \sum_{q \in \calQ} C_q\right).
+\end{equation}
+Now swap the order of summation in $\sum_{q \in \calQ} C_q$. Every ordered pair $(u, v)$ counted in $C_q$ lies in the off-diagonal set $\mathrm{Off} := \{(u, v) \in U_{\mathrm{tot}}^2 : u \neq v\}$ (of cardinality $|U_{\mathrm{tot}}|(|U_{\mathrm{tot}}| - 1)$) and satisfies $q \mid N_{u,v} := |\mathrm{prodVal}(u) - \mathrm{prodVal}(v)|$. Because $\mathrm{prodVal}$ is injective on $U_{\mathrm{tot}}$, $u \neq v$ implies $N_{u,v} > 0$, while $\mathrm{prodVal}(u), \mathrm{prodVal}(v) \in [\mathrm{lo}, \mathrm{hi}]$ gives $N_{u,v} \le \mathrm{hi} - \mathrm{lo} < Q^{D + 1}$. Any set $F \subseteq \calQ$ of primes $q \ge Q$ dividing $N_{u,v}$ satisfies $Q^{|F|} \le \prod_{q \in F} q \le N_{u,v} < Q^{D + 1}$, hence $|F| \le D$. Therefore
+\[
+\sum_{q \in \calQ} C_q \,\le\, \sum_{(u, v) \in \mathrm{Off}} \bigl|\{q \in \calQ : q \mid N_{u,v}\}\bigr| \,\le\, D \cdot |\mathrm{Off}| \,=\, D \cdot |U_{\mathrm{tot}}|(|U_{\mathrm{tot}}| - 1).
+\]
+Substituting into \eqref{eq:kfold-step1} and dividing by $d > 0$ yields \eqref{eq:kfold-collision}.
+\end{proof}
+
+\subsection{Applying the collision count to products}
+
+Given a finite set $\mathcal A$ of primes at most $Y$ and an integer $j\ge1$, take $U_{\rm tot}$ to be the set of $j$-element multisets drawn from $\mathcal A$; by unique factorization, the product map $\mathrm{prodVal}$ is injective on $U_{\rm tot}$ with values in $[1,Y^j]$. Suppose that for each $q\in\mathcal Q$ a subset $\mathcal A_q\subseteq\mathcal A$ reduces into a multiplicative subgroup of size at most $d$ modulo $q$, and let $U_q$ consist of the $j$-element multisets from $\mathcal A_q$ with $f_q$ given by reduction modulo $q$. Whenever $Y^j<Q^{D+1}$, Theorem~\ref{thm:kfold-collision} gives
+\[
+ \sum_{q\in\mathcal Q}\left(\frac{B_q^2}{d}-B_q\right)
+ \le D B(B-1),\qquad B_q=\binom{|\mathcal A_q|+j-1}{j},\quad
+ B=\binom{|\mathcal A|+j-1}{j}.
+\]
+This inequality is effective when many $B_q$ exceed $d$; whenever $B_q\le d$ throughout, the left-hand side is nonpositive and yields no constraint, so a separate lower bound on the $B_q$ is essential.
+
+\subsection{Counting repeated factors}
+
+\begin{theorem}\label{thm:higher-power}
+Let $p,Q,\ell,K$ be integers with $p,Q\ge2$, $Q<p^2$ and $\ell\ge1$. For $2\le k\le K$ let $S_k$ consist of primes at most $Q$ whose residues modulo $p^k$ lie in a multiplicatively closed set $H_k$ of size at most $\ell$ containing $1$. Suppose $S_k\ne\emptyset$ implies $p^k\le Q^\ell$. Then
+\[
+                       \sum_{k=2}^K |S_k|\le14\ell .
+\]
+\end{theorem}
+\begin{proof}
+Write $N_k=|S_k|$. Whenever $Q^d<p^k$ and $d\ge1$, distinct $d$-element multisets of primes in $S_k$ have distinct products, all strictly smaller than $p^k$, whose residues modulo $p^k$ lie in $H_k$; hence
+\[
+                     \binom{N_k+d-1}{d}\le\ell .
+\]
+Taking $d=1$ yields $N_k\le\ell$ for every $k\ge2$. Because $Q<p^2$, there are at most two indices $k\ge2$ with $p^k\le Q^2$ and at most two with $Q^2<p^k\le Q^3$, contributing at most $4\ell$ in total.
+
+Whenever $p^k>Q^3$ and $1\le N_k\le2$, the condition $p^k\le Q^\ell$ gives $k<2\ell$, so these indices contribute at most $4\ell$ together. For the remaining indices (those with $p^k>Q^3$ and $N_k\ge3$), let $k_*$ be the largest index and let $M=\max_k N_k$, omitting the rest of the argument if no such indices exist. Let $D$ be the largest integer satisfying $Q^D<p^{k_*}$. Since $N_{k_*}\ge3$ and $M\ge3$, taking $d=D$ at $k_*$ and $d=3$ at an index attaining $M$ gives
+\[
+           D^2/2\le\binom{D+2}{2}\le\ell,\qquad
+           M^3/6\le\binom{M+2}{3}\le\ell .
+\]
+Since $p^{k_*}\le Q^{D+1}<p^{2D+2}$, at most $2D$ indices lie in $[2,k_*]$, and therefore these remaining terms contribute at most $2DM\le 2\sqrt{2\ell}\,(6\ell)^{1/3}\le6\ell$. Adding the three contributions gives $\sum_{k=2}^K N_k\le 14\ell$.
+\end{proof}
+
+\begin{corollary}\label{cor:repeated}
+For an odd prime $p$ and integers $2\le Q<p^2$, $n\ge1$,
+\[
+ \sum_{\substack{q\le Q\\q\ {\rm prime}}}
+         \max\{0,v_p(G_n(q))-1\}\le14n .
+\]
+\end{corollary}
+\begin{proof}
+Take $S_k=\{q\le Q:q\ \text{prime},\ p^k\mid G_n(q)\}$ and let $H_k$ be the subgroup of $n$-th roots of unity in $(\ZZ/p^k\ZZ)^\times$. Because the unit group modulo an odd prime power is cyclic, $|H_k|\le n$. Since $(q-1)G_n(q)=q^n-1$, any prime $q\in S_k$ reduces into $H_k$ modulo $p^k$, and $p^k\le q^n-1<Q^n$ whenever $S_k\ne\emptyset$. Summing $|S_k|$ over $k\ge2$ (which vanishes for all sufficiently large $k$) and applying Theorem~\ref{thm:higher-power} with $\ell=n$ proves the bound.
+\end{proof}
+This converts repeated $p$-adic valuations into a linear count for a single fixed row length $n$. Across multiple distinct lengths, summing immediately costs $14\sum n$; improving that sum remains a separate problem.
+% --- END sections/sec09_sieve_barriers.tex ---
+% --- BEGIN sections/sec10_fourier_tk.tex ---
+\section{A sieve using only fixed divisors}\label{sec:fourier-tk}
+The preceding estimates control ordinary integers in intervals and multiplicative subgroups. Passing from integers to primes requires only one-sided distribution estimates on multiples of squarefree products of at most two small primes, as we now formalize.
+
+\subsection{An exact second moment}
+
+Let $a_n\ge0$ for $1\le n\le Y$, and set $A_d=\sum_{n\le Y,\,d\mid n}a_n$. For any finite set $\mathcal S$ of primes, define
+\[
+ L=\sum_{p\in\mathcal S}\frac1p,\qquad T(n)=\sum_{p\in\mathcal S}\mathbf{1}_{p\mid n}.
+\]
+Expanding the square and separating diagonal terms (since $\mathbf{1}_{p\mid n}^2=\mathbf{1}_{p\mid n}$) yields the identity
+\begin{equation}\label{eq:second}
+ \sum_{n\le Y}a_n(T(n)-L)^2
+ =L^2 A_1+(1-2L)\sum_{p\in\mathcal S}A_p+
+ 2\sum_{\substack{p,r\in\mathcal S\\p<r}}A_{pr}.
+\end{equation}
+
+\begin{theorem}[One-sided fixed-divisor criterion]\label{thm:tk}
+Consider a family of such weights $a_n$ with $Y\to\infty$ and normalization $B>0$. Suppose that $A_1\ll B$, that $a_p=o(B)$ for each fixed prime $p$, and that for each fixed pair of distinct primes $p,r$,
+\begin{equation}\label{eq:fixed}
+             A_p\ge A_1/p-o(B),\qquad
+             A_{pr}\le A_1/(pr)+o(B).
+\end{equation}
+Then $\sum_{p\le Y,\ p\ {\rm prime}}a_p=o(B)$.
+\end{theorem}
+\begin{proof}
+Fix $z$ large enough that $\mathcal S=\{p\le z:p\text{ prime}\}$ satisfies $L>1/2$. Because $1-2L<0$, inserting \eqref{eq:fixed} into \eqref{eq:second} bounds the right-hand side above by
+\[
+ A_1\left(L-\sum_{p\le z}\frac1{p^2}\right)+o_z(B)
+\]
+(where all sums over $p$ run over primes). Meanwhile, every prime $p\in(z,Y]$ has $T(p)=0$ and thus contributes $a_p L^2$ to the left-hand side, while primes $p\le z$ contribute $o_z(B)$ by hypothesis. Dividing by $BL^2$ and taking the $\limsup$ along the family bounds $\limsup_{Y\to\infty} B^{-1}\sum_{p\le Y}a_p$ by $O(1/L)$ with an absolute implied constant. Letting $z\to\infty$ and using the divergence of $\sum_p 1/p$ completes the proof.
+\end{proof}
+
+\subsection{An application to subgroups}
+
+Let $\mathcal Q$ be the set of primes in $[Q,2Q]$ as $Q\to\infty$, and let $\ell$ be a positive integer possibly depending on $Q$. Define
+\[
+ a_n=\mathbf{1}_{n>1}\sum_{q\in\mathcal Q}\mathbf{1}_{n\bmod q\in H_\ell(q)},\qquad
+ B=Y/\log Q .
+\]
+For any fixed prime $p$, every counted $q$ divides $p^\ell-1$, so $a_p\log Q\le\ell\log p$; thus $\ell=o(Y)$ guarantees the small-prime hypothesis $a_p=o(B)$ of Theorem~\ref{thm:tk}. What remains is to establish $A_1\ll B$ and the two distribution estimates in \eqref{eq:fixed}. For a fixed integer $d\ge1$ and $q>d$, the contribution of $q$ to $A_d$ is precisely
+\[
+ \#\{j\le Y/d: dj>1,\ j\bmod q\in d^{-1} H_\ell(q)\},
+\]
+so one can study equidistribution of integers in cosets before introducing prime weights.
+
+\paragraph{A test range.}
+Consider the regime $Y=X^{21/2}$, $Q=X^{25/2}$, and $\ell\asymp X$ as $X\to\infty$, where $\ell\asymp Y^{2/21}$ and $Y<Q$. For primes $q\equiv1\pmod\ell$, the expected uniform contribution per modulus to $A_1$ is $Y\ell/q\asymp X^{-1}$. Because this tends to zero for each individual modulus, any nontrivial bound must average over moduli $q\in\mathcal Q$; a pointwise discrepancy exceeding~$1$ cannot by itself establish such an average. Appendix~\ref{app:counterexamples} records two further checks on the quantifiers in Theorem~\ref{thm:tk}.
+% --- END sections/sec10_fourier_tk.tex ---
+% --- BEGIN sections/sec11_open.tex ---
+\section{Open problems and their consequences}\label{sec:open-problems}
+
+The first three conjectures below propose alternative routes toward the global problem: Conjectures~\ref{conj:sn} and~\ref{conj:den} would each rule out all odd perfect numbers, while Conjecture~\ref{conj:finite} would establish finiteness. The four open problems that follow isolate concrete subproblems that can be investigated unconditionally, without assuming an odd perfect number exists. Throughout this section, it is crucial to distinguish between deleting a regular prime-power component and deleting the Euler component.
+
+\subsection{A conjecture sufficient for nonexistence}
+
+Let $m=Q^\alpha s$ be odd with $Q$ prime, $Q\equiv\alpha\equiv1\pmod4$, $(Q,s)=1$, and $s$ a square divisible by at least two distinct primes. Suppose
+\begin{equation}\label{eq:sn}
+      \frac43<I(m)=\frac{2A}{D}<2,\qquad (2A,D)=1,\qquad
+      b=\min_{p^a\parallel s}p^a .
+\end{equation}
+Here and throughout this section, $p$ in a prime-power component $p^a\parallel s$ denotes a prime; the component size $b$ should not be confused with the composite-row count $b(N)$ of Section~\ref{sec:bounded-branching}. Because $v_2(\sigma(m))=1$, the reduced numerator $2A$ forces $A$ to be odd.
+
+\begin{conjecture}[Square numerator]\label{conj:sn}
+Under \eqref{eq:sn}, if $A$ is a square then $A\ge b$.
+\end{conjecture}
+
+\begin{proposition}\label{prop:delete-regular}
+Conjecture~\ref{conj:sn} would rule out every odd perfect number. In fact, it suffices to prove it when $A$ is a power of a single prime coprime to $m$.
+\end{proposition}
+\begin{proof}
+Delete the smallest \emph{regular} prime-power component $x=r^{2j}$ of an odd perfect number $N$ and set $m=N/x$. By Nielsen's lower bound $\omega(N)\ge10$~\cite{NielsenOmega}, at least eight regular components remain in $s$. Since $\sigma(x)$ is odd and coprime to $x$, the fraction $I(m)=2x/\sigma(x)$ is already in lowest terms and lies strictly between $4/3$ and $2$. Hence $A=x<b$ and $(A,m)=1$, placing $m$ inside the restricted class.
+\end{proof}
+
+\begin{example}
+For $m=5\cdot7^2\cdot11^2=29645$, we find
+\[
+ I(m)=\frac{6\cdot57\cdot133}{29645}=\frac{2\cdot57^2}{4235}.
+\]
+Here $A=3249=57^2$ is indeed a square, but $A=3249$ exceeds $b=49$ (and $A$ is composite, with $D=4235\ne\sigma(57^2)$). Thus one cannot rule out square numerators unconditionally on three primes; the comparison $A<b$ with the smallest component is essential.
+\end{example}
+
+\paragraph{A first test case.}
+Fix the deleted prime $r$ and restrict to $A=r^2$. Proving $A\ge b$ in that case excludes every odd perfect number whose smallest regular component is $r^2$. Conversely, a counterexample to Conjecture~\ref{conj:sn} need not complete to a perfect number: for example, when $A=9$ the bounds $9<D<27/2$ and $(18,D)=1$ allow both $D=11$ and $D=13$, whereas only $13=\sigma(9)$ could complete a perfect number by Appendix~\ref{app:square-num}.
+
+\subsection{A weaker conjecture sufficient for finiteness}
+
+For $m$ satisfying \eqref{eq:sn}, write $E=\sum_{p^a\parallel s,\,a\ge4}a$.
+Appendix~\ref{app:square-num} proves that any square-numerator counterexample with $A<b$ must satisfy
+\[
+                      A<13^{\max(8,E)} .
+\]
+Thus $E$ measures the total multiplicity carried outside the exact-square rows $p^2\parallel s$, while leaving the Euler exponent $\alpha$ unrestricted.
+
+\begin{conjecture}[Bounded higher exponents in the exceptional set]\label{conj:finite}
+There exists an absolute constant $E_0$ such that $E\le E_0$ for every $m$ satisfying \eqref{eq:sn} with $A=r^{2j}<b$, $r$ prime, and $(r,m)=1$.
+\end{conjecture}
+\begin{proposition}\label{prop:finite}
+Conjecture~\ref{conj:finite} implies that there are only finitely many odd perfect numbers, and an explicit $E_0$ yields an effective upper bound.
+\end{proposition}
+\begin{proof}
+For a deleted integer $m=N/x$ as in Proposition~\ref{prop:delete-regular}, Proposition~\ref{prop:sn-size} bounds the number of exact-square components $p^2\parallel s$ by $3\log_3 A+3E+1$, while $s$ contains at most $E/4$ components with exponent at least~$4$. Restoring the deleted prime $r$ and the Euler prime $Q$ gives
+\[
+ \omega(N)\le 3+3\max(8,E_0)\log_3 13+13E_0/4 .
+\]
+Applying Nielsen's effective bound $N<2^{4^{\omega(N)}}$~\cite{NielsenBound} yields finiteness.
+\end{proof}
+
+An alternative route to finiteness is to establish Conjecture~\ref{conj:sn} only for all $m$ above a fixed threshold: a fixed $m$ determines at most one candidate deleted component $x=A$ through its reduced numerator. To deduce nonexistence by this approach, however, one must also eliminate the remaining finite range of $m$.
+
+\subsection{A bound for repeated prime factors}
+
+A complementary question measures cancellation in the abundancy fraction $\sigma(m)/m$. Define
+\[
+ H(m)=\frac{m}{\rad(m)}=\prod_{p^a\parallel m}p^{a-1}.
+\]
+A large value of $H(m)$ indicates that many repeated prime powers remain after removing one copy of each prime, whereas a small reduced denominator $D(m)$ indicates substantial cancellation between $m$ and $\sigma(m)$.
+
+\begin{conjecture}[Denominator bound]\label{conj:den}
+For every odd integer $m>1$ satisfying $I(m)<2$ and $4\nmid\sigma(m)$,
+\[
+                  H(m)\le 10^{82}D(m)^3 .
+\]
+\end{conjecture}
+
+\begin{proposition}\label{prop:den}
+Conjecture~\ref{conj:den} would rule out every odd perfect number. More generally, an inequality $H(m)\le C D(m)^\beta$ for \emph{any} fixed constants $C\ge1$ and $\beta\ge0$ would imply that there are only finitely many odd perfect numbers. In both statements it suffices to consider the narrower class in \eqref{eq:sn} with $A=r^{2j}<b$ and $(r,m)=1$.
+\end{proposition}
+\begin{proof}
+Delete the smallest regular component $x$ of an odd perfect number $N$ as before, leaving $m=N/x=Q^\alpha s$. Then $D(m)=\sigma(x)<3x/2$ and $4\nmid\sigma(m)$ (since $2\parallel\sigma(N)=\sigma(m)\sigma(x)$ and $\sigma(x)$ is odd). Writing $k=\omega(N)$, each of the $k-2$ prime-power components of $s$ exceeds $x$, and $\rad(s)\le\sqrt{s}$. Using $H(m)=Q^{\alpha-1}s/\rad(s)$, we have $H(m)^2=Q^{2(\alpha-1)}s^2/\rad(s)^2\ge Q^{\alpha-1}s=m/Q$, whence
+\[
+     x^{k-2}< s\le m/Q\le H(m)^2\le C^2(3x/2)^{2\beta}.
+\]
+Since $x\ge9$, taking logarithms yields
+\[
+              k<2+2\beta+2\log_9\!\big(C(3/2)^\beta\big),
+\]
+so Nielsen's upper bound~\cite{NielsenBound} implies finiteness.
+
+For $\beta=3$, set $T=C^2(3/2)^6$. By Nielsen's theorem, $k\ge10$~\cite{NielsenOmega}, so $x^2\le x^{k-8}<T$. Consequently,
+\[
+                    N/Q=xm/Q\le T x^7<T^{9/2}.
+\]
+Because $Q^\alpha\mid\sigma(N/Q^\alpha)$ and $I(N/Q^\alpha)<2$, we have $Q\le Q^\alpha\le\sigma(N/Q^\alpha)<2N/Q^\alpha\le 2N/Q$. Squaring the bound on $N/Q$ therefore yields
+\[
+                  N<2(N/Q)^2<2T^9=2\left(\frac{3}{2}\right)^{54}C^{18} .
+\]
+With $C=10^{82}$, we have $T<10^{166}$ and $N<2(3/2)^{54}10^{1476}<10^{1486}<10^{1500}$ (indeed, even $2T^9<2\cdot 10^{1494}<10^{1500}$), contradicting Ochem and Rao's lower bound $N>10^{1500}$~\cite{OchemRao}.
+\end{proof}
+
+\paragraph{A starting point.}
+Any counterexample to Conjecture~\ref{conj:den} outside the narrower class \eqref{eq:sn} leaves the restricted implication intact. Inside that class, one may first ask for a polynomial bound $H(m)\le C D(m)^\beta$ without prescribing the exponent~$\beta=3$, as even an arbitrary polynomial exponent would settle finiteness.
+
+
+\subsection{Four problems for restricted families and estimates}
+
+\begin{openproblem}[Repeated reciprocal factors]\label{prob:repeated}
+For even integers $a,b\ge2$ with $b+1$ squarefree, prove that the prime pairs $(p,q)$ satisfying $q^2\mid G_{a+1}(p)$ and $p\mid G_{b+1}(q)$ lie on finitely many algebraic curves. A natural first test case is $(a,b)=(4,2)$.
+\end{openproblem}
+Once these pairs lie on finitely many curves, Theorem~\ref{thm:A19} forces finiteness on each curve. Settling the four exponent pairs from $\{2,\ell-1\}$ would remove the log-surface height assumption from Corollary~\ref{cor:A19-COR}, though the restriction to $s$ one-way arrows would remain.
+
+\begin{openproblem}[Long paths]\label{prob:path}
+Establish the three structural inequalities in \eqref{eq:direct-conditions} and prove that eleven consecutive suppressed vertices are impossible, or else identify the first admissible configuration missed by those local restrictions.
+\end{openproblem}
+An affirmative resolution would supply the numerical hypotheses of Proposition~\ref{thm:cycle-rank-34c}, bounding the support $\omega(N)$ linearly in the cycle rank $c$; deducing general finiteness would still require an independent bound on $c$.
+
+\begin{openproblem}[Composite rows]\label{prob:rows}
+Can either lower bound in Theorem~\ref{thm:bsplit} be increased by one? As a concrete starting point, allow one additional split row in each certificate verifier and identify the first surviving branch.
+\end{openproblem}
+Excluding the next threshold would rule out two further families of exponent patterns; conversely, any surviving branch records necessary conditions that would still have to satisfy the full valuation equations to produce a candidate number.
+
+\begin{openproblem}[Averaging over moduli]\label{prob:moduli}
+In the test regime of Section~\ref{sec:fourier-tk}, let $\ell$ be prime and let $\mathcal Q$ be the set of primes in $[Q,2Q]$ congruent to $1\bmod\ell$. Either prove $A_1\ll Y/\log Q$ together with the fixed-divisor estimates \eqref{eq:fixed} for the subgroup weights, or construct a sequence of lengths $\ell$ along which one of these estimates fails.
+\end{openproblem}
+Via Theorem~\ref{thm:tk}, positive estimates would yield a genuine saving for prime incidences; the remaining step would then be to make that saving uniform enough to sum over lengths and control repeated valuations via Corollary~\ref{cor:repeated}. Even a resolution at this fixed scale would clarify whether the barrier is genuinely arithmetic or an artifact of large repeated factors.
+% --- END sections/sec11_open.tex ---
+
+\clearpage
+\appendix
+% --- BEGIN sections/appA_lean.tex ---
+\section{Guide to the formal proofs}\label{app:lean}
+
+The \href{https://github.com/jacobalansussman/odd-perfect-numbers}{companion repository} hosts two Lean~4 projects; their sources and build instructions are available at
+\begin{center}
+\href{https://github.com/jacobalansussman/odd-perfect-numbers}{\code{github.com/jacobalansussman/odd-perfect-numbers}}.
+\end{center}
+The main project in \code{lean/} targets Lean~4.37.1 with entry point \code{OddPerfect.\allowbreak Paper.\allowbreak PaperAudit}, while \code{abc/} targets Lean~4.34.1 to match the upstream formalization~\cite{OpenAIMathABC2026}. Both projects pin their Mathlib revisions and share the identical file \code{MultiplierTransferOddPerfectV79.lean} for the multiplier transfer argument.
+
+\subsection{Two forms of the prime bound}
+The multiplier module \code{MultiplierTransferOddPerfectV79.lean} defines the namespace \code{MultiplierTransferGlobal}, where \code{prime\_multiplier\_transfer} assumes \eqref{eq:abc1001} in the form \code{MultiplierTransferRadical.\allowbreak ABC1001At C} (and \code{abc1001\_prime\_multiplier\_transfer} assumes \code{MultiplierTransfer.\allowbreak ABC1001}). In \code{V79OpenAIABCBridge.lean}, the namespace \code{OddPerfect.\allowbreak Paper.\allowbreak V79Bridge} exports \code{odd\_perfect\_five\_sixteenths\_from\_openai\_abc}, which accepts the real $abc$ inequality directly as a hypothesis.
+
+In the second project (\code{abc/V79Unconditional/Main.lean}), the namespace \code{V79Unconditional} provides two headline declarations. First, \code{oai\_explicit\_abc\_discharges\_ABC1001} specializes the imported theorem at $\delta=1/1000$. Second, \code{odd\_perfect\_five\_sixteenths\_unconditional} establishes
+\[
+  \begin{gathered}
+    \exists K\in\NN,\ K>0\ \land\ \forall N>0,\quad N\text{ odd and perfect}\\
+    \Longrightarrow\quad \forall P\text{ prime},\quad P\mid N\Longrightarrow P^{16}\le K N^5 .
+  \end{gathered}
+\]
+Its type contains no free $abc$ hypothesis, as its proof imports and specializes the effective $abc$ theorem of~\cite{OpenAIMathABC2026}.
+
+\subsection{The finite proofs}
+In \code{BSplitNatPerfectAdapter.lean}, the namespace \code{OddPerfect.Paper.BSplitAdapter} provides \code{bsplit24\_literal\_nat\_perfect} and \code{bsplit246\_literal\_nat\_perfect}. Each theorem takes \code{Nat.Perfect N}, \code{Odd N}, and the stated restriction on even exponents, and concludes by counting primes in \code{N.primeFactors} whose exponent is even and whose row sum is nonprime (since every prime divisor has positive exponent, each such row sum exceeds one).
+
+\subsection{Reading the remaining declarations}
+\begin{itemize}[leftmargin=1.3em]\raggedright
+\item In \code{Manuscript.lean} (namespace \code{OddPerfect.Paper.Manuscript}), \code{independent\_set\_count} and \code{contraction\_count} verify the numerical counting steps in Section~\ref{sec:cycle-rank}, while the incidence estimates and leaf arithmetic are carried out in the prose.
+\item Likewise, \code{Manuscript.finite\_growth} iterates the rational inequality of Corollary~\ref{cor:anchor-exp-growth}, and \code{Manuscript.absent\_edge\_regression} verifies the two-vertex example of Appendix~\ref{app:counterexamples}.
+\item \code{A19ResidueCore.lean} (namespace \code{OddPerfect.Paper.A19Core}) formalizes the derivative identity and related polynomial algebra; Siegel's theorem, the global residue theorem, and the conditional Vojta hypothesis lie outside the formalization.
+\item \code{KFoldCollisionBarrier.lean} (\code{KFoldCollision}), \code{HigherPowerMultisetBarrier.lean} (\code{HigherPowerMultiset}), and \code{TuranKubiliusFixedDivisor.lean} (\code{TuranKubiliusFD}) formalize the finite inequalities of Sections~\ref{sec:sieve-barriers}--\ref{sec:fourier-tk}. The subgroup exponential-sum theorem is an external input, and the distribution estimates in \eqref{eq:fixed} remain hypotheses.
+\end{itemize}
+For example, \code{contraction\_count} establishes the final step of Proposition~\ref{thm:cycle-rank-34c} under numerical hypotheses on the contracted graph; proving that every graph arising from an odd perfect number meets those hypotheses is part of Open Problem~\ref{prob:path}.
+
+\Needspace{8\baselineskip}
+\subsection{Index of the 48 modules}
+The index below groups all 48 source files in \code{lean/OddPerfect/Paper/} by topic, linking each module name to its source file. Several modules also contain auxiliary lemmas for special configurations beyond those used directly in the paper.
+
+\begingroup
+\newcommand{\src}[1]{\href{https://github.com/jacobalansussman/odd-perfect-numbers/blob/main/lean/OddPerfect/Paper/#1.lean}{\texttt{#1}}}
+\small\raggedright
+
+\par\medskip\noindent\textbf{Multiplier and the explicit $abc$ inequality (2).}\par\nobreak\noindent \src{MultiplierTransferOddPerfectV79},
+\src{V79OpenAIABCBridge}.
+
+\par\medskip\noindent\textbf{Cuts, paths and contraction (3).}\par\nobreak\noindent \src{UniversalDigraphEngine},
+\src{PrimeGraphJ1Patch},
+\src{CycleRank73c}.
+
+\par\medskip\noindent\textbf{Finite certificates for exponents $2,4$ (8).}\par\nobreak\noindent \src{BSplit24Core},
+\src{BSplit24Verifier},
+\src{BSplit24Sound},
+\src{BSplit24SoundUB},
+\src{BSplit24Theorem},
+\src{BSplit24Cert},
+\src{BSplit24Final},
+\src{BSplit24EndToEnd}.
+
+\par\medskip\noindent\textbf{Finite certificates for exponents $2,4,6$ (8).}\par\nobreak\noindent \src{BSplit246Core},
+\src{BSplit246Verifier},
+\src{BSplit246Sound},
+\src{BSplit246SoundUB},
+\src{BSplit246Theorem},
+\src{BSplit246Cert},
+\src{BSplit246Final},
+\src{BSplit246EndToEnd}.
+
+\par\medskip\noindent\textbf{Arithmetic inputs, primality and the passage to perfect numbers (4).}\par\nobreak\noindent \src{SplitRowCert},
+\src{SplitRowPrimesCert},
+\src{SplitRowAndMod420},
+\src{BSplitNatPerfectAdapter}.
+
+\par\medskip\noindent\textbf{Residues, cyclotomic polynomials and local restrictions (7).}\par\nobreak\noindent \src{A19ResidueCore},
+\src{Cyclotomic3DObstructions},
+\src{TheoremA43Universal2Adic},
+\src{TwoAdicQuarticNorm},
+\src{UltrametricRatioRigidity},
+\src{BalancedD12AndR2Surplus},
+\src{BalancedD18Closure}.
+
+\par\medskip\noindent\textbf{Subgroups, products and sieve inequalities (9).}\par\nobreak\noindent \src{BGKReciprocalTransfer},
+\src{ReciprocalPairCRTBarrier},
+\src{CompositeFM48AndPigeonhole},
+\src{FM48TelescopingAndA42},
+\src{KFoldCollisionBarrier},
+\src{HigherPowerMultisetBarrier},
+\src{TuranKubiliusFixedDivisor},
+\src{Wall2ExactBarriers},
+\src{Wall2SparsityCascades}.
+
+\par\medskip\noindent\textbf{Special configurations and weighted graphs (5).}\par\nobreak\noindent \src{Model3ADivVieta},
+\src{Wall3AnchorAndLadder},
+\src{Wall3StarCollapse},
+\src{Wall3UniversalR1Closure},
+\src{Wall3R2AndSubpolyBridge}.
+
+\par\medskip\noindent\textbf{Additional lemmas and the main verification file (2).}\par\nobreak\noindent \src{Manuscript},
+\src{PaperAudit}.
+\par\endgroup
+
+\subsection{What the checks establish}
+The \href{https://github.com/jacobalansussman/odd-perfect-numbers/tree/main/verification}{verification records} archive the checked declarations and axiom dependencies for both projects: 454 distinct declarations in \code{lean/} and three in the final namespace of \code{abc/}, each depending solely on the standard axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}. To interpret what a declaration proves, one must read its full Lean type including its hypotheses; for example, the explicit $abc$ inequality appears as a hypothesis of \code{prime\_multiplier\_transfer}, whereas the \code{abc/} project discharges that hypothesis by specializing~\cite{OpenAIMathABC2026}. The open conjectures of Section~\ref{sec:open-problems} and the square-numerator argument of Appendix~\ref{app:square-num} lie outside these formal checks.
+% --- END sections/appA_lean.tex ---
+\clearpage
+% --- BEGIN sections/appB_comp.tex ---
+\section{Anatomy of the two certificates}\label{app:comp}
+
+Even a partial factorization of a composite row sharply constrains the remaining rows. For instance, if $3^4\parallel N$ and $11^2\parallel N$, then $\sigma(3^4)=121=11^2$ exhausts the column budget of $11$, so a factor of $11$ in any other row yields an immediate contradiction regardless of how the rest of that row factors.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Certificate constructor & $\{2,4\}$ & $\{2,4,6\}$\\
+\midrule
+Membership branch &265&165\\
+Role branch &44&85\\
+Column contradiction &3&3\\
+Abundancy lower bound &249&94\\
+Abundancy upper bound &46&149\\
+Composite count &0&42\\
+\midrule
+Total nodes &607&538\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table records the counts of explicit tree constructors. A role branch omits a child whenever the verifier proves that the corresponding transition is impossible---for instance, assigning a second Euler prime.
+
+\paragraph{How to inspect a leaf.}
+Starting from \code{initState24} or \code{initState246} in the corresponding verifier, follow the choices encoded in the certificate tree while updating the forced primes, assigned roles, and partial column totals. At an abundancy upper-bound leaf, the maximum abundancy permitted by the unassigned paths is compared against two using the path bound of Section~\ref{sec:bounded-branching}; at an abundancy lower-bound leaf, the comparison uses the partial product already forced. Every comparison reduces to exact rational arithmetic.
+
+\paragraph{Why a finite tree suffices.}
+The two \code{Cert} modules supply the concrete decision trees, while the \code{Theorem} modules prove that a successful verifier run excludes every compatible odd perfect number. The \code{Final} modules establish soundness for the actual tables, and \code{BSplitNatPerfectAdapter} bridges the arithmetic hypotheses on \code{Nat.Perfect} to the verifier inputs.
+% --- END sections/appB_comp.tex ---
+% --- BEGIN sections/appC_counterexamples.tex ---
+\section{Checks on the hypotheses}\label{app:counterexamples}
+
+\subsection{An absent edge alters the second iterate}
+On two vertices, take $h=(3,4)$, $d=(4,2)$, and let $e(1,2)=2$ be the only nonzero edge multiplicity, with $q_{\rm out}=(4,8)$, $q_{\rm in}=(12,0)$, and $s_{\rm in}=\varepsilon=0$. These data satisfy both balance identities in \eqref{eq:open-subcore-balance}. Starting from $E_0=(-3,-4)$, the first iterate is $E_1=(-3,1)$. Restricting the sum in \eqref{eq:edge-restricted-rec} to active edges ($e(u,v)>0$) gives $E_2=(-3,1)$ again, whereas summing over all ordered pairs produces $E_2=(-2,2)$ because the second vertex contributes its positive excess even across the missing edge $e(2,1)=0$. For $\eta=1/4$, this changes whether the vertex cap $E_j(u)\le\eta h(u)$ holds.
+
+\subsection{A distinguished integer can dominate the count}
+Every multiplicative subgroup contains $1$, so including $n=1$ in Section~\ref{sec:fourier-tk} would force $A_1\ge|\mathcal Q|$ regardless of all other residues; we exclude $1$ because it never arises from a prime source. Small primes likewise require separate control, since a single prime below the sieve cutoff could otherwise carry the entire subgroup weight.
+
+\subsection{Summing nonuniform errors}
+An error term of size $B_j/j$ in each of $j$ length classes is uniformly $o(B_j)$ within any single class yet sums to $B_j$ overall. For this reason, Theorem~\ref{thm:tk} allows the subgroup weights to be pooled before estimating the error.
+% --- END sections/appC_counterexamples.tex ---
+% --- BEGIN sections/appD_square_num.tex ---
+\section{Deletion and the square-numerator bound}\label{app:square-num}
+
+\subsection{Two different reduced fractions}
+When deleting a regular prime-power component $x=r^{2j}$ coprime to $m$, the equality $A=x$ in \eqref{eq:sn} identifies the candidate component. The exact condition for $mx$ to be an odd perfect number is
+\[
+                   \sigma(mx)=2mx\quad\Longleftrightarrow\quad D=\sigma(x),
+\]
+because $I(mx)=(2x/D)(\sigma(x)/x)$. For instance, a candidate deletion with $A=r^2$ must satisfy $D=r^2+r+1$. Conjecture~\ref{conj:sn} in Section~\ref{sec:open-problems} deliberately omits this completion condition.
+
+By contrast, deleting the Euler component from $N=Q^\alpha M$ leaves the square $M$, for which
+\[
+ \frac{\sigma(M)}{M}
+     =\frac{2Q^\alpha}{\sigma(Q^\alpha)}
+     =\frac{Q^\alpha}{\sigma(Q^\alpha)/2}.
+\]
+This final fraction is in lowest terms since $Q\nmid\sigma(Q^\alpha)$. Hence $U(M)=Q^\alpha$, $D(M)=\sigma(Q^\alpha)/2$, and
+\[
+       2D(M)-U(M)=1+Q+\cdots+Q^{\alpha-1}.
+\]
+When $\alpha=1$, this difference is exactly~$1$, providing a simple consistency check on the simple-prime case of Section~\ref{sec:five-sixteenths}.
+
+\subsection{How much can the higher exponents hide?}
+
+\begin{proposition}\label{prop:sn-size}
+Under \eqref{eq:sn}, suppose $A=L^2<b$. Write $V=\prod_{p^a\parallel s,\,a\ge4}p^a$, let $E=\sum_{p^a\parallel s,\,a\ge4}a$ be the number of prime factors of $V$ counted with multiplicity, and let $w$ count the primes $p$ with $p^2\parallel s$. Then
+\[
+               w\le3\log_3 A+3E+1,\qquad A<13^{\max(8,E)} .
+\]
+\end{proposition}
+\begin{proof}
+From $4/3<2A/D<2$ we have $A<D<3A/2$, forcing $A>2$ and hence $L\ge3$. Every exact-square base $p$ satisfies $p^2\ge b>A=L^2$, so $p>L\ge3$ and in particular $p\ne3$. Let $w_1$ and $w_2$ count the exact-square bases congruent to $1$ and $2$ modulo~$3$, respectively, so $w=w_1+w_2$. For every odd prime $z$, the identity $D\sigma(m)=2Am$ gives the valuation balance
+\[
+     v_z(D)+\sum_{p^a\parallel m}v_z(\sigma(p^a))=v_z(A)+v_z(m).
+\]
+Each of the $w_1$ rows has $3\mid\sigma(p^2)=p^2+p+1$. Because $Q\equiv1\pmod4$ implies $Q\ne3$ and none of the exact-square bases equals $3$, we have $v_3(m)=v_3(V)$, and therefore $w_1\le v_3(AV)$.
+
+Now consider an exact-square base $p\equiv2\pmod3$. Since $G_3(p)\equiv1\pmod3$ and $G_3(p)\equiv3\pmod{p-1}$ with $3\nmid p-1$, $G_3(p)$ is coprime to $3(p-1)$. Thus $p$ has multiplicative order $3$ modulo every prime divisor $z\mid G_3(p)$, forcing $z\equiv1\pmod3$. From each such row, choose a prime divisor $z\ne Q$ whenever one exists. A row for which no such prime exists satisfies
+\[
+             G_3(p)=\frac{p^3-1}{p-1}=Q^h,\qquad h\ge1 .
+\]
+For $h\ge2$, Theorem~NL(ii) of Bugeaud and Mih{\u a}ilescu~\cite[p.~177]{NL} applies with $(x,y,n,q)=(p,Q,3,h)$: its hypothesis $3\mid n$ holds for $n=3$ and covers every exponent $h\ge2$, and the sole exception of length three in $(S)$ is $(18^3-1)/(18-1)=7^3$, which is impossible for an odd prime $p$. For $h=1$, strict monotonicity of $G_3(p)$ permits at most one base $p$ for the fixed prime $Q$. Consequently, at most one of the $w_2$ rows fails to supply a prime $z\ne Q$, regardless of $\alpha$.
+
+Let $\Omega_1(u)=\sum_{z\equiv1\bmod3}v_z(u)$ over primes $z$. For each selected prime $z\ne Q$, the valuation balance limits the number of $w_2$-rows selecting $z$ to $v_z(A)+v_z(V)+2$ if $z^2\parallel s$, and $v_z(A)+v_z(V)$ otherwise; any prime contributing the extra~$2$ must be one of the $w_1$ bases. Summing over all selected primes and adding the at most one exceptional row yields
+\[
+ w_2\le2w_1+\Omega_1(AV)+1,\qquad
+ w\le3v_3(AV)+\Omega_1(AV)+1\le3\log_3 A+3E+1 ,
+\]
+using $3v_3(A)+\Omega_1(A)\le3\log_3 A$ and $3v_3(V)+\Omega_1(V)\le3E$.
+
+Suppose now for contradiction that $A\ge13^{\max(8,E)}$. Then $L\ge13^4$, and every component $p^a\parallel V$ ($a\ge4$) satisfies $p^a\ge b>A\ge13^E\ge13^a$, so $p>13$ and hence $p\ge17$. If $E>0$, set $t_p=a/E$ for these components; then $\sum_{p\mid V}t_p=1$ and $1/p<13^{-1/t_p}$. Because $f(t)=13^{-1/t}/t$ has derivative $13^{-1/t}(\ln 13-t)/t^3>0$ on $(0,1]$, $f$ is strictly increasing on $(0,1]$. At $t=5/6$, we have $f(5/6)=\frac{6}{5}13^{-6/5}<1/17$, since $13^6\cdot5^5=15{,}083{,}778{,}125>11{,}040{,}808{,}032=102^5$. If all $t_p\le5/6$, summing gives $\sum_{p\mid V}1/p<\frac{1}{17}\sum t_p=1/17$. Otherwise a unique prime $p_0\mid V$ has $t_{p_0}>5/6$, contributing $1/p_0\le1/17$, while every remaining $p\mid V$ has $t_p<1/6$ and thus $1/p<t_p f(1/6)=6\cdot13^{-6}t_p$, whose sum is less than $13^{-6}$. In all cases (including $V=1$),
+\[
+ \sum_{p\mid V}\frac1p\le\frac1{17}+13^{-6}.
+\]
+Furthermore, since every prime dividing $V$ is at least $17$, we have $3\nmid V$. Hence $3v_3(V)+\Omega_1(V)=\Omega_1(V)\le E$, which tightens the earlier bound to $w\le3\log_3 A+E+1$. Using $A=L^2$ and $E\le\log_{13}A=2\log_{13}L$, the exact-square bases contribute at most
+\[
+ \frac{w}{L}\le \frac{6\log_3 L+2\log_{13}L+1}{L}<\frac{80}{13^4},
+\]
+because the middle expression is strictly decreasing for $L\ge13^4$ and $13^4<3^{10}$. Adding the two reciprocal sums gives $\sum_{p\mid s}1/p<1/17+13^{-6}+80/13^4<1/16$. Since $\prod_{p\mid s}(1-1/p)\ge1-\sum_{p\mid s}1/p>15/16$ and $Q\ge5$, we conclude that $I(m)<(5/4)(16/15)=4/3$, contradicting \eqref{eq:sn}.
+\end{proof}
+% --- END sections/appD_square_num.tex ---
+
+\renewcommand{\bibliofont}{\small\raggedright}
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{AcquaahKonyagin2012}
+Peter Acquaah and Sergei~V. Konyagin, \emph{On prime factors of odd perfect
+  numbers}, International Journal of Number Theory \textbf{8} (2012),
+  1537--1540.
+
+\bibitem{BGK2006}
+J.~Bourgain, A.~A. Glibichuk, and S.~V. Konyagin, \emph{Estimates for the
+  number of sums and products and for exponential sums in fields of prime
+  order}, Journal of the London Mathematical Society \textbf{73} (2006),
+  380--398.
+
+\bibitem{NL}
+Yann Bugeaud and Preda Mih{\u a}ilescu, \emph{On the {Nagell--Ljunggren}
+  equation $(x^n-1)/(x-1)=y^q$}, Mathematica Scandinavica \textbf{101} (2007),
+  177--183,
+  \href{https://journals.msp.org/mscand/article/download/659/658}{Theorem NL,
+  p.~177}.
+
+\bibitem{Euler1849}
+Leonhard Euler, \emph{Tractatus de numerorum doctrina capita {XVI}, quae
+  supersunt}, 1849, E792,
+  \url{https://scholarlycommons.pacific.edu/euler-works/792/}.
+
+\bibitem{Huang2026}
+Haozun Huang, \emph{A power saving for every prime divisor of an odd perfect
+  number}, 2026, Preprint, \url{https://hexagonmath.org/pdf/2612.05683v1}.
+
+\bibitem{Ljunggren1943}
+Wilhelm Ljunggren, \emph{Noen setninger om ubestemte likninger av formen
+  $(x^n-1)/(x-1)=y^q$}, Norsk Matematisk Tidsskrift \textbf{25} (1943), 17--20.
+
+\bibitem{NielsenBound}
+Pace~P. Nielsen, \emph{An upper bound for odd perfect numbers}, Integers
+  \textbf{3} (2003), A14.
+
+\bibitem{NielsenOmega}
+\bysame, \emph{Odd perfect numbers, {D}iophantine equations, and upper bounds},
+  Mathematics of Computation \textbf{84} (2015), no.~295, 2549--2567,
+  \url{https://doi.org/10.1090/S0025-5718-2015-02941-X}.
+
+\bibitem{OchemRao}
+Pascal Ochem and Micha{\"e}l Rao, \emph{Odd perfect numbers are greater than
+  $10^{1500}$}, Mathematics of Computation \textbf{81} (2012), no.~279,
+  1869--1877, \url{https://doi.org/10.1090/S0025-5718-2012-02563-4}.
+
+\bibitem{OpenAIMathABC2026}
+{OpenAI}, \emph{Effective $abc$ inequality in {Lean}}, 2026,
+  \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ABC/Effective/Main.lean}{\texttt{openai/math},
+  revision \texttt{25d68c071b48}}, theorem \texttt{explicit\_abc\_bound}.
+
+\bibitem{Siegel1929}
+Carl~Ludwig Siegel, \emph{{\"U}ber einige {Anwendungen} diophantischer
+  {Approximationen}}, Abhandlungen der Preussischen Akademie der
+  Wissenschaften, Physikalisch-Mathematische Klasse \textbf{1} (1929), 1--70.
+
+\bibitem{Vojta1987}
+Paul Vojta, \emph{Diophantine approximations and value distribution theory},
+  Lecture Notes in Mathematics, vol. 1239, Springer, 1987.
+
+\bibitem{Vojta1998}
+\bysame, \emph{A more general $abc$ conjecture}, 1998,
+  \url{https://arxiv.org/abs/math/9806171}.
+
+\bibitem{Zsigmondy1892}
+Karl Zsigmondy, \emph{Zur {Theorie} der {Potenzreste}}, Monatshefte f\"ur
+  Mathematik und Physik \textbf{3} (1892), 265--284.
+
+\end{thebibliography}
+
+\end{document}
