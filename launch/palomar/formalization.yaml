@@ -14,15 +14,15 @@ project:
     prime-graph branch and left-right predecessors; (6)-(7) Z[X] Pade
     polynomial congruences modulo X^3 and X^5; and (8)-(9) the 5c - 3 + 3r and
     34c - 20 supply-graph counting implications.
-  authors: ["Jacob Alan Sussman"]
-  responsible_maintainers: ["Jacob Alan Sussman"]
+  authors: ["Jacob Sussman"]
+  responsible_maintainers: ["Jacob Sussman"]
   license: "Apache-2.0"
 classification:
   arxiv: ["math.NT", "cs.LO"]
   msc2020: ["11A25", "11D61", "68V20"]
 sources:
   - title: "Prime divisors and reciprocal divisibility in odd perfect numbers"
-    authors: ["Jacob Alan Sussman"]
+    authors: ["Jacob Sussman"]
     id: "https://github.com/jacobalansussman/odd-perfect-numbers"
     type: paper
     relationship: adapts
@@ -64,7 +64,7 @@ automation:
         -DautoImplicit=false -DwarningAsError=true checks on wrapper modules,
         and leanchecker --verbose --fresh Compare replay.
   notes: >-
-    Directed and reviewed by Jacob Alan Sussman. Zero sorry outside Challenge.lean,
+    Directed and reviewed by Jacob Sussman. Zero sorry outside Challenge.lean,
     zero custom axioms, and standard Lean axioms [propext, Quot.sound, Classical.choice] only.
 fidelity:
   divergences: >-

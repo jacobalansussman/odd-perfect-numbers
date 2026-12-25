@@ -1,6 +1,6 @@
 # Prime divisors and reciprocal divisibility in odd perfect numbers
 
-**Jacob Alan Sussman** · Research manuscript · 24 December 2026
+**Jacob Sussman** · Research manuscript · 24 December 2026
 
 [Read the paper](PrimeDivisors.pdf) · [Open problems](paper/sections/sec11_open.tex) · [Proof guide](paper/sections/appA_lean.tex) · [Reproduce the checks](verification/README.md)
 
