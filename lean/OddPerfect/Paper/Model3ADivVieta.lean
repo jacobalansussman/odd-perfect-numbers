@@ -261,7 +261,7 @@ theorem divisibility_drop_rad
   exact ⟨ℓ, hℓp, hℓ_le, hsum_dvd⟩
 
 /-- **Theorem 3 (Exact Coeff-1 Farkas LP Dual Leakage Floors for `{2k}`, `{2,4}`, `{2,4,6}`, `{2,4,6,10}`)**:
-Pure-`ℚ` verification of all four `#173`-audited coeff-1 Farkas LP dual proofs, showing that
+Pure-`ℚ` verification of four Farkas LP dual inequalities, showing that
 total leakage `Q_in + Q_out` MUST be a positive constant fraction of `|V|` on flat simple shells
 for every pure `{2k}` (`≥ 1`) and mixed `{2,4}` (`≥ 2/3`), `{2,4,6}` (`≥ 1/6`), `{2,4,6,10}` (`≥ 3/118`)! -/
 theorem farkas_leakage_floor_pure_2k
@@ -353,7 +353,7 @@ theorem farkas_leakage_floor_24610
     (hcol10 : f210 + f410 + f610 + f1010 + qin10 = 10 * (x100 + x10p)) :
     (3 / 118 : ℚ) * (x20 + x2p + x40 + x4p + x60 + x6p + x100 + x10p) ≤
       qin2 + qin4 + qin6 + qin10 + qout2 + qout4 + qout6 + qout10 := by
-  -- Exact coeff-1 Farkas dual (`u2 = 3/236, u4 = 6/236, u6 = 21/236`, certified in `#173`):
+  -- Exact Farkas dual (`u2 = 3/236, u4 = 6/236, u6 = 21/236`):
   have h1 : f42 + f62 + f102 ≤ 4 * (x40 + x4p) + 6 * (x60 + x6p) + 10 * (x100 + x10p) := by linarith
   have h2 : f64 + f104 ≤ 6 * (x60 + x6p) + 10 * (x100 + x10p) := by linarith
   have h3 : f106 ≤ 10 * (x100 + x10p) := by linarith

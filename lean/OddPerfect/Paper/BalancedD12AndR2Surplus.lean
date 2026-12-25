@@ -31,9 +31,9 @@ theorem a58_3_case1_ratio_exclusion (d_W : ℚ) (h : d_W = 4 ∨ d_W = 12) :
     d_W / 4 ≠ 2 ∧ d_W / 4 ≠ 3 / 2 := by
   rcases h with rfl | rfl <;> norm_num
 
-/-! ### Part 2: `Theorem B-R2-SURPLUS-RIGIDITY` (`#237` + `#238` Catches B1 & B2) -/
+/-! ### Part 2: `r = 2` Component Surplus-Density Bounds -/
 
-/-- **Exact 3-Line Component Identity Canceling `b_i` (`#237 B-R2-SURPLUS-RIGIDITY`)**:
+/-- **Component Identity Canceling `b_i`**:
 Averaging `c + γ - 1 ≥ S_A + b - D_in` and `c + γ - 1 ≥ S_A - b` cancels `b` identically:
 `2 * (c + γ - 1) ≥ 2 * S_A - D_in` (so in `ℤ`: `c + γ - 1 ≥ S_A - D_in / 2`)! -/
 theorem r2_component_b_cancellation {c γ S_A b D_in : ℤ}
@@ -61,15 +61,15 @@ theorem r2_surplus_density_law_patched {ε S N_up q_i c_r2 U : ℚ}
     have hmul : (1 - ε) * S ≤ (1 - ε) * (-(c_r2 / 4) * U) := le_trans hneg hcomp
     exact le_of_mul_le_mul_left hmul h1e_pos
 
-/-! ### Part 3: `Theorem R34-1` Continuous-Scale Wall-2 Interpolation (`#236`) -/
+/-! ### Part 3: Continuous-Scale Two-Tier Interpolation -/
 
-/-- **Pointwise Reverse-BT Activation Threshold (`#236 Theorem R34-1`)**:
+/-- **Pointwise Reverse-BT Activation Threshold**:
 Pointwise Reverse-BT saving exponent `2 * α - 1` is strictly positive iff `1 / 2 < α`! -/
 theorem r34_1_pointwise_activation_iff (α : ℚ) :
     0 < 2 * α - 1 ↔ 1 / 2 < α := by
   constructor <;> intro h <;> linarith
 
-/-- **Scale-Invariant Composite `FM50` + Mertens Cancellation (`#236 Theorem R34-1`)**:
+/-- **Scale-Invariant Composite Mertens Cancellation**:
 For ANY scale `α ∈ [0, 1]` with `logL3 > 0`, `logL > 0`, `c_1 > c_3 > 0`:
 `(8 * logL3 / logL) * (1 / ((c_1 / c_3 - 1) * logL3)) = (8 * c_3) / ((c_1 - c_3) * logL)`,
 canceling `logL3` identically and proving the universal scale-invariant `Ω(log log P)` law! -/

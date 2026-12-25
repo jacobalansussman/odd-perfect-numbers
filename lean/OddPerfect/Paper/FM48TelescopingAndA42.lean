@@ -96,7 +96,7 @@ theorem universal_crossing_heavy_kill {A B x : ℕ}
     exact ⟨cross_heavy_term1_Bge6 hB6 hBA (hx.2.2 hB6),
       cross_heavy_term2_Bge6 hB6 hBA (hx.2.2 hB6)⟩
 
-/-! ## Section 2: Exact 5-Line FM48 Telescoping Recurrence Lemma (`Handoff #76` Thm U1-2) -/
+/-! ## Section 2: Exact Telescoping Recurrence Lemma -/
 
 /-- Exact closed form of the weighted dyadic tail `∑_{k < n} k / 2^k` over `ℚ`. -/
 theorem dyadic_linear_sum_le_two (n : ℕ) :

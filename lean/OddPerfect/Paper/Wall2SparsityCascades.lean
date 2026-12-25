@@ -96,7 +96,7 @@ theorem k_tier_parseval_cycle_kill {m : ℕ} (hm : 1 ≤ m) {C L D : ℚ}
       linarith [show D ^ 2 * (S 0) ^ 2 = (D * S 0) ^ 2 by ring]
     nlinarith [hS0]
 
-/-- **Sparsity-Adjusted Cross-Modulus Gauss-Period Ladder (`#212 R30-3`)**:
+/-- **Sparsity-Adjusted Cross-Modulus Exponent Bounds**:
 Define `η_L3(x₁, e₃, σ) = ((x₁ - 4*e₃) - 8*σ) / (8 * (x₁ - e₃ - σ))`.
 For ANY Core-Cone parameters `e₃ > 0`, `x₁ > 4*e₃`, and ANY `0 ≤ σ₁ < σ₂ < x₁ - e₃`:
 1. `η_L3(x₁, e₃, σ₁) < 1 / 8` strictly!
@@ -128,7 +128,7 @@ theorem cross_modulus_etaL3_bounds {x₁ e₃ σ₁ σ₂ : ℚ}
   · intro hgt
     exact div_neg_of_neg_of_pos (by linarith) hd2
 
-/-- **Exact Core-Cone Critical Fractions (`#212 R30-3`, `#217 R31-2`)** on `S2-COMPLETE-SPARSE-T3`
+/-- **Exact Core-Cone Critical Fractions**
 (`x₁ = 21/2, e₁ = 3, x₃ = 25/2, e₃ = 1`):
 - `η_L3(0) = 13/152 < 1/8`;
 - `η_L3(1/2) = 5/144` (at top of `SRC-H` sparsity window `σ = (e₁ - 2*e₃)/2 = 1/2`);
@@ -145,7 +145,7 @@ theorem sparse_t3_exact_critical_fractions :
   unfold etaL3
   norm_num
 
-/-- **Core Wall-2 Cone Unconditional Bombieri–Vinogradov Level (`#206 R29-3`)**:
+/-- **Core Two-Tier Cone Bombieri–Vinogradov Level Inequality**:
 Whenever `0 < e₃`, `2 * e₃ ≤ e₁`, and `e₁ + 2 * e₃ ≤ x₁`, we have `e₃ ≤ x₁ / 4 < x₁ / 2`! -/
 theorem core_cone_bv_level_le_quarter {x₁ e₁ e₃ : ℚ}
     (he3 : 0 < e₃) (hpk : 2 * e₃ ≤ e₁) (hcone : e₁ + 2 * e₃ ≤ x₁) :

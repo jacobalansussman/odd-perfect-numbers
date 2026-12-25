@@ -3,21 +3,23 @@ import Mathlib.Data.Finset.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
-# Universal Cycle-Rank Sharpening (`141c → 73c - 4`) via Strong Connectivity (`B-SCC`)
+# Cycle-Rank Counting Bounds (`73c - 4` and `70c - 44`) and Strong Connectivity (`B-SCC`)
 
-Formalizes the two graph-theoretic halves of the sharpening from `ω(N) ≤ 141 c`
-(`Prime-graph.tex`) to `ω(N) ≤ 73 c - 4` (`≤ 73 c - 25` when `d_Q ≥ 2`):
+Formalizes the local path-orientation lemmas and conditional counting bounds used in
+the cycle-rank sharpenings (`Prime-graph.tex`, manuscript §5.3):
 
-1. **Strong-Connectivity Monotonicity on Degree-2 Paths (`27 → 23` and `19` on Euler-leaf paths)**:
+1. **Strong-Connectivity Monotonicity on Degree-2 Paths (`deg2_path_oneway_monotone`, `deg2_leaf_path_all_reciprocal`)**:
    In any strongly connected digraph, a degree-2 chain `(v₀, v₁, ..., v_{L+1})` whose
    interior vertices `v₁, ..., v_L` have no other neighbors cannot contain two
    opposite-direction one-way arrows: an inward pair isolates a sink segment, and
    an outward pair isolates a source segment. Moreover, if `v₀` is a leaf (degree 1),
-   every edge along the path must be reciprocal (`0` one-way arrows, cutting the max
-   path length from `23` to `19`).
-2. **Sharp Contracted-Graph Counting (`|V_rem| ≤ 4 c`, `M ≤ 3 c`, `k ≤ 73 c - 4`)**:
-   Pure `ℕ` proof of `|B| + 5|Y| ≤ R` and the contracted Euler-characteristic count
-   yielding `k ≤ 73 * c - 4` (and `k ≤ 73 * c - 25` when `e = 0`).
+   every edge along the path must be reciprocal (`0` one-way arrows).
+2. **Conditional Contracted-Graph Counting (`prime_graph_73c_counting`)**:
+   Pure `ℕ` deduction taking `hBY` (`B + 5*Y ≤ R`), `hLY` (`L + 4*Y ≤ R`),
+   `hE00` (`L ≤ E00`), `hk_e0`, and `hk_e1` (matching manuscript §5.3) as numerical
+   hypotheses rather than deriving them unconditionally inside this module, and
+   yielding `Vrem ≤ 4 * c`, `M ≤ 3 * c`, `k + 4 ≤ 73 * c` (and `k + 25 ≤ 73 * c`
+   when `e = 0`).
 -/
 
 namespace OddPerfect.Paper.CycleRank
@@ -115,16 +117,16 @@ theorem prime_graph_73c_counting
       obtain ⟨hM1, hk1⟩ := hk_e1 he1
       omega
 
-/-! ## Section 3: Unconditional Sharpening to `ω(N) ≤ 70 c - 44` (`B-EULER-LEAF-BRANCH` + Right-Trim `23 → 22`)
+/-! ## Section 3: Local Modular Step and Conditional Counting for `70 c - 44` (`B-EULER-LEAF-BRANCH` + `Pmax = 22`)
 
-Formalizes the two new unconditional local/counting upgrades verified in Round 20:
-1. **`euler_leaf_neighbor_not_deg2` (`B-EULER-LEAF-BRANCH`)**: If an Euler prime `Q` is a leaf
-   (`Q + 1 = 2 y^s` with `y` odd prime, `Q ∣ S_y`, `y ≥ 3`), its neighbor `y` cannot have degree `2`
-   with a regular second neighbor `z` of odd divisor-length `n_z` (since `Q ≡ -1 (mod y)` and
-   `S_y = Q z^u ≡ 1 (mod y)` forces `z^u ≡ -1 (mod y)`, contradicting `z^{n_z} ≡ 1 (mod y)` for odd `n_z`!).
-2. **`prime_graph_70c_counting`**: Incorporating `|E_00| ≥ L + e + x_3` (`B-EULER-LEAF-BRANCH` +
-   `B-PRIME3-DEG2`) gives `M ≤ 3c - 2` (`73c - 46` at `P_max = 23`), and our right-trim drop
-   `23 → 22` sharpens this unconditionally to **`ω(N) ≤ 70 c - 44`** (`70 c - 46` if `d_Q ≥ 2`)! -/
+Formalizes two components for degree-2 paths:
+1. **`euler_leaf_deg2_mod_contradiction` (`B-EULER-LEAF-BRANCH`)**: If an Euler prime `Q` is a leaf
+   (`Q + 1 ≡ 0 (mod y)` with `y` odd, `y ≥ 3`), and its neighbor satisfies `Q * z^u ≡ 1 (mod y)`
+   with `z^{n_z} ≡ 1 (mod y)` for odd `n_z`, then `2 ≡ 0 (mod y)`, impossible.
+2. **`prime_graph_70c_counting`**: Takes `hBY`, `hLY`, `hE00` (`L + e + x_3 ≤ E00`), and `hk`
+   (`k ≤ Vrem + Pmax * M`) as hypotheses (matching manuscript §5.3) and yields `Vrem ≤ 4 * c`,
+   `M + 2 ≤ 3 * c`, `k + 46 ≤ 73 * c` if `Pmax = 23`, and `k + 44 ≤ 70 * c` **if `Pmax = 22`**
+   (`k + 46 ≤ 70 * c` if `e = 0`). -/
 
 /-- **Unconditional Arithmetic Core of `B-EULER-LEAF-BRANCH` (`d_Q = 1 ⇒ d_y ≥ 3`)**:
 If `y` is an odd prime (`y ≥ 3`), `Q ≡ -1 (mod y)`, `S_y = Q * z^u ≡ 1 (mod y)`, and
@@ -844,10 +846,10 @@ theorem pure_recip_40c_max_len_6 :
       ∀ k ∈ List.range (total + 1), regime4AsymValid total start k = false) := by
   decide
 
-/-- **Step 5 — UNCONDITIONAL WORLD RECORD `ω(N) ≤ 40c - 24` (`40c - 26` if `d_Q ≥ 2`, `≤ 16` at `c = 1`)
+/-- **Step 5 — Contracted counting bound `ω(N) ≤ 40c - 24` (`40c - 26` if `d_Q ≥ 2`, `≤ 16` at `c = 1`)
 & Page-9 Corollaries (`k ≤ 26r + 7`, `ω(m) ≤ 13(...)`)**:
 Combining `P_pure ≤ 12` and `P_oneway ≤ 12` (`B-ONEWAY-CONG-KILL` + `B = 2` `L ≤ 8`) yields
-`P_max = max P_pure P_oneway ≤ 12`, giving ALL THREE unconditional world records! -/
+`P_max = max P_pure P_oneway ≤ 12` under the contracted-graph hypotheses. -/
 theorem prime_graph_40c_counting
     {c e xQ x3 B L Y R Vrem M E00 Ppure Poneway k : ℕ}
     (hc : 1 ≤ c) (he : e ≤ 1) (hexQ : e + xQ ≤ 1) (hx3 : x3 ≤ 1)

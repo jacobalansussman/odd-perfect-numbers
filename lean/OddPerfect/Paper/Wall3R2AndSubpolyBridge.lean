@@ -3,7 +3,7 @@ import Mathlib.Data.Rat.Lemmas
 
 namespace OddPerfect.Paper.Wall3R2AndSubpoly
 
-/-- **Theorem `B-R2-TINY-ABSORBER-KILL` (Unconditional Zero-Upward-Edge Barrier, `#231`)**:
+/-- **Zero-Upward-Edge Absorber Barrier**:
 If `d_max ≥ 2`, `0 < h_T`, `0 < ε < 1`, and `h_{T-2} < ((1 - ε) / d_max) * h_T`, then
 `d_max * h_{T-2} < (1 - ε) * h_T` strictly (so no prime `z ∈ V_{≤ T-2} \ {Q}` can reach `U = V_T ∪ V_{T-1}`).
 Moreover, whenever `0 < ε < 1 / (d_max * (d_max + 1))`, the forced macroscopic band
@@ -23,7 +23,7 @@ theorem r2_tiny_absorber_barrier {d_max : ℕ} {h_T h_Tm2 ε : ℚ}
   · rw [div_lt_div_iff₀ hd_pos hd1_pos]
     nlinarith
 
-/-- **Theorem `B-R2-VANISHING-TOP-COLLAPSE` Minimax Upward-Bridge Floor (`#231`/`#232`)**:
+/-- **Minimax Upward-Bridge Floor**:
 For ANY `d ≥ 2`, `0 < θ`, and ANY nonneg shell ratio `x = |V_T| / |V_{T-1}| ≥ 0`:
 `θ^2 / (d * (d - 1) + (d + 1) * θ) ≤ max (θ - (d - 1) * x) ((θ / d) * x) / (1 + x)`! -/
 theorem r2_vanishing_top_minimax_floor {d : ℚ} {θ x : ℚ}
@@ -72,7 +72,7 @@ theorem r2_minimax_exact_values :
     (1 / 118 : ℚ) ^ 2 / (10 * (10 - 1) + (10 + 1) * (1 / 118)) = 1 / 1254458 := by
   norm_num
 
-/-- **Rooted-Tree Flux Identity & Positive Floor (`#231 B-R2-VANISHING-TOP-COLLAPSE`)**:
+/-- **Rooted-Tree Flux Identity & Positive Floor**:
 On `G_{U, up}`, a tree `T = A_T ∪ B_1 ∪ C` (`e_T + e_B = a_T + b_1 + c - 1`, `e_T ≥ a_T`) with
 `V_T` at height `1`, `V_{T-1}` at `1 - ε`, and `C ⊂ V_{≤ T-2}` at height `≤ d_max / (d_max + 1)`
 satisfies:
@@ -106,7 +106,7 @@ theorem r2_rooted_tree_positive_thresholds {ε : ℚ} :
     (ε < 1 / 110 → (7 : ℚ) / 110 < 13 * (1 / (10 + 1) - ε) - (1 - ε)) := by
   constructor <;> intro h <;> linarith
 
-/-- **Exact Mass-Balance Cancellation in Sub-Polynomial Reverse BT & `S2-SUBPOLY-BRIDGE` (`#229`/`#232` S2–S3)**:
+/-- **Exact Mass-Balance Cancellation**:
 Under exact mass balance `Q = (S₃ / S₁) * Y * (L₁ / L₃)`:
 1. In Reverse-BT `Supply / Demand`, `S₁` cancels identically:
    `((Q / (S₃ * L₃)) * L₃) / (Y * L₁ / S₁) = 1 / S₃` (independent of `S₁`!);

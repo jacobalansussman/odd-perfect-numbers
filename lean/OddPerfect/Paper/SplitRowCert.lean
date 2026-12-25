@@ -147,7 +147,7 @@ theorem superquad_tail_prod_bound (k : ℕ) :
         _ = (y / (y - 1)) * ((y ^ 2 - 1) / (y ^ 2 - 2)) := mul_comm _ _
     exact le_trans hmul (le_of_lt (tail_step_lt y hy))
 
-/-! ## Section 2: Patched `#98` Branch-and-Bound Soundness Framework -/
+/-! ## Section 2: Branch-and-Bound Soundness Framework -/
 
 /-- Soundness of component-count pruning (`c_min = max c_heads c_endpoints > max_b + 1`). -/
 theorem patched_component_pruning_sound {m max_b c_heads c_endpoints : ℕ}
@@ -155,7 +155,7 @@ theorem patched_component_pruning_sound {m max_b c_heads c_endpoints : ℕ}
     (h_prune : max_b + 1 < max c_heads c_endpoints) : False := by
   omega
 
-/-- **Patched Fix 1 (`#98`)**: Every unseen component head (`m - c_heads` of them) is covered
+/-- Every unseen component head (`m - c_heads` of them) is covered
 by `r_rem := (max_b + 1) - c_heads` available prime slots (independent of `c_endpoints`). -/
 theorem patched_r_rem_bound {m max_b c_heads : ℕ}
     (h_heads : c_heads ≤ m) (hm : m ≤ max_b + 1) :
